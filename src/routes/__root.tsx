@@ -81,14 +81,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Hair & Beauty Creative Hub | East London" },
+      { name: "description", content: "A shared salon and business-development hub in Belgravia, East London. Find beauty services, rent a workstation, learn and grow." },
+      { name: "author", content: "Ngebe Holdings (Pty) Ltd" },
+      { property: "og:title", content: "Hair & Beauty Creative Hub" },
+      { property: "og:description", content: "A place to work, learn and grow your beauty business in East London." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
