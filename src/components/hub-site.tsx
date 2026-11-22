@@ -38,7 +38,7 @@ const moreNav = [
   { label: "FAQs", to: "/faq" },
 ] as const;
 
-const contactEmail = "hello@hairbeautycreativehub.co.za";
+const contactEmail = "info@cseh.co.za";
 
 export function HubLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -149,7 +149,7 @@ function SiteFooter() {
           <a className="mt-3 inline-block text-sm text-hub-footer-foreground/80 transition-colors hover:text-hub-footer-foreground" href={`mailto:${contactEmail}`}>
             {contactEmail}
           </a>
-          <p className="mt-3 text-sm text-hub-footer-foreground/70">South Africa</p>
+          <p className="mt-3 text-sm leading-6 text-hub-footer-foreground/75">66 Belgravia Crescent<br />Belgravia, East London (KuGompo)<br />Eastern Cape, South Africa</p><a className="mt-3 block text-sm text-hub-footer-foreground/80 hover:text-hub-footer-foreground" href="tel:+27825476265">082 547 6265</a><a className="mt-2 block text-sm text-hub-footer-foreground/80 hover:text-hub-footer-foreground" href="https://wa.me/27677872568">WhatsApp 067 787 2568</a><p className="mt-3 text-xs text-hub-footer-foreground/65">Daily 08:00–18:00 · Closed Sundays</p>
           <Button asChild variant="secondary" size="sm" className="mt-5">
             <Link to="/contact">Send an enquiry <ArrowUpRight aria-hidden="true" /></Link>
           </Button>
@@ -188,16 +188,16 @@ export function HubHome() {
       <section className="site-container grid min-h-[620px] items-center gap-10 py-12 md:grid-cols-[0.9fr_1.1fr] md:py-16 lg:min-h-[680px]">
         <div className="max-w-xl py-4">
           <p className="eyebrow">A shared space for beauty professionals</p>
-          <h1 className="display-title mt-5 text-primary">Make room for your creativity.</h1>
+          <h1 className="display-title mt-5 text-primary">A place to work, learn & grow your beauty business.</h1>
           <p className="mt-6 max-w-lg text-lg leading-8 text-muted-foreground">
-            A welcoming home to work with clients, learn new skills, and build a beauty business with confidence.
+            A shared salon and creative business hub for independent beauty professionals, practical learning and business growth.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg">
-              <Link to="/about">Explore the Hub <ArrowRight aria-hidden="true" /></Link>
+              <Link to="/services">Find a Service <ArrowRight aria-hidden="true" /></Link>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <Link to="/workstations">See workstations</Link>
+              <Link to="/workstations">Rent a Workstation</Link>
             </Button>
           </div>
           <p className="mt-7 inline-flex items-center gap-2 text-sm text-muted-foreground">
@@ -213,7 +213,7 @@ export function HubHome() {
             fetchPriority="high"
           />
           <figcaption className="mt-3 flex items-center justify-between gap-4 text-sm text-muted-foreground">
-            <span>Professional space. Creative community.</span>
+            <span>66 Belgravia Crescent · East London</span>
             <span className="h-px flex-1 bg-border" aria-hidden="true" />
             <span>01 / 03</span>
           </figcaption>
@@ -227,7 +227,7 @@ export function HubHome() {
               <p className="eyebrow">Find your place here</p>
               <h2 className="mt-3 text-3xl text-foreground md:text-4xl">A good place to begin.</h2>
             </div>
-            <p className="max-w-md leading-7 text-muted-foreground">Whether you’re booking a service or building your next chapter, start with what you need.</p>
+            <p className="max-w-md leading-7 text-muted-foreground">Discover independent hair and beauty professionals, flexible salon workspaces, practical training and business support.</p>
           </div>
           <div className="mt-9 grid gap-5 md:grid-cols-3">
             <HomeOffering image="/images/braiding-session.webp" alt="Braiding in progress" title="Beauty services" description="Find hair and beauty care from professionals who take pride in their craft." to="/services" />
@@ -241,9 +241,9 @@ export function HubHome() {
         <div className="grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:items-center">
           <div>
             <p className="eyebrow">The Hub</p>
-            <h2 className="mt-3 text-3xl text-foreground md:text-4xl">More than a place to work.</h2>
+            <h2 className="mt-3 text-3xl text-foreground md:text-4xl">Work. Learn. Grow.</h2>
             <p className="mt-4 max-w-lg leading-7 text-muted-foreground">
-              Bring your skill, curiosity, and ambition. Find a supportive place to serve clients, share what you know, and build what comes next.
+              The Hub brings workspace, practical skills development and business support together to help independent professionals access facilities, strengthen their businesses and reach new markets.
             </p>
             <Button asChild variant="link" className="mt-4 h-auto px-0">
               <Link to="/about">Meet the Hub <ArrowRight aria-hidden="true" /></Link>
@@ -261,7 +261,7 @@ export function HubHome() {
         <div className="site-container flex flex-col gap-6 py-12 md:flex-row md:items-center md:justify-between md:py-16">
           <div>
             <p className="eyebrow">Start a conversation</p>
-            <h2 className="mt-3 text-3xl text-foreground">What would you like to create?</h2>
+            <h2 className="mt-3 text-3xl text-foreground">Your next step starts here.</h2>
           </div>
           <Button asChild size="lg">
             <Link to="/contact">Get in touch <ArrowUpRight aria-hidden="true" /></Link>
@@ -489,7 +489,7 @@ function ContactContent({ page }: { page: (typeof hubPages)[PageKey] }) {
             <p className="text-sm font-semibold text-foreground">Email</p>
             <a href={`mailto:${contactEmail}`} className="mt-2 inline-block break-all text-sm text-primary hover:underline">{contactEmail}</a>
             <p className="mt-6 text-sm font-semibold text-foreground">Location</p>
-            <p className="mt-2 text-sm text-muted-foreground">South Africa</p>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">66 Belgravia Crescent, Belgravia<br />East London (KuGompo), Eastern Cape</p><a href="tel:+27825476265" className="mt-3 inline-block text-sm text-primary hover:underline">082 547 6265</a><a href="https://wa.me/27677872568" className="mt-2 block text-sm text-primary hover:underline">WhatsApp 067 787 2568</a><p className="mt-3 text-xs text-muted-foreground">08:00–18:00 daily, except Sundays</p>
           </div>
         </div>
         <form onSubmit={handleSubmit} className="grid gap-5 rounded-md border border-border bg-card p-5 sm:p-7">
