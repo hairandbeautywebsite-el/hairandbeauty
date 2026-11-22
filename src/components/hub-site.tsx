@@ -40,6 +40,20 @@ const moreNav = [
 
 const contactEmail = "info@cseh.co.za";
 
+const productHeroImages: Record<PageKey, { src: string; alt: string }> = {
+  about: { src: "/Hair%20%26%20Beauty%20Purple%20Gold%20Collection-1.png", alt: "Purple and gold hair and beauty product collection" },
+  services: { src: "/Elegant%20Pink%20and%20Gold%20Makeup%20Set-2.png", alt: "Elegant pink and gold makeup product set" },
+  workstations: { src: "/Hair%20%26%20Beauty%20Purple%20Gold%20Collection-1.png", alt: "Purple and gold hair and beauty product collection" },
+  training: { src: "/Elegant%20Pink%20and%20Gold%20Makeup%20Set-2.png", alt: "Elegant pink and gold makeup product set" },
+  businessSupport: { src: "/Luxury%20Purple%20and%20Gold%20Lipstick%20Duo-3.png", alt: "Luxury purple and gold lipstick duo" },
+  creativeStudio: { src: "/Luxury%20Purple%20and%20Gold%20Lipstick%20Duo-3.png", alt: "Luxury purple and gold lipstick duo" },
+  mentorship: { src: "/Hair%20%26%20Beauty%20Purple%20Gold%20Collection-1.png", alt: "Purple and gold hair and beauty product collection" },
+  partnerships: { src: "/Elegant%20Pink%20and%20Gold%20Makeup%20Set-2.png", alt: "Elegant pink and gold makeup product set" },
+  healthSafety: { src: "/Hair%20%26%20Beauty%20Purple%20Gold%20Collection-1.png", alt: "Purple and gold hair and beauty product collection" },
+  faq: { src: "/Luxury%20Purple%20and%20Gold%20Lipstick%20Duo-3.png", alt: "Luxury purple and gold lipstick duo" },
+  contact: { src: "/Elegant%20Pink%20and%20Gold%20Makeup%20Set-2.png", alt: "Elegant pink and gold makeup product set" },
+};
+
 export function HubLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -207,9 +221,9 @@ export function HubHome() {
         </div>
         <figure className="relative">
           <img
-            src="/images/hub-hero.webp"
-            alt="A stylist braiding a client's natural hair in a bright salon"
-            className="aspect-[4/3] w-full rounded-md object-cover md:aspect-[5/4]"
+            src="/Hair%20%26%20Beauty%20Purple%20Gold%20Collection-1.png"
+            alt="Purple and gold hair and beauty product collection"
+            className="aspect-[4/3] w-full bg-white object-contain md:aspect-[5/4]"
             fetchPriority="high"
           />
           <figcaption className="mt-3 flex items-center justify-between gap-4 text-sm text-muted-foreground">
@@ -302,16 +316,26 @@ export function HubPage({ pageKey }: { pageKey: PageKey }) {
 
   return (
     <main>
-      <section className="bg-pink-soft">
-        <div className="site-container py-12 md:py-16">
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Link to="/" className="transition-colors hover:text-primary">Home</Link>
-            <span aria-hidden="true">/</span>
-            <span className="text-foreground">{page.navLabel}</span>
+      <section className="bg-background">
+        <div className="site-container grid min-h-[520px] items-center gap-8 py-10 md:grid-cols-2 md:gap-12 md:py-14">
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+              <Link to="/" className="transition-colors hover:text-primary">Home</Link>
+              <span aria-hidden="true">/</span>
+              <span className="text-foreground">{page.navLabel}</span>
+            </div>
+            <p className="eyebrow mt-8">{page.eyebrow}</p>
+            <h1 className="mt-3 font-display text-4xl leading-tight text-primary md:text-6xl">{page.title}</h1>
+            <p className="mt-5 max-w-xl text-lg leading-8 text-muted-foreground">{page.description}</p>
           </div>
-          <p className="eyebrow mt-8">{page.eyebrow}</p>
-          <h1 className="mt-3 max-w-4xl font-display text-4xl leading-tight text-primary md:text-6xl">{page.title}</h1>
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">{page.description}</p>
+          <figure className="flex min-h-[300px] items-center justify-center bg-white md:min-h-[420px]">
+            <img
+              src={productHeroImages[pageKey].src}
+              alt={productHeroImages[pageKey].alt}
+              className="max-h-[440px] w-full object-contain"
+              fetchPriority="high"
+            />
+          </figure>
         </div>
       </section>
       {page.layout === "pricing" ? <WorkstationContent page={page} /> : null}
