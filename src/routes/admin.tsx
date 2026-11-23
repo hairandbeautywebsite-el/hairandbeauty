@@ -44,6 +44,7 @@ type AdminEnquiry = {
 type AdminDashboard = {
   adminEmail: string;
   enquiries: AdminEnquiry[];
+  counts: Record<EnquiryStatus, number>;
   hasMore: boolean;
   nextOffset: number | null;
   settings: HubSettings;
@@ -247,11 +248,11 @@ function AdminRoute() {
   }
 
   const enquiries = dashboard?.enquiries ?? [];
-  const counts = {
-    new: enquiries.filter((item) => item.status === "New").length,
-    progress: enquiries.filter((item) => item.status === "In progress").length,
-    responded: enquiries.filter((item) => item.status === "Responded").length,
-    closed: enquiries.filter((item) => item.status === "Closed").length,
+  const counts = dashboard?.counts ?? {
+    New: 0,
+    "In progress": 0,
+    Responded: 0,
+    Closed: 0,
   };
 
   return (
@@ -279,12 +280,12 @@ function AdminRoute() {
           aria-label="Enquiry status overview"
           className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4"
         >
-          <Metric label="New" value={counts.new} />
-          <Metric label="In progress" value={counts.progress} />
-          <Metric label="Responded" value={counts.responded} />
-          <Metric label="Closed" value={counts.closed} />
+          <Metric label="New" value={counts.New} />
+          <Metric label="In progress" value={counts["In progress"]} />
+          <Metric label="Responded" value={counts.Responded} />
+          <Metric label="Closed" value={counts.Closed} />
           <p className="text-xs text-muted-foreground sm:col-span-2 xl:col-span-4">
-            Status totals reflect the currently displayed page of matching enquiries.
+            Status totals include all saved enquiries and are independent of the current list filters.
           </p>
         </section>
 

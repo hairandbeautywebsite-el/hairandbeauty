@@ -11,6 +11,7 @@ import {
   type EnquiryType,
   type HubSettings,
 } from "./enquiry-schema";
+import { enquiryStatusOrder, parsePostgrestCount, type EnquiryStatusCounts } from "./admin-counts";
 import { persistEnquiryThenNotify } from "./enquiry-workflow";
 
 type SupabaseConfig = {
@@ -110,6 +111,32 @@ async function restRequest<T>(
   }
 
   return payload as T;
+}
+
+async function countEnquiriesByStatus(status: EnquiryStatus): Promise<number> {
+  const config = getConfig();
+  const query = new URLSearchParams({
+    select: "id",
+    status: "eq." + status,
+  });
+  const response = await fetch(config.url + "/rest/v1/enquiries?" + query.toString(), {
+    method: "HEAD",
+    headers: {
+      apikey: config.serviceRoleKey,
+      Authorization: "Bearer " + config.serviceRoleKey,
+      Prefer: "count=exact",
+      Range: "0-0",
+      "Range-Unit": "items",
+    },
+    cache: "no-store",
+    signal: AbortSignal.timeout(10000),
+  });
+
+  if (!response.ok) {
+    throw new Error("Could not retrieve Hub enquiry totals.");
+  }
+
+  return parsePostgrestCount(response.headers.get("content-range"));
 }
 
 function requestCookie(): string {
@@ -511,17 +538,25 @@ export async function getHubAdminDashboard(filtersInput: unknown) {
   if (filters.enquiry_type) query.set("enquiry_type", "eq." + filters.enquiry_type);
   if (filters.status) query.set("status", "eq." + filters.status);
 
-  const [enquiries, settingsRows] = await Promise.all([
+  const [enquiries, settingsRows, statusCountEntries] = await Promise.all([
     restRequest<EnquiryRow[]>("enquiries?" + query.toString()),
     restRequest<Array<{ settings: unknown }>>("hub_settings?select=settings&id=eq.true"),
+    Promise.all(
+      enquiryStatusOrder.map(
+        async (status) => [status, await countEnquiriesByStatus(status)] as const,
+      ),
+    ),
   ]);
 
   const settingsRow = settingsRows[0];
   if (!settingsRow) throw new Error("Hub settings have not been initialised.");
   const hasMore = enquiries.length > 100;
+  const counts = Object.fromEntries(statusCountEntries) as EnquiryStatusCounts;
+
   return {
     adminEmail: admin.email,
     enquiries: enquiries.slice(0, 100),
+    counts,
     hasMore,
     nextOffset: hasMore ? filters.offset + 100 : null,
     settings: hubSettingsSchema.parse(settingsRow.settings) as HubSettings,
