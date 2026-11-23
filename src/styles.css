@@ -71,12 +71,14 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-accent-pink: var(--accent-pink);
+  --color-tertiary: var(--tertiary);
   --color-pink-soft: var(--pink-soft);
   --color-lavender-soft: var(--lavender-soft);
   --color-hub-footer: var(--hub-footer);
   --color-hub-footer-foreground: var(--hub-footer-foreground);
-  --font-display: "Playfair Display", Georgia, serif;
-  --font-sans: "Inter", Arial, sans-serif;
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-sans: "Figtree", sans-serif;
+  --font-accent: "Josefin Sans", sans-serif;
 }
 
 :root {
@@ -94,6 +96,7 @@
   --muted: oklch(0.972 0.016 350);
   --muted-foreground: oklch(0.48 0.026 305);
   --accent: oklch(0.66 0.19 353.6);
+  --tertiary: oklch(0.78 0.13 78);
   --accent-foreground: oklch(0.18 0.035 305);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
@@ -134,6 +137,7 @@
   --muted: oklch(0.29 0.035 305);
   --muted-foreground: oklch(0.77 0.02 305);
   --accent: oklch(0.74 0.16 354);
+  --tertiary: oklch(0.84 0.12 82);
   --accent-foreground: oklch(0.18 0.035 305);
   --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: oklch(0.97 0.008 350);
@@ -175,7 +179,13 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 500;
+    font-weight: 600;
+  }
+
+  .eyebrow,
+  .site-header nav a,
+  .nav-more summary {
+    font-family: var(--font-accent);
   }
 }
 
@@ -228,6 +238,32 @@ html {
 }
 .site-container { width: min(100% - 2.5rem, 82rem); }
 .display-title { letter-spacing: -0.045em; }
+
+.gradient-text {
+  color: var(--primary);
+  background-image: linear-gradient(112deg, var(--primary) 0%, var(--accent) 54%, var(--tertiary) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-decoration-color: var(--accent);
+}
+
+.hub-hero-image,
+.hub-page-visual img {
+  object-fit: contain;
+  padding: clamp(1rem, 3vw, 2.25rem);
+  background: white;
+}
+
+.hub-hero-image { padding: clamp(1.25rem, 4vw, 3rem); }
+
+@media (forced-colors: active) {
+  .gradient-text {
+    color: CanvasText;
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
 .eyebrow { letter-spacing: 0.14em; }
 section { scroll-margin-top: 5rem; }
 
