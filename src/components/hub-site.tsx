@@ -670,11 +670,23 @@ export function HubPage({
               {page.description}
             </p>
           </div>
-          <figure className="hub-page-visual">
+          <figure
+            className={
+              page.image?.includes("Elegant%20Pink%20and%20Gold") ||
+              page.image?.includes("Luxury%20Purple%20and%20Gold")
+                ? "hub-page-visual hub-page-product-visual"
+                : "hub-page-visual"
+            }
+          >
             <img
               src={page.image ?? "/images/hub-hero.webp"}
               alt={page.imageAlt ?? "Hair and beauty professionals at work"}
-              className="aspect-[5/4] w-full object-cover"
+              className={
+                page.image?.includes("Elegant%20Pink%20and%20Gold") ||
+                page.image?.includes("Luxury%20Purple%20and%20Gold")
+                  ? "aspect-[5/4] w-full object-contain"
+                  : "aspect-[5/4] w-full object-cover"
+              }
               fetchPriority="high"
             />
             <figcaption className="flex items-center justify-between gap-3 border-t border-border bg-white px-4 py-3 text-xs text-muted-foreground">
