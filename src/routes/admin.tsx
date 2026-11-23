@@ -285,7 +285,8 @@ function AdminRoute() {
           <Metric label="Responded" value={counts.Responded} />
           <Metric label="Closed" value={counts.Closed} />
           <p className="text-xs text-muted-foreground sm:col-span-2 xl:col-span-4">
-            Status totals include all saved enquiries and are independent of the current list filters.
+            Status totals include all saved enquiries and are independent of the current list
+            filters.
           </p>
         </section>
 
