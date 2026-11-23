@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   validate:
@@ -25,19 +25,8 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Format the Hub implementation
-        run: bunx prettier --write src/components/hub-site.tsx src/components/enquiry-form.tsx src/lib/hub-content.ts src/lib/enquiry-schema.ts src/lib/admin-authorization.ts src/lib/enquiry-workflow.ts src/lib/hub-backend.server.ts src/lib/hub-backend.functions.ts src/lib/hub-settings.ts src/lib/hub-settings-context.tsx src/lib/public-settings.server.ts src/lib/public-settings.functions.ts src/routes/__root.tsx src/routes/contact.tsx src/routes/admin.tsx src/test/hub-content.test.ts src/test/enquiry-schema.test.ts src/test/enquiry-workflow.test.ts src/test/enquiry-security.test.ts
-
-      - name: Commit formatting on main
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: |
-          if [[ -n "$(git status --porcelain)" ]]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add src/components/hub-site.tsx src/components/enquiry-form.tsx src/lib/hub-content.ts src/lib/enquiry-schema.ts src/lib/admin-authorization.ts src/lib/enquiry-workflow.ts src/lib/hub-backend.server.ts src/lib/hub-backend.functions.ts src/lib/hub-settings.ts src/lib/hub-settings-context.tsx src/lib/public-settings.server.ts src/lib/public-settings.functions.ts src/routes/__root.tsx src/routes/contact.tsx src/routes/admin.tsx src/test/hub-content.test.ts src/test/enquiry-schema.test.ts src/test/enquiry-workflow.test.ts src/test/enquiry-security.test.ts
-            git commit -m "Format Hub public page implementation"
-            git push
-          fi
+      - name: Check formatting
+        run: bunx prettier --check src/components/hub-site.tsx src/components/enquiry-form.tsx src/lib/hub-content.ts src/lib/enquiry-schema.ts src/lib/admin-authorization.ts src/lib/enquiry-workflow.ts src/lib/admin-counts.ts src/lib/hub-backend.server.ts src/lib/hub-backend.functions.ts src/lib/hub-settings.ts src/lib/hub-settings-context.tsx src/lib/public-settings.server.ts src/lib/public-settings.functions.ts src/routes/__root.tsx src/routes/contact.tsx src/routes/admin.tsx src/test/hub-content.test.ts src/test/enquiry-schema.test.ts src/test/enquiry-workflow.test.ts src/test/enquiry-security.test.ts src/test/admin-counts.test.ts
 
       - name: Lint
         run: bun run lint
