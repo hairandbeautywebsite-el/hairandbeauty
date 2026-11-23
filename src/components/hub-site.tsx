@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -583,6 +583,49 @@ function ValuePoint({ icon, title, text }: { icon: ReactNode; title: string; tex
   );
 }
 
+function BeautyModelViewer({ src, alt }: { src: string; alt: string }) {
+  useEffect(() => {
+    const selector = "script[data-beauty-model-viewer]";
+    if (!document.querySelector(selector)) {
+      const script = document.createElement("script");
+      script.type = "module";
+      script.src = "https://ajax.googleapis.com/ajax/libs/model-viewer/4.1.0/model-viewer.min.js";
+      script.dataset.beautyModelViewer = "true";
+      document.head.appendChild(script);
+    }
+
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const viewer = document.querySelectorAll("model-viewer");
+    const syncMotionPreference = () => {
+      viewer.forEach((element) => {
+        if (motionPreference.matches) element.removeAttribute("auto-rotate");
+        else element.setAttribute("auto-rotate", "");
+      });
+    };
+    syncMotionPreference();
+    motionPreference.addEventListener("change", syncMotionPreference);
+    return () => motionPreference.removeEventListener("change", syncMotionPreference);
+  }, []);
+
+  return (
+    <model-viewer
+      src={src}
+      alt={alt}
+      className="hub-beauty-model"
+      auto-rotate
+      auto-rotate-delay="0"
+      rotation-per-second="8deg"
+      camera-controls
+      disable-zoom
+      interaction-prompt="none"
+      shadow-intensity="0.65"
+      exposure="1"
+      loading="eager"
+      reveal="auto"
+    />
+  );
+}
+
 export function HubPage({
   pageKey,
   initialEnquiryType,
@@ -619,13 +662,17 @@ export function HubPage({
           </div>
           <figure
             className={
-              page.image?.includes("Elegant%20Pink%20and%20Gold") ||
-              page.image?.includes("Luxury%20Purple%20and%20Gold")
-                ? "hub-page-visual hub-page-product-visual"
-                : "hub-page-visual"
+              page.model
+                ? "hub-page-visual hub-page-model-visual"
+                : page.image?.includes("Elegant%20Pink%20and%20Gold") ||
+                    page.image?.includes("Luxury%20Purple%20and%20Gold")
+                  ? "hub-page-visual hub-page-product-visual"
+                  : "hub-page-visual"
             }
           >
-            {page.image?.includes("Elegant%20Pink%20and%20Gold") || page.image?.includes("Luxury%20Purple%20and%20Gold") ? (
+            {page.model ? (
+              <BeautyModelViewer src={page.model} alt={page.modelAlt ?? page.imageAlt ?? page.title} />
+            ) : page.image?.includes("Elegant%20Pink%20and%20Gold") || page.image?.includes("Luxury%20Purple%20and%20Gold") ? (
               <img src={page.image} alt={page.imageAlt ?? "Hair and beauty product collection"} className="aspect-[5/4] w-full object-contain" fetchPriority="high" />
             ) : (
               <div className="hub-photo-frame hub-page-photo-frame">

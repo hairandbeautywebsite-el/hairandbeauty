@@ -603,3 +603,52 @@ body, .min-h-screen { background: #fff; }
   border-radius: 1.8rem 1.8rem 0 0;
   transform-origin: bottom center;
 }
+
+
+/* Quiet, product-led 3D hero displays for the workstation and training pages. */
+.hub-page-model-visual {
+  position: relative;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  isolation: isolate;
+}
+
+.hub-page-model-visual::before {
+  position: absolute;
+  z-index: -1;
+  inset: 12% 8%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, oklch(0.96 0.035 302 / 72%) 0%, transparent 70%);
+  content: "";
+  pointer-events: none;
+}
+
+.hub-beauty-model {
+  display: block;
+  width: 100%;
+  height: clamp(320px, 38vw, 460px);
+  background: transparent;
+  --poster-color: transparent;
+  --progress-bar-color: var(--color-accent);
+  --progress-bar-height: 2px;
+}
+
+.hub-page-model-visual figcaption {
+  border-top: 0;
+  padding-inline: 0;
+}
+
+@media (max-width: 767px) {
+  .hub-beauty-model {
+    height: 340px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-beauty-model {
+    --progress-bar-height: 0;
+  }
+}
