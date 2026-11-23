@@ -61,7 +61,9 @@ function getConfig(): SupabaseConfig {
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
   if (!url || !anonKey || !serviceRoleKey) {
-    throw new Error("The Hub enquiry service is not configured. Please use the published contact details.");
+    throw new Error(
+      "The Hub enquiry service is not configured. Please use the published contact details.",
+    );
   }
 
   return { url, anonKey, serviceRoleKey };
@@ -215,7 +217,11 @@ async function refreshAdminSession(session: AdminSession): Promise<AdminSession 
   return nextSession;
 }
 
-async function currentAdmin(): Promise<{ id: string; email: string; session: AdminSession } | null> {
+async function currentAdmin(): Promise<{
+  id: string;
+  email: string;
+  session: AdminSession;
+} | null> {
   let session = readAdminCookie();
   if (!session) return null;
 
@@ -261,7 +267,9 @@ async function sha256(value: string): Promise<string> {
 async function hashClientIp(ip: string): Promise<string> {
   const secret = process.env.ENQUIRY_IP_HASH_SECRET;
   if (!secret || secret.length < 32) {
-    throw new Error("The enquiry service is temporarily unavailable. Please contact the Hub directly.");
+    throw new Error(
+      "The enquiry service is temporarily unavailable. Please contact the Hub directly.",
+    );
   }
 
   const key = await crypto.subtle.importKey(
@@ -341,17 +349,14 @@ async function sendEnquiryNotification(id: string, data: EnquirySubmission): Pro
 }
 
 async function markNotification(id: string, status: "sent" | "failed"): Promise<void> {
-  await restRequest(
-    "enquiries?id=eq." + encodeURIComponent(id),
-    {
-      method: "PATCH",
-      body: {
-        email_notification_status: status,
-        email_notification_error: status === "failed" ? "notification_delivery_failed" : null,
-      },
-      prefer: "return=minimal",
+  await restRequest("enquiries?id=eq." + encodeURIComponent(id), {
+    method: "PATCH",
+    body: {
+      email_notification_status: status,
+      email_notification_error: status === "failed" ? "notification_delivery_failed" : null,
     },
-  );
+    prefer: "return=minimal",
+  });
 }
 
 export async function submitPublicEnquiry(input: EnquirySubmission) {
@@ -398,12 +403,18 @@ export async function submitPublicEnquiry(input: EnquirySubmission) {
       } catch (error) {
         const message = error instanceof Error ? error.message : "";
         if (message.includes("rate_limited")) {
-          throw new Error("Too many enquiries have been sent from this connection. Please try again later.");
+          throw new Error(
+            "Too many enquiries have been sent from this connection. Please try again later.",
+          );
         }
         if (message.includes("idempotency_conflict")) {
-          throw new Error("This submission could not be confirmed. Please refresh the form and try again.");
+          throw new Error(
+            "This submission could not be confirmed. Please refresh the form and try again.",
+          );
         }
-        throw new Error("The enquiry could not be saved. Please try again or contact the Hub directly.");
+        throw new Error(
+          "The enquiry could not be saved. Please try again or contact the Hub directly.",
+        );
       }
     },
     notify: sendEnquiryNotification,
@@ -432,7 +443,9 @@ export async function signInHubAdmin(email: string, password: string) {
   });
 
   if (!auth.ok || !auth.data?.access_token || !auth.data.refresh_token) {
-    throw new Error("Sign-in failed. Check your credentials and confirm that admin access has been provisioned.");
+    throw new Error(
+      "Sign-in failed. Check your credentials and confirm that admin access has been provisioned.",
+    );
   }
 
   const session: AdminSession = {
@@ -539,18 +552,15 @@ export async function saveHubSettings(input: unknown) {
   const admin = await requireAdmin();
   setPrivateResponseHeaders();
   const settings = hubSettingsSchema.parse(input);
-  const saved = await restRequest<Array<{ settings: HubSettings }>>(
-    "hub_settings?on_conflict=id",
-    {
-      method: "POST",
-      body: {
-        id: true,
-        settings,
-        updated_by: admin.id,
-      },
-      prefer: "resolution=merge-duplicates,return=representation",
+  const saved = await restRequest<Array<{ settings: HubSettings }>>("hub_settings?on_conflict=id", {
+    method: "POST",
+    body: {
+      id: true,
+      settings,
+      updated_by: admin.id,
     },
-  );
+    prefer: "resolution=merge-duplicates,return=representation",
+  });
   const savedRow = saved[0];
   if (!savedRow) throw new Error("Hub settings could not be saved.");
   return { success: true, settings: savedRow.settings };

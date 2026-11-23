@@ -117,56 +117,58 @@ export const adminUpdateEnquirySchema = z.object({
   internal_notes: z.string().trim().max(5000),
 });
 
-export const hubSettingsSchema = z.object({
-  contact: z.object({
-    businessName: z.string().trim().min(2).max(160),
-    operator: z.string().trim().min(2).max(160),
-    email: z.string().trim().email().max(254),
-    phone: z.string().trim().min(5).max(40),
-    whatsapp: z.string().trim().min(5).max(40),
-    address: z.string().trim().min(5).max(300),
-    hours: z.string().trim().min(3).max(100),
-    hoursNote: z.string().trim().min(3).max(160),
-    mapHref: z
-      .string()
-      .url()
-      .max(500)
-      .refine((value) => {
-        try {
-          return new URL(value).protocol === "https:";
-        } catch {
-          return false;
-        }
-      }),
-  }),
-  workstations: z.object({
-    capacity: z.number().int().min(1).max(100),
-    prices: z
+export const hubSettingsSchema = z
+  .object({
+    contact: z.object({
+      businessName: z.string().trim().min(2).max(160),
+      operator: z.string().trim().min(2).max(160),
+      email: z.string().trim().email().max(254),
+      phone: z.string().trim().min(5).max(40),
+      whatsapp: z.string().trim().min(5).max(40),
+      address: z.string().trim().min(5).max(300),
+      hours: z.string().trim().min(3).max(100),
+      hoursNote: z.string().trim().min(3).max(160),
+      mapHref: z
+        .string()
+        .url()
+        .max(500)
+        .refine((value) => {
+          try {
+            return new URL(value).protocol === "https:";
+          } catch {
+            return false;
+          }
+        }),
+    }),
+    workstations: z.object({
+      capacity: z.number().int().min(1).max(100),
+      prices: z
+        .array(
+          z.object({
+            period: z.enum(["Daily", "Weekly", "Monthly"]),
+            price: z.number().int().min(0).max(1000000),
+          }),
+        )
+        .length(3),
+    }),
+    faqs: z
       .array(
         z.object({
-          period: z.enum(["Daily", "Weekly", "Monthly"]),
-          price: z.number().int().min(0).max(1000000),
+          question: z.string().trim().min(5).max(240),
+          answer: z.string().trim().min(10).max(2000),
         }),
       )
-      .length(3),
-  }),
-  faqs: z
-    .array(
-      z.object({
-        question: z.string().trim().min(5).max(240),
-        answer: z.string().trim().min(10).max(2000),
-      }),
-    )
-    .length(6),
-}).superRefine((settings, context) => {
-  const periods = settings.workstations.prices.map((item) => item.period);
-  if (new Set(periods).size !== 3) {
-    context.addIssue({
-      code: z.ZodIssueCode.custom,
-      message: "Enter one price for each rental period: Daily, Weekly and Monthly.",
-      path: ["workstations", "prices"],
-    });
-  }
-});
+      .length(6),
+  })
+  .superRefine((settings, context) => {
+    const periods = settings.workstations.prices.map((item) => item.period);
+    if (new Set(periods).size !== 3) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Enter one price for each rental period: Daily, Weekly and Monthly.",
+        path: ["workstations", "prices"],
+      });
+    }
+  });
 
 export type HubSettings = z.infer<typeof hubSettingsSchema>;

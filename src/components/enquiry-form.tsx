@@ -192,7 +192,10 @@ export function EnquiryForm({ initialType = "general_contact" }: { initialType?:
 
       {showService ? (
         <div className="grid gap-5 sm:grid-cols-2">
-          <label className="grid gap-2 text-sm font-medium text-foreground" htmlFor="enquiry-service">
+          <label
+            className="grid gap-2 text-sm font-medium text-foreground"
+            htmlFor="enquiry-service"
+          >
             Service required
             <select
               id="enquiry-service"
@@ -213,7 +216,12 @@ export function EnquiryForm({ initialType = "general_contact" }: { initialType?:
           </label>
           <label className="grid gap-2 text-sm font-medium text-foreground" htmlFor="enquiry-date">
             Preferred date
-            <input id="enquiry-date" name="preferred_date" type="date" className="hub-form-control" />
+            <input
+              id="enquiry-date"
+              name="preferred_date"
+              type="date"
+              className="hub-form-control"
+            />
           </label>
         </div>
       ) : null}
@@ -221,7 +229,10 @@ export function EnquiryForm({ initialType = "general_contact" }: { initialType?:
       {showWorkstation ? (
         <>
           <div className="grid gap-5 sm:grid-cols-2">
-            <label className="grid gap-2 text-sm font-medium text-foreground" htmlFor="enquiry-rental">
+            <label
+              className="grid gap-2 text-sm font-medium text-foreground"
+              htmlFor="enquiry-rental"
+            >
               Rental period
               <select
                 id="enquiry-rental"
@@ -238,7 +249,10 @@ export function EnquiryForm({ initialType = "general_contact" }: { initialType?:
                 <option value="Monthly">Monthly</option>
               </select>
             </label>
-            <label className="grid gap-2 text-sm font-medium text-foreground" htmlFor="enquiry-offer">
+            <label
+              className="grid gap-2 text-sm font-medium text-foreground"
+              htmlFor="enquiry-offer"
+            >
               Services you offer
               <input
                 id="enquiry-offer"
@@ -249,7 +263,10 @@ export function EnquiryForm({ initialType = "general_contact" }: { initialType?:
               />
             </label>
           </div>
-          <label className="grid gap-2 text-sm font-medium text-foreground" htmlFor="enquiry-experience">
+          <label
+            className="grid gap-2 text-sm font-medium text-foreground"
+            htmlFor="enquiry-experience"
+          >
             Experience and background
             <textarea
               id="enquiry-experience"
@@ -264,7 +281,10 @@ export function EnquiryForm({ initialType = "general_contact" }: { initialType?:
 
       {showTraining ? (
         <div className="grid gap-5 sm:grid-cols-2">
-          <label className="grid gap-2 text-sm font-medium text-foreground" htmlFor="enquiry-training">
+          <label
+            className="grid gap-2 text-sm font-medium text-foreground"
+            htmlFor="enquiry-training"
+          >
             Training topic
             <input
               id="enquiry-training"
@@ -274,7 +294,10 @@ export function EnquiryForm({ initialType = "general_contact" }: { initialType?:
               className="hub-form-control"
             />
           </label>
-          <label className="grid gap-2 text-sm font-medium text-foreground" htmlFor="enquiry-training-date">
+          <label
+            className="grid gap-2 text-sm font-medium text-foreground"
+            htmlFor="enquiry-training-date"
+          >
             Preferred date or period
             <input
               id="enquiry-training-date"
@@ -319,13 +342,7 @@ export function EnquiryForm({ initialType = "general_contact" }: { initialType?:
 
       <div aria-hidden="true" className="absolute -left-[10000px] top-auto size-px overflow-hidden">
         <label htmlFor="enquiry-website">Leave this field empty</label>
-        <input
-          id="enquiry-website"
-          name="website"
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-        />
+        <input id="enquiry-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
       <label className="flex items-start gap-3 text-sm leading-6 text-muted-foreground">
@@ -335,16 +352,24 @@ export function EnquiryForm({ initialType = "general_contact" }: { initialType?:
           required
           className="mt-1 size-4 shrink-0 accent-primary"
         />
-        <span>I acknowledge that the Hub will use the details I provide to respond to this enquiry.</span>
+        <span>
+          I acknowledge that the Hub will use the details I provide to respond to this enquiry.
+        </span>
       </label>
 
       {error ? (
-        <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">
+        <p
+          role="alert"
+          className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive"
+        >
           {error}
         </p>
       ) : null}
       {success ? (
-        <p role="status" className="rounded-lg border border-primary/20 bg-primary/5 p-3 text-sm text-foreground">
+        <p
+          role="status"
+          className="rounded-lg border border-primary/20 bg-primary/5 p-3 text-sm text-foreground"
+        >
           {success}
         </p>
       ) : null}

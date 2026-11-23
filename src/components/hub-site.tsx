@@ -316,8 +316,8 @@ export function HubHome() {
   const prices = settings.workstations.prices.map((option) => ({
     ...option,
     note:
-      defaultWorkstationPrices.find((defaultOption) => defaultOption.period === option.period)?.note ??
-      "Ask the Hub about this rental period.",
+      defaultWorkstationPrices.find((defaultOption) => defaultOption.period === option.period)
+        ?.note ?? "Ask the Hub about this rental period.",
   }));
   const dailyPrice = prices.find((option) => option.period === "Daily")?.price ?? 0;
 
@@ -349,7 +349,8 @@ export function HubHome() {
                 <MapPin aria-hidden="true" className="size-4 text-primary" /> Belgravia, East London
               </span>
               <span className="inline-flex items-center gap-2">
-                <Clock3 aria-hidden="true" className="size-4 text-primary" /> {contact.hours} · {contact.hoursNote}
+                <Clock3 aria-hidden="true" className="size-4 text-primary" /> {contact.hours} ·{" "}
+                {contact.hoursNote}
               </span>
             </div>
           </div>
@@ -379,7 +380,10 @@ export function HubHome() {
       <section className="border-y border-border bg-white">
         <div className="site-container grid gap-5 py-6 sm:grid-cols-3 sm:gap-8">
           <StatPoint value={String(settings.workstations.capacity)} label="workstation capacity" />
-          <StatPoint value={"R" + dailyPrice.toLocaleString("en-ZA")} label="daily workstation rental" />
+          <StatPoint
+            value={"R" + dailyPrice.toLocaleString("en-ZA")}
+            label="daily workstation rental"
+          />
           <StatPoint value="3 options" label="daily, weekly and monthly rental" />
         </div>
       </section>
@@ -486,7 +490,11 @@ export function HubHome() {
           <SectionIntro
             eyebrow="Work from the Hub"
             title="A workstation that fits your rhythm."
-            text={"Choose a rental period and ask us about availability. Capacity is " + settings.workstations.capacity + " workstations."}
+            text={
+              "Choose a rental period and ask us about availability. Capacity is " +
+              settings.workstations.capacity +
+              " workstations."
+            }
           />
           <Button asChild variant="outline" className="shrink-0">
             <Link to="/workstations">
@@ -681,7 +689,9 @@ export function HubPage({
 
       {page.layout === "pricing" ? <WorkstationContent page={page} /> : null}
       {page.layout === "faq" ? <FaqContent page={page} /> : null}
-      {page.layout === "contact" ? <ContactContent page={page} initialType={initialEnquiryType} /> : null}
+      {page.layout === "contact" ? (
+        <ContactContent page={page} initialType={initialEnquiryType} />
+      ) : null}
       {page.layout === "gallery" && page.items ? <ItemGallery items={page.items} /> : null}
       {page.layout === "editorial" || page.layout === "grid" || page.layout === "list" ? (
         <>
@@ -793,8 +803,8 @@ function WorkstationContent({ page }: { page: (typeof hubPages)[PageKey] }) {
   const prices = settings.workstations.prices.map((option) => ({
     ...option,
     note:
-      defaultWorkstationPrices.find((defaultOption) => defaultOption.period === option.period)?.note ??
-      "Ask the Hub about this rental period.",
+      defaultWorkstationPrices.find((defaultOption) => defaultOption.period === option.period)
+        ?.note ?? "Ask the Hub about this rental period.",
   }));
 
   return (
@@ -807,7 +817,9 @@ function WorkstationContent({ page }: { page: (typeof hubPages)[PageKey] }) {
             <p className="mt-5 text-base leading-8 text-muted-foreground">{page.sectionText}</p>
           </div>
           <div className="hub-capacity-card">
-            <span className="font-display text-5xl text-primary">{settings.workstations.capacity}</span>
+            <span className="font-display text-5xl text-primary">
+              {settings.workstations.capacity}
+            </span>
             <span className="text-sm font-medium leading-5 text-foreground">
               workstation
               <br />
@@ -971,11 +983,7 @@ function ContactContent({
           <p className="mt-4 max-w-md leading-7 text-muted-foreground">{page.sectionText}</p>
 
           <div className="mt-8 grid gap-5 border-t border-border pt-6">
-            <ContactDetail
-              icon={<BuildingMark />}
-              label="Operated by"
-              value={contact.operator}
-            />
+            <ContactDetail icon={<BuildingMark />} label="Operated by" value={contact.operator} />
             <ContactDetail
               icon={<MapPin aria-hidden="true" />}
               label="Visit us"

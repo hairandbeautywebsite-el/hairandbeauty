@@ -117,7 +117,9 @@ function AdminRoute() {
       setPageOffset(0);
       setSettingsJson(JSON.stringify(result.settings, null, 2));
     } catch (error) {
-      setSettingsMessage(error instanceof Error ? error.message : "The enquiry list could not be refreshed.");
+      setSettingsMessage(
+        error instanceof Error ? error.message : "The enquiry list could not be refreshed.",
+      );
     } finally {
       setBusy(false);
     }
@@ -138,7 +140,9 @@ function AdminRoute() {
       setPageOffset(offset);
       setSettingsJson(JSON.stringify(result.settings, null, 2));
     } catch (error) {
-      setSettingsMessage(error instanceof Error ? error.message : "The enquiry page could not be loaded.");
+      setSettingsMessage(
+        error instanceof Error ? error.message : "The enquiry page could not be loaded.",
+      );
     } finally {
       setBusy(false);
     }
@@ -220,7 +224,10 @@ function AdminRoute() {
               />
             </label>
             {loginError ? (
-              <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">
+              <p
+                role="alert"
+                className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive"
+              >
                 {loginError}
               </p>
             ) : null}
@@ -228,7 +235,10 @@ function AdminRoute() {
               {busy ? "Signing in…" : "Sign in"}
             </Button>
           </form>
-          <a href="/" className="mt-6 inline-block text-sm font-semibold text-primary hover:underline">
+          <a
+            href="/"
+            className="mt-6 inline-block text-sm font-semibold text-primary hover:underline"
+          >
             Return to the public website
           </a>
         </div>
@@ -265,12 +275,17 @@ function AdminRoute() {
       </header>
 
       <div className="site-container grid gap-8 py-8">
-        <section aria-label="Enquiry status overview" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <section
+          aria-label="Enquiry status overview"
+          className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4"
+        >
           <Metric label="New" value={counts.new} />
           <Metric label="In progress" value={counts.progress} />
           <Metric label="Responded" value={counts.responded} />
           <Metric label="Closed" value={counts.closed} />
-          <p className="text-xs text-muted-foreground sm:col-span-2 xl:col-span-4">Status totals reflect the currently displayed page of matching enquiries.</p>
+          <p className="text-xs text-muted-foreground sm:col-span-2 xl:col-span-4">
+            Status totals reflect the currently displayed page of matching enquiries.
+          </p>
         </section>
 
         <section className="rounded-2xl border border-border bg-white p-5 shadow-sm sm:p-6">
@@ -283,7 +298,10 @@ function AdminRoute() {
               </p>
             </div>
           </div>
-          <form onSubmit={handleFilter} className="mt-6 grid gap-3 md:grid-cols-[1.2fr_1fr_1fr_auto]">
+          <form
+            onSubmit={handleFilter}
+            className="mt-6 grid gap-3 md:grid-cols-[1.2fr_1fr_1fr_auto]"
+          >
             <label className="grid gap-1 text-xs font-semibold text-muted-foreground">
               Search name, phone or email
               <input
@@ -331,7 +349,11 @@ function AdminRoute() {
           <div className="mt-6 grid gap-4">
             {enquiries.length ? (
               enquiries.map((enquiry) => (
-                <EnquiryCard key={enquiry.id} enquiry={enquiry} onSaved={() => router.invalidate()} />
+                <EnquiryCard
+                  key={enquiry.id}
+                  enquiry={enquiry}
+                  onSaved={() => router.invalidate()}
+                />
               ))
             ) : (
               <p className="rounded-xl border border-dashed border-border px-4 py-10 text-center text-sm text-muted-foreground">
@@ -348,7 +370,9 @@ function AdminRoute() {
             >
               Previous page
             </Button>
-            <span className="text-xs text-muted-foreground">Page {Math.floor(pageOffset / 100) + 1}</span>
+            <span className="text-xs text-muted-foreground">
+              Page {Math.floor(pageOffset / 100) + 1}
+            </span>
             <Button
               type="button"
               variant="outline"
@@ -364,8 +388,8 @@ function AdminRoute() {
           <p className="eyebrow">Business configuration</p>
           <h2 className="mt-2 text-2xl text-foreground">Contact, hours, rental and FAQs</h2>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
-            Edit the structured settings below. The server validates the contact details, workstation
-            capacity, all three rental prices and the six FAQ entries before saving.
+            Edit the structured settings below. The server validates the contact details,
+            workstation capacity, all three rental prices and the six FAQ entries before saving.
           </p>
           <label className="mt-5 grid gap-2 text-sm font-medium" htmlFor="hub-settings-json">
             Hub settings (JSON)
@@ -384,7 +408,10 @@ function AdminRoute() {
             </p>
           ) : null}
           <div className="mt-4 flex flex-wrap justify-end gap-2">
-            <Button variant="outline" onClick={() => setSettingsJson(JSON.stringify(dashboard?.settings ?? {}, null, 2))}>
+            <Button
+              variant="outline"
+              onClick={() => setSettingsJson(JSON.stringify(dashboard?.settings ?? {}, null, 2))}
+            >
               Reset editor
             </Button>
             <Button onClick={handleSettingsSave} disabled={busy}>
@@ -444,11 +471,14 @@ function EnquiryCard({
         <div className="min-w-0">
           <h3 className="font-semibold text-foreground">{enquiry.full_name}</h3>
           <p className="mt-1 text-xs text-muted-foreground">
-            {enquiryTypeLabels[enquiry.enquiry_type]} · {new Date(enquiry.created_at).toLocaleString("en-ZA")}
+            {enquiryTypeLabels[enquiry.enquiry_type]} ·{" "}
+            {new Date(enquiry.created_at).toLocaleString("en-ZA")}
           </p>
         </div>
         <span className="rounded-full bg-lavender-soft px-3 py-1 text-xs font-semibold text-primary">
-          {enquiry.email_notification_status === "sent" ? "Email notified" : "Email " + enquiry.email_notification_status}
+          {enquiry.email_notification_status === "sent"
+            ? "Email notified"
+            : "Email " + enquiry.email_notification_status}
         </span>
       </div>
       <div className="mt-4 grid gap-2 text-sm text-muted-foreground sm:grid-cols-2">
@@ -460,7 +490,9 @@ function EnquiryCard({
         {enquiry.preferred_date ? <p>Preferred date: {enquiry.preferred_date}</p> : null}
         {enquiry.rental_period ? <p>Rental period: {enquiry.rental_period}</p> : null}
       </div>
-      <p className="mt-4 whitespace-pre-wrap text-sm leading-7 text-foreground">{enquiry.message}</p>
+      <p className="mt-4 whitespace-pre-wrap text-sm leading-7 text-foreground">
+        {enquiry.message}
+      </p>
       {enquiry.experience ? (
         <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-muted-foreground">
           Experience: {enquiry.experience}
@@ -495,7 +527,11 @@ function EnquiryCard({
           {saving ? "Saving…" : "Save update"}
         </Button>
       </div>
-      {message ? <p role="status" className="mt-2 text-xs text-muted-foreground">{message}</p> : null}
+      {message ? (
+        <p role="status" className="mt-2 text-xs text-muted-foreground">
+          {message}
+        </p>
+      ) : null}
     </article>
   );
 }

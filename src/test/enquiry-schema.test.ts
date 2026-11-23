@@ -46,9 +46,8 @@ describe("enquiry submission validation", () => {
 
   it("requires privacy acknowledgement and a contact method", () => {
     expect(
-      enquirySubmissionSchema.safeParse(
-        validSubmission({ privacy_acknowledged: false as true }),
-      ).success,
+      enquirySubmissionSchema.safeParse(validSubmission({ privacy_acknowledged: false as true }))
+        .success,
     ).toBe(false);
     expect(
       enquirySubmissionSchema.safeParse(validSubmission({ phone: "", email: "" })).success,
@@ -60,9 +59,8 @@ describe("enquiry submission validation", () => {
       enquirySubmissionSchema.safeParse(validSubmission({ enquiry_type: "service" })).success,
     ).toBe(false);
     expect(
-      enquirySubmissionSchema.safeParse(
-        validSubmission({ enquiry_type: "workstation_rental" }),
-      ).success,
+      enquirySubmissionSchema.safeParse(validSubmission({ enquiry_type: "workstation_rental" }))
+        .success,
     ).toBe(false);
     expect(
       enquirySubmissionSchema.safeParse(validSubmission({ enquiry_type: "partnership" })).success,

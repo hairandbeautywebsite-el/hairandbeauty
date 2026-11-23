@@ -1,9 +1,4 @@
-import {
-  hubContact,
-  hubPages,
-  workstationCapacity,
-  workstationPrices,
-} from "@/lib/hub-content";
+import { hubContact, hubPages, workstationCapacity, workstationPrices } from "@/lib/hub-content";
 import type { HubSettings } from "@/lib/enquiry-schema";
 
 export const defaultHubSettings: HubSettings = {
