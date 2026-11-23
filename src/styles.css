@@ -230,3 +230,277 @@ html {
 .display-title { letter-spacing: -0.045em; }
 .eyebrow { letter-spacing: 0.14em; }
 section { scroll-margin-top: 5rem; }
+
+
+/* Hair & Beauty Creative Hub page system */
+.skip-link {
+  position: absolute;
+  z-index: 100;
+  top: -5rem;
+  left: 1rem;
+  border-radius: 0.75rem;
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  box-shadow: 0 8px 24px oklch(0.2 0.04 300 / 18%);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-ring);
+  outline-offset: 3px;
+}
+
+.site-header {
+  box-shadow: 0 1px 0 oklch(0.25 0.03 300 / 3%);
+}
+
+.nav-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.hub-home-hero {
+  background: var(--color-background);
+}
+
+.hub-hero-visual {
+  position: relative;
+  max-width: 46rem;
+  margin-inline: auto;
+  padding: 0 0 1.75rem 1.25rem;
+}
+
+.hub-hero-visual::before {
+  position: absolute;
+  z-index: 0;
+  right: 0;
+  bottom: 0;
+  width: 76%;
+  height: 72%;
+  border-radius: 1.5rem;
+  background: var(--color-lavender-soft);
+  content: "";
+}
+
+.hub-hero-image {
+  position: relative;
+  z-index: 1;
+  border: 1px solid var(--color-border);
+  border-radius: 1.5rem;
+  background: white;
+  box-shadow: 0 24px 60px oklch(0.25 0.04 300 / 10%);
+}
+
+.hub-hero-caption {
+  position: absolute;
+  z-index: 2;
+  right: 1rem;
+  bottom: 0;
+  display: flex;
+  max-width: min(19rem, calc(100% - 2rem));
+  align-items: center;
+  gap: 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background: white;
+  padding: 0.85rem 1rem;
+  box-shadow: 0 12px 32px oklch(0.25 0.04 300 / 12%);
+}
+
+.hub-page-hero {
+  background: var(--color-lavender-soft);
+}
+
+.hub-page-visual {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 1.5rem;
+  background: white;
+  box-shadow: 0 20px 50px oklch(0.25 0.04 300 / 8%);
+}
+
+.hub-page-visual img {
+  background: white;
+}
+
+.hub-offering-card,
+.hub-image-card,
+.hub-price-card,
+.hub-detail-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 1.1rem;
+  background: white;
+  box-shadow: 0 8px 28px oklch(0.25 0.04 300 / 4%);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.hub-offering-card:hover,
+.hub-image-card:hover,
+.hub-price-card:hover {
+  border-color: oklch(0.72 0.1 302);
+  box-shadow: 0 16px 36px oklch(0.25 0.04 300 / 9%);
+  transform: translateY(-2px);
+}
+
+.hub-image-card img,
+.hub-offering-card img {
+  background: var(--color-lavender-soft);
+}
+
+.hub-price-card {
+  padding: 1.5rem;
+}
+
+.hub-price-card-large {
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem;
+}
+
+.hub-price-card-large .button {
+  margin-top: auto;
+}
+
+.hub-detail-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.35rem;
+}
+
+.hub-detail-card-list {
+  border-left: 3px solid var(--color-accent-pink);
+}
+
+.hub-value-point {
+  border-top: 2px solid var(--color-accent-pink);
+  padding: 1.1rem 0.25rem 0;
+}
+
+.hub-capacity-card {
+  display: inline-flex;
+  min-width: 10.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  border: 1px solid oklch(0.47 0.15 301.7 / 18%);
+  border-radius: 1rem;
+  background: var(--color-lavender-soft);
+  padding: 1rem 1.25rem;
+}
+
+.hub-editorial-copy {
+  max-width: 58rem;
+  margin-inline: auto;
+}
+
+.hub-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  border: 1px solid oklch(0.66 0.19 353.6 / 24%);
+  border-radius: 1.1rem;
+  background: var(--color-pink-soft);
+  padding: 1.35rem;
+}
+
+.hub-contact-band {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  justify-content: space-between;
+  border: 1px solid var(--color-border);
+  border-radius: 1.5rem;
+  background: var(--color-lavender-soft);
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.hub-contact-form {
+  display: grid;
+  gap: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
+  background: white;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  box-shadow: 0 14px 40px oklch(0.25 0.04 300 / 6%);
+}
+
+.hub-form-control {
+  width: 100%;
+  min-height: 2.9rem;
+  border: 1px solid var(--color-input);
+  border-radius: 0.7rem;
+  background: white;
+  padding: 0.7rem 0.85rem;
+  color: var(--color-foreground);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.hub-form-control::placeholder {
+  color: var(--color-muted-foreground);
+  opacity: 0.8;
+}
+
+.hub-form-control:focus {
+  border-color: var(--color-ring);
+}
+
+.hub-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.hub-faq-item summary {
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .hub-contact-band {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+@media (max-width: 767px) {
+  .hub-hero-visual {
+    padding-left: 0.5rem;
+  }
+
+  .hub-hero-caption {
+    right: 0.5rem;
+  }
+
+  .hub-notice {
+    padding: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-offering-card,
+  .hub-image-card,
+  .hub-price-card,
+  .hub-offering-card img {
+    transition: none;
+  }
+
+  .hub-offering-card:hover,
+  .hub-image-card:hover,
+  .hub-price-card:hover {
+    transform: none;
+  }
+}

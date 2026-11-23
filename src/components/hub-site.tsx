@@ -1,21 +1,34 @@
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
+  BriefcaseBusiness,
+  CalendarDays,
+  Check,
   ChevronDown,
+  Clock3,
+  GraduationCap,
+  Handshake,
+  Mail,
+  MapPin,
   Menu,
+  MessageCircle,
+  Palette,
+  Phone,
   Scissors,
+  ShieldCheck,
   Sparkles,
+  Store,
   Users,
   X,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
+  hubContact,
   hubPages,
-  pageHead,
   workstationCapacity,
   workstationPrices,
   type HubItem,
@@ -31,32 +44,17 @@ const primaryNav = [
 ] as const;
 
 const moreNav = [
-  { label: "Branding & content", to: "/creative-studio" },
+  { label: "Branding", to: "/branding" },
   { label: "Mentorship", to: "/mentorship" },
   { label: "Partnerships", to: "/partnerships" },
   { label: "Health & safety", to: "/health-safety" },
   { label: "FAQs", to: "/faq" },
 ] as const;
 
-const contactEmail = "info@cseh.co.za";
-
-const productHeroImages: Record<PageKey, { src: string; alt: string }> = {
-  about: { src: "/Hair%20%26%20Beauty%20Purple%20Gold%20Collection-1.png", alt: "Purple and gold hair and beauty product collection" },
-  services: { src: "/Elegant%20Pink%20and%20Gold%20Makeup%20Set-2.png", alt: "Elegant pink and gold makeup product set" },
-  workstations: { src: "/Hair%20%26%20Beauty%20Purple%20Gold%20Collection-1.png", alt: "Purple and gold hair and beauty product collection" },
-  training: { src: "/Elegant%20Pink%20and%20Gold%20Makeup%20Set-2.png", alt: "Elegant pink and gold makeup product set" },
-  businessSupport: { src: "/Luxury%20Purple%20and%20Gold%20Lipstick%20Duo-3.png", alt: "Luxury purple and gold lipstick duo" },
-  creativeStudio: { src: "/Luxury%20Purple%20and%20Gold%20Lipstick%20Duo-3.png", alt: "Luxury purple and gold lipstick duo" },
-  mentorship: { src: "/Hair%20%26%20Beauty%20Purple%20Gold%20Collection-1.png", alt: "Purple and gold hair and beauty product collection" },
-  partnerships: { src: "/Elegant%20Pink%20and%20Gold%20Makeup%20Set-2.png", alt: "Elegant pink and gold makeup product set" },
-  healthSafety: { src: "/Hair%20%26%20Beauty%20Purple%20Gold%20Collection-1.png", alt: "Purple and gold hair and beauty product collection" },
-  faq: { src: "/Luxury%20Purple%20and%20Gold%20Lipstick%20Duo-3.png", alt: "Luxury purple and gold lipstick duo" },
-  contact: { src: "/Elegant%20Pink%20and%20Gold%20Makeup%20Set-2.png", alt: "Elegant pink and gold makeup product set" },
-};
-
-export function HubLayout({ children }: { children: React.ReactNode }) {
+export function HubLayout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <SiteHeader />
       {children}
       <SiteFooter />
@@ -68,67 +66,86 @@ function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur">
-      <div className="site-container flex min-h-18 items-center justify-between gap-4">
-        <Link to="/" className="flex min-w-0 items-center gap-3" aria-label="Hair & Beauty Creative Hub home">
-          <span className="grid size-10 shrink-0 place-items-center rounded-md bg-primary text-primary-foreground">
+    <header className="site-header sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
+      <div className="site-container flex min-h-[4.75rem] items-center justify-between gap-4">
+        <Link
+          to="/"
+          className="group flex min-w-0 items-center gap-3"
+          aria-label="Hair & Beauty Creative Hub home"
+          onClick={() => setMenuOpen(false)}
+        >
+          <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground shadow-sm transition-transform group-hover:-rotate-3">
             <Scissors aria-hidden="true" className="size-5" />
           </span>
           <span className="leading-tight">
-            <span className="block font-semibold text-foreground">Hair & Beauty</span>
+            <span className="block font-semibold tracking-tight text-foreground">Hair &amp; Beauty</span>
             <span className="block text-sm text-muted-foreground">Creative Hub</span>
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-5 xl:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-5 lg:flex" aria-label="Main navigation">
           {primaryNav.map((item) => (
-            <Link key={item.to} to={item.to} className="text-sm font-medium text-foreground transition-colors hover:text-primary">
+            <Link
+              key={item.to}
+              to={item.to}
+              activeProps={{ className: "text-primary" }}
+              className="text-sm font-medium text-foreground/80 transition-colors hover:text-primary"
+            >
               {item.label}
             </Link>
           ))}
-          <details className="group relative">
-            <summary className="flex cursor-pointer list-none items-center gap-1 text-sm font-medium text-foreground transition-colors hover:text-primary">
+          <details className="nav-more group relative">
+            <summary className="flex cursor-pointer list-none items-center gap-1 text-sm font-medium text-foreground/80 transition-colors hover:text-primary">
               More <ChevronDown aria-hidden="true" className="size-4 transition-transform group-open:rotate-180" />
             </summary>
-            <div className="absolute right-0 z-40 mt-3 grid min-w-56 gap-1 rounded-md border border-border bg-popover p-2 shadow-lg">
+            <div className="absolute right-0 z-50 mt-3 grid min-w-56 gap-1 rounded-xl border border-border bg-popover p-2 shadow-xl">
               {moreNav.map((item) => (
-                <Link key={item.to} to={item.to} className="rounded-sm px-3 py-2 text-sm text-foreground hover:bg-muted">
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className="rounded-lg px-3 py-2.5 text-sm text-foreground transition-colors hover:bg-muted hover:text-primary"
+                >
                   {item.label}
                 </Link>
               ))}
             </div>
           </details>
-          <Button asChild size="sm">
-            <Link to="/contact">Contact</Link>
+          <Button asChild size="sm" className="ml-1">
+            <Link to="/contact">Contact the Hub</Link>
           </Button>
         </nav>
 
         <Button
-          className="xl:hidden"
+          className="lg:hidden"
           size="icon"
           variant="outline"
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
           onClick={() => setMenuOpen((open) => !open)}
         >
           {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </Button>
       </div>
 
-      {menuOpen && (
-        <nav className="site-container grid gap-1 border-t border-border py-3 xl:hidden" aria-label="Mobile navigation">
+      {menuOpen ? (
+        <nav
+          id="mobile-navigation"
+          className="site-container grid gap-1 border-t border-border py-3 lg:hidden"
+          aria-label="Mobile navigation"
+        >
           {[...primaryNav, ...moreNav, { label: "Contact", to: "/contact" }].map((item) => (
             <Link
               key={item.to}
               to={item.to}
               onClick={() => setMenuOpen(false)}
-              className="rounded-sm px-3 py-2.5 text-sm font-medium text-foreground hover:bg-muted"
+              className="rounded-lg px-3 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted hover:text-primary"
             >
               {item.label}
             </Link>
           ))}
         </nav>
-      )}
+      ) : null}
     </header>
   );
 }
@@ -136,43 +153,70 @@ function SiteHeader() {
 function SiteFooter() {
   return (
     <footer className="bg-hub-footer text-hub-footer-foreground">
-      <div className="site-container grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:py-16">
-        <div className="max-w-xs">
-          <Link to="/" className="inline-flex items-center gap-3 font-semibold">
-            <span className="grid size-10 place-items-center rounded-md bg-hub-footer-foreground/10 text-accent-pink">
+      <div className="site-container grid gap-10 py-12 md:grid-cols-2 md:py-16 xl:grid-cols-[1.25fr_0.8fr_0.8fr_1.2fr]">
+        <div className="max-w-sm">
+          <Link to="/" className="inline-flex items-center gap-3 font-semibold text-hub-footer-foreground">
+            <span className="grid size-11 place-items-center rounded-xl bg-hub-footer-foreground/10 text-accent-pink">
               <Scissors aria-hidden="true" className="size-5" />
             </span>
-            <span>Hair & Beauty<br />Creative Hub</span>
+            <span>Hair &amp; Beauty<br />Creative Hub</span>
           </Link>
-          <p className="mt-4 text-sm leading-6 text-hub-footer-foreground/75">
-            A shared place for beauty professionals to work, learn, and grow.
+          <p className="mt-5 max-w-xs text-sm leading-7 text-hub-footer-foreground/75">
+            A place to work, learn and grow your beauty business. Shared facilities, independent talent and practical business development in Belgravia, East London.
+          </p>
+          <p className="mt-4 text-xs leading-5 text-hub-footer-foreground/55">
+            Operated by {hubContact.operator}.
           </p>
         </div>
+
         <FooterLinks title="Explore" links={[
           { label: "About the Hub", to: "/about" },
           { label: "Hair & beauty services", to: "/services" },
-          { label: "Workstations", to: "/workstations" },
-        ]} />
-        <FooterLinks title="Grow" links={[
+          { label: "Workstation rental", to: "/workstations" },
           { label: "Training", to: "/training" },
-          { label: "Business support", to: "/business-support" },
-          { label: "Mentorship", to: "/mentorship" },
         ]} />
+
+        <FooterLinks title="Grow and connect" links={[
+          { label: "Business support", to: "/business-support" },
+          { label: "Branding", to: "/branding" },
+          { label: "Mentorship", to: "/mentorship" },
+          { label: "Partnerships", to: "/partnerships" },
+          { label: "Health & safety", to: "/health-safety" },
+          { label: "FAQs", to: "/faq" },
+        ]} />
+
         <div>
-          <h2 className="text-sm font-semibold">Get in touch</h2>
-          <a className="mt-3 inline-block text-sm text-hub-footer-foreground/80 transition-colors hover:text-hub-footer-foreground" href={`mailto:${contactEmail}`}>
-            {contactEmail}
+          <h2 className="text-sm font-semibold tracking-wide">Visit or contact us</h2>
+          <a className="mt-4 flex items-start gap-3 text-sm leading-6 text-hub-footer-foreground/80 transition-colors hover:text-hub-footer-foreground" href={hubContact.mapHref} target="_blank" rel="noreferrer">
+            <MapPin aria-hidden="true" className="mt-1 size-4 shrink-0 text-accent-pink" />
+            <span>{hubContact.address}</span>
           </a>
-          <p className="mt-3 text-sm leading-6 text-hub-footer-foreground/75">66 Belgravia Crescent<br />Belgravia, East London (KuGompo)<br />Eastern Cape, South Africa</p><a className="mt-3 block text-sm text-hub-footer-foreground/80 hover:text-hub-footer-foreground" href="tel:+27825476265">082 547 6265</a><a className="mt-2 block text-sm text-hub-footer-foreground/80 hover:text-hub-footer-foreground" href="https://wa.me/27677872568">WhatsApp 067 787 2568</a><p className="mt-3 text-xs text-hub-footer-foreground/65">Daily 08:00–18:00 · Closed Sundays</p>
+          <a className="mt-3 flex items-center gap-3 text-sm text-hub-footer-foreground/80 hover:text-hub-footer-foreground" href={"mailto:" + hubContact.email}>
+            <Mail aria-hidden="true" className="size-4 text-accent-pink" />
+            {hubContact.email}
+          </a>
+          <a className="mt-3 flex items-center gap-3 text-sm text-hub-footer-foreground/80 hover:text-hub-footer-foreground" href={hubContact.phoneHref}>
+            <Phone aria-hidden="true" className="size-4 text-accent-pink" />
+            {hubContact.phone}
+          </a>
+          <a className="mt-3 flex items-center gap-3 text-sm text-hub-footer-foreground/80 hover:text-hub-footer-foreground" href={hubContact.whatsappHref} target="_blank" rel="noreferrer">
+            <MessageCircle aria-hidden="true" className="size-4 text-accent-pink" />
+            WhatsApp {hubContact.whatsapp}
+          </a>
+          <p className="mt-4 flex items-center gap-2 text-xs text-hub-footer-foreground/65">
+            <Clock3 aria-hidden="true" className="size-4" />
+            {hubContact.hours} · {hubContact.hoursNote}
+          </p>
           <Button asChild variant="secondary" size="sm" className="mt-5">
             <Link to="/contact">Send an enquiry <ArrowUpRight aria-hidden="true" /></Link>
           </Button>
         </div>
       </div>
+
       <div className="border-t border-hub-footer-foreground/15">
-        <div className="site-container flex flex-col gap-2 py-4 text-xs text-hub-footer-foreground/65 sm:flex-row sm:items-center sm:justify-between">
-          <span>© {new Date().getFullYear()} Hair & Beauty Creative Hub</span>
-          <Link to="/faq" className="transition-colors hover:text-hub-footer-foreground">Frequently asked questions</Link>
+        <div className="site-container flex flex-col gap-2 py-4 text-xs text-hub-footer-foreground/60 sm:flex-row sm:items-center sm:justify-between">
+          <span>© {new Date().getFullYear()} Hair &amp; Beauty Creative Hub · Ngebe Holdings (Pty) Ltd</span>
+          <span>Belgravia, East London (KuGompo), Eastern Cape</span>
         </div>
       </div>
     </footer>
@@ -182,11 +226,11 @@ function SiteFooter() {
 function FooterLinks({ title, links }: { title: string; links: readonly { label: string; to: string }[] }) {
   return (
     <div>
-      <h2 className="text-sm font-semibold">{title}</h2>
-      <ul className="mt-3 grid gap-3">
+      <h2 className="text-sm font-semibold tracking-wide">{title}</h2>
+      <ul className="mt-4 grid gap-3">
         {links.map((link) => (
           <li key={link.to}>
-            <Link to={link.to} className="text-sm text-hub-footer-foreground/75 transition-colors hover:text-hub-footer-foreground">
+            <Link to={link.to} className="text-sm text-hub-footer-foreground/70 transition-colors hover:text-hub-footer-foreground">
               {link.label}
             </Link>
           </li>
@@ -198,102 +242,190 @@ function FooterLinks({ title, links }: { title: string; links: readonly { label:
 
 export function HubHome() {
   return (
-    <main>
-      <section className="site-container grid min-h-[620px] items-center gap-10 py-12 md:grid-cols-[0.9fr_1.1fr] md:py-16 lg:min-h-[680px]">
-        <div className="max-w-xl py-4">
-          <p className="eyebrow">A shared space for beauty professionals</p>
-          <h1 className="display-title mt-5 text-primary">A place to work, learn & grow your beauty business.</h1>
-          <p className="mt-6 max-w-lg text-lg leading-8 text-muted-foreground">
-            A shared salon and creative business hub for independent beauty professionals, practical learning and business growth.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild size="lg">
-              <Link to="/services">Find a Service <ArrowRight aria-hidden="true" /></Link>
-            </Button>
-            <Button asChild size="lg" variant="outline">
-              <Link to="/workstations">Rent a Workstation</Link>
-            </Button>
+    <main id="main-content">
+      <section className="hub-home-hero overflow-hidden">
+        <div className="site-container grid items-center gap-10 py-12 md:grid-cols-[0.92fr_1.08fr] md:py-16 lg:gap-16 lg:py-20">
+          <div className="relative z-10 max-w-2xl">
+            <p className="eyebrow">A shared salon and business-development hub</p>
+            <h1 className="display-title mt-5 max-w-2xl text-primary">
+              A place to work, learn and grow your beauty business.
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground">
+              Shared salon facilities, independent hair and beauty professionals, practical learning and business support — brought together in Belgravia, East London.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild size="lg">
+                <Link to="/services">Find a service <ArrowRight aria-hidden="true" /></Link>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <Link to="/workstations">Rent a workstation</Link>
+              </Button>
+            </div>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted-foreground">
+              <span className="inline-flex items-center gap-2"><MapPin aria-hidden="true" className="size-4 text-primary" /> Belgravia, East London</span>
+              <span className="inline-flex items-center gap-2"><Clock3 aria-hidden="true" className="size-4 text-primary" /> Mon–Sat, 08:00–18:00</span>
+            </div>
           </div>
-          <p className="mt-7 inline-flex items-center gap-2 text-sm text-muted-foreground">
-            <Sparkles aria-hidden="true" className="size-4 text-accent-pink" />
-            Daily workstation rental from <span className="font-semibold text-foreground">R250</span>
-          </p>
+
+          <figure className="hub-hero-visual relative">
+            <img
+              src="/images/hub-hero.webp"
+              alt="Hair and beauty professional working in a bright salon"
+              className="hub-hero-image aspect-[5/4] w-full object-cover md:aspect-[4/3]"
+              fetchPriority="high"
+            />
+            <figcaption className="hub-hero-caption">
+              <span className="grid size-11 place-items-center rounded-full bg-pink-soft text-primary"><Scissors aria-hidden="true" className="size-5" /></span>
+              <span>
+                <strong className="block text-sm text-foreground">Work. Learn. Grow.</strong>
+                <span className="mt-1 block text-xs text-muted-foreground">A shared place for independent beauty businesses.</span>
+              </span>
+            </figcaption>
+          </figure>
         </div>
-        <figure className="relative">
-          <img
-            src="/Hair%20%26%20Beauty%20Purple%20Gold%20Collection-1.png"
-            alt="Purple and gold hair and beauty product collection"
-            className="aspect-[4/3] w-full bg-white object-contain md:aspect-[5/4]"
-            fetchPriority="high"
-          />
-          <figcaption className="mt-3 flex items-center justify-between gap-4 text-sm text-muted-foreground">
-            <span>66 Belgravia Crescent · East London</span>
-            <span className="h-px flex-1 bg-border" aria-hidden="true" />
-            <span>01 / 03</span>
-          </figcaption>
-        </figure>
+      </section>
+
+      <section className="border-y border-border bg-white">
+        <div className="site-container grid gap-5 py-6 sm:grid-cols-3 sm:gap-8">
+          <StatPoint value={String(workstationCapacity)} label="workstation capacity" />
+          <StatPoint value="R250" label="daily workstation rental" />
+          <StatPoint value="3 options" label="daily, weekly and monthly rental" />
+        </div>
+      </section>
+
+      <section className="site-container section-space">
+        <SectionIntro
+          eyebrow="Find your place here"
+          title="One hub. Different ways to move forward."
+          text="Whether you are looking for a service, a professional place to work or support for your next business step, start with the area that fits."
+        />
+        <div className="mt-9 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <HomeOffering image="/images/braiding-session.webp" alt="A hair professional braiding a client's hair" icon={<Scissors aria-hidden="true" />} title="Hair and beauty services" description="Explore hair styling, braids, loc care, treatments, nails, make-up and occasion styling through independent practitioners." to="/services" />
+          <HomeOffering image="/images/shared-salon.webp" alt="Shared salon styling stations and mirrors" icon={<Store aria-hidden="true" />} title="Workstation rental" description="Run your own brand in a shared salon environment, with daily, weekly and monthly rental options." to="/workstations" />
+          <HomeOffering image="/images/training-workshop.webp" alt="A practical hair and beauty workshop" icon={<GraduationCap aria-hidden="true" />} title="Training and learning" description="Explore practical workshops, masterclasses and business learning for the beauty sector." to="/training" />
+          <HomeOffering image="/images/hub-hero.webp" alt="Beauty professional working with a client" icon={<BriefcaseBusiness aria-hidden="true" />} title="Business support" description="Build stronger business foundations through guidance on planning, pricing, profiles and funding readiness." to="/business-support" />
+          <HomeOffering image="/images/nail-artistry.webp" alt="Nail professional providing a beauty service" icon={<Palette aria-hidden="true" />} title="Branding and creative support" description="Clarify your brand, present your work and plan more consistent customer communications." to="/branding" />
+          <HomeOffering image="/images/training-workshop.webp" alt="Beauty professionals learning together" icon={<Handshake aria-hidden="true" />} title="Mentorship and partnerships" description="Explore learning, collaboration and market-access opportunities with relevant partners." to="/mentorship" />
+        </div>
       </section>
 
       <section className="bg-lavender-soft">
-        <div className="site-container section-space">
-          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <div>
-              <p className="eyebrow">Find your place here</p>
-              <h2 className="mt-3 text-3xl text-foreground md:text-4xl">A good place to begin.</h2>
-            </div>
-            <p className="max-w-md leading-7 text-muted-foreground">Discover independent hair and beauty professionals, flexible salon workspaces, practical training and business support.</p>
+        <div className="site-container grid gap-10 section-space lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
+          <div>
+            <p className="eyebrow">A shared model</p>
+            <h2 className="mt-3 text-3xl text-foreground md:text-4xl">Independent businesses. A connected place to grow.</h2>
+            <p className="mt-5 max-w-xl leading-7 text-muted-foreground">
+              Practitioners using the Hub operate independently under their own business names. The shared environment is designed to make professional facilities, peer connection and selected development support more accessible — while each practitioner remains responsible for their own services and clients.
+            </p>
+            <Button asChild variant="link" className="mt-4 h-auto px-0">
+              <Link to="/about">Learn about the Hub <ArrowRight aria-hidden="true" /></Link>
+            </Button>
           </div>
-          <div className="mt-9 grid gap-5 md:grid-cols-3">
-            <HomeOffering image="/images/braiding-session.webp" alt="Braiding in progress" title="Beauty services" description="Find hair and beauty care from professionals who take pride in their craft." to="/services" />
-            <HomeOffering image="/images/shared-salon.webp" alt="Salon workstation" title="A place to work" description="Explore a professional salon workspace with flexible rental options." to="/workstations" />
-            <HomeOffering image="/images/training-workshop.webp" alt="Practical salon workshop" title="Room to grow" description="Discover training, business support, mentorship, and more." to="/training" />
+          <div className="grid gap-4 sm:grid-cols-3">
+            <ValuePoint icon={<Scissors aria-hidden="true" />} title="Work" text="A professional setting for your craft and your clients." />
+            <ValuePoint icon={<BookOpen aria-hidden="true" />} title="Learn" text="Practical skills, shared knowledge and business learning." />
+            <ValuePoint icon={<Users aria-hidden="true" />} title="Grow" text="Connections and guidance for your next business step." />
           </div>
         </div>
       </section>
 
       <section className="site-container section-space">
-        <div className="grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:items-center">
-          <div>
-            <p className="eyebrow">The Hub</p>
-            <h2 className="mt-3 text-3xl text-foreground md:text-4xl">Work. Learn. Grow.</h2>
-            <p className="mt-4 max-w-lg leading-7 text-muted-foreground">
-              The Hub brings workspace, practical skills development and business support together to help independent professionals access facilities, strengthen their businesses and reach new markets.
-            </p>
-            <Button asChild variant="link" className="mt-4 h-auto px-0">
-              <Link to="/about">Meet the Hub <ArrowRight aria-hidden="true" /></Link>
-            </Button>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-3">
-            <ValuePoint icon={<Scissors aria-hidden="true" />} title="Work" text="A professional setting for your craft." />
-            <ValuePoint icon={<BookOpen aria-hidden="true" />} title="Learn" text="Practical skills and shared knowledge." />
-            <ValuePoint icon={<Users aria-hidden="true" />} title="Grow" text="Support and connection for your next step." />
-          </div>
+        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <SectionIntro
+            eyebrow="Work from the Hub"
+            title="A workstation that fits your rhythm."
+            text="Choose a rental period and ask us about availability. Capacity is 15 workstations."
+          />
+          <Button asChild variant="outline" className="shrink-0">
+            <Link to="/workstations">View workstation details <ArrowRight aria-hidden="true" /></Link>
+          </Button>
+        </div>
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {workstationPrices.map((option) => (
+            <article key={option.period} className="hub-price-card">
+              <p className="eyebrow">{option.period} rental</p>
+              <p className="mt-3 font-display text-4xl text-primary">R{option.price.toLocaleString("en-ZA")}</p>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">{option.note}</p>
+            </article>
+          ))}
         </div>
       </section>
 
       <section className="bg-pink-soft">
-        <div className="site-container flex flex-col gap-6 py-12 md:flex-row md:items-center md:justify-between md:py-16">
+        <div className="site-container grid gap-8 section-space md:grid-cols-[1fr_auto] md:items-center">
           <div>
-            <p className="eyebrow">Start a conversation</p>
-            <h2 className="mt-3 text-3xl text-foreground">Your next step starts here.</h2>
+            <p className="eyebrow">For organisations and collaborators</p>
+            <h2 className="mt-3 max-w-3xl text-3xl text-foreground md:text-4xl">Bring skills, resources and opportunity into the same room.</h2>
+            <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">
+              Training institutions, product brands, businesses and development organisations are welcome to discuss practical ways to collaborate.
+            </p>
           </div>
           <Button asChild size="lg">
-            <Link to="/contact">Get in touch <ArrowUpRight aria-hidden="true" /></Link>
+            <Link to="/partnerships">Explore partnerships <ArrowUpRight aria-hidden="true" /></Link>
           </Button>
+        </div>
+      </section>
+
+      <section className="site-container section-space">
+        <div className="hub-contact-band">
+          <div>
+            <p className="eyebrow">Find us in Belgravia</p>
+            <h2 className="mt-3 text-3xl text-foreground md:text-4xl">Start with a conversation.</h2>
+            <p className="mt-4 max-w-xl leading-7 text-muted-foreground">{hubContact.address}</p>
+            <p className="mt-3 text-sm text-muted-foreground">{hubContact.hours} · {hubContact.hoursNote}</p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row md:flex-col">
+            <Button asChild size="lg"><Link to="/contact">Contact the Hub <ArrowRight aria-hidden="true" /></Link></Button>
+            <Button asChild variant="outline" size="lg"><a href={hubContact.mapHref} target="_blank" rel="noreferrer">Get directions <MapPin aria-hidden="true" /></a></Button>
+          </div>
         </div>
       </section>
     </main>
   );
 }
 
-function HomeOffering({ image, alt, title, description, to }: { image: string; alt: string; title: string; description: string; to: "/services" | "/workstations" | "/training" }) {
+function StatPoint({ value, label }: { value: string; label: string }) {
   return (
-    <Link to={to} className="group overflow-hidden rounded-md border border-border bg-card transition-colors hover:border-primary/40">
-      <img src={image} alt={alt} loading="lazy" className="aspect-[4/3] w-full object-cover" />
-      <div className="p-5">
-        <h3 className="text-xl text-foreground">{title}</h3>
+    <div className="flex items-center gap-4 sm:justify-center">
+      <span className="font-display text-3xl text-primary">{value}</span>
+      <span className="max-w-32 text-xs font-medium leading-5 text-muted-foreground">{label}</span>
+    </div>
+  );
+}
+
+function SectionIntro({ eyebrow, title, text }: { eyebrow: string; title: string; text: string }) {
+  return (
+    <div className="max-w-2xl">
+      <p className="eyebrow">{eyebrow}</p>
+      <h2 className="mt-3 text-3xl leading-tight text-foreground md:text-4xl">{title}</h2>
+      <p className="mt-4 max-w-xl leading-7 text-muted-foreground">{text}</p>
+    </div>
+  );
+}
+
+function HomeOffering({
+  image,
+  alt,
+  icon,
+  title,
+  description,
+  to,
+}: {
+  image: string;
+  alt: string;
+  icon: ReactNode;
+  title: string;
+  description: string;
+  to: "/services" | "/workstations" | "/training" | "/business-support" | "/branding" | "/mentorship";
+}) {
+  return (
+    <Link to={to} className="hub-offering-card group">
+      <img src={image} alt={alt} loading="lazy" className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+      <div className="p-5 sm:p-6">
+        <span className="grid size-10 place-items-center rounded-xl bg-pink-soft text-primary">{icon}</span>
+        <h3 className="mt-4 text-xl text-foreground">{title}</h3>
         <p className="mt-2 min-h-14 text-sm leading-6 text-muted-foreground">{description}</p>
-        <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+        <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary">
           Explore <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-1" />
         </span>
       </div>
@@ -301,9 +433,9 @@ function HomeOffering({ image, alt, title, description, to }: { image: string; a
   );
 }
 
-function ValuePoint({ icon, title, text }: { icon: React.ReactNode; title: string; text: string }) {
+function ValuePoint({ icon, title, text }: { icon: ReactNode; title: string; text: string }) {
   return (
-    <div className="border-t-2 border-accent-pink py-4">
+    <div className="hub-value-point">
       <span className="text-primary">{icon}</span>
       <h3 className="mt-3 text-xl text-foreground">{title}</h3>
       <p className="mt-2 text-sm leading-6 text-muted-foreground">{text}</p>
@@ -315,29 +447,34 @@ export function HubPage({ pageKey }: { pageKey: PageKey }) {
   const page = hubPages[pageKey];
 
   return (
-    <main>
-      <section className="bg-background">
-        <div className="site-container grid min-h-[520px] items-center gap-8 py-10 md:grid-cols-2 md:gap-12 md:py-14">
+    <main id="main-content">
+      <section className="hub-page-hero">
+        <div className="site-container grid items-center gap-9 py-10 md:grid-cols-[1fr_0.9fr] md:py-14 lg:gap-16 lg:py-16">
           <div className="max-w-2xl">
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <nav className="flex items-center gap-2 text-xs font-medium text-muted-foreground" aria-label="Breadcrumb">
               <Link to="/" className="transition-colors hover:text-primary">Home</Link>
               <span aria-hidden="true">/</span>
-              <span className="text-foreground">{page.navLabel}</span>
-            </div>
+              <span aria-current="page" className="text-foreground">{page.navLabel}</span>
+            </nav>
             <p className="eyebrow mt-8">{page.eyebrow}</p>
-            <h1 className="mt-3 font-display text-4xl leading-tight text-primary md:text-6xl">{page.title}</h1>
+            <h1 className="mt-3 font-display text-4xl leading-[1.08] tracking-tight text-primary md:text-5xl lg:text-6xl">{page.title}</h1>
             <p className="mt-5 max-w-xl text-lg leading-8 text-muted-foreground">{page.description}</p>
           </div>
-          <figure className="flex min-h-[300px] items-center justify-center bg-white md:min-h-[420px]">
+          <figure className="hub-page-visual">
             <img
-              src={productHeroImages[pageKey].src}
-              alt={productHeroImages[pageKey].alt}
-              className="max-h-[440px] w-full object-contain"
+              src={page.image ?? "/images/hub-hero.webp"}
+              alt={page.imageAlt ?? "Hair and beauty professionals at work"}
+              className="aspect-[5/4] w-full object-cover"
               fetchPriority="high"
             />
+            <figcaption className="flex items-center justify-between gap-3 border-t border-border bg-white px-4 py-3 text-xs text-muted-foreground">
+              <span>Hair &amp; Beauty Creative Hub</span>
+              <span className="inline-flex items-center gap-1.5"><MapPin aria-hidden="true" className="size-3.5 text-primary" /> East London</span>
+            </figcaption>
           </figure>
         </div>
       </section>
+
       {page.layout === "pricing" ? <WorkstationContent page={page} /> : null}
       {page.layout === "faq" ? <FaqContent page={page} /> : null}
       {page.layout === "contact" ? <ContactContent page={page} /> : null}
@@ -348,6 +485,8 @@ export function HubPage({ pageKey }: { pageKey: PageKey }) {
           {page.items ? <ItemGrid items={page.items} list={page.layout === "list"} /> : null}
         </>
       ) : null}
+      {page.notice ? <NoticePanel notice={page.notice} /> : null}
+      {page.ctaLabel && page.ctaText ? <PageCallToAction label={page.ctaLabel} text={page.ctaText} /> : null}
     </main>
   );
 }
@@ -355,47 +494,35 @@ export function HubPage({ pageKey }: { pageKey: PageKey }) {
 function EditorialSection({ page }: { page: (typeof hubPages)[PageKey] }) {
   return (
     <section className="site-container section-space">
-      <div className={`grid gap-9 lg:items-center ${page.image ? "lg:grid-cols-[1fr_1fr]" : ""}`}>
-        {page.image ? (
-          <img src={page.image} alt={page.imageAlt ?? "Beauty professionals at work"} loading="lazy" className="aspect-[4/3] w-full rounded-md object-cover" />
-        ) : null}
-        <div className="max-w-2xl">
-          <p className="eyebrow">{page.eyebrow}</p>
-          <h2 className="mt-3 text-3xl text-foreground md:text-4xl">{page.sectionTitle}</h2>
-          <p className="mt-4 leading-7 text-muted-foreground">{page.sectionText}</p>
-          {pageKeyForSection(page) ? (
-            <Button asChild variant="link" className="mt-4 h-auto px-0">
-              <Link to="/contact">Ask us about it <ArrowRight aria-hidden="true" /></Link>
-            </Button>
-          ) : null}
-        </div>
+      <div className="hub-editorial-copy">
+        <p className="eyebrow">{page.eyebrow}</p>
+        <h2 className="mt-3 text-3xl text-foreground md:text-4xl">{page.sectionTitle}</h2>
+        <p className="mt-5 max-w-3xl text-base leading-8 text-muted-foreground">{page.sectionText}</p>
       </div>
     </section>
   );
 }
 
-function pageKeyForSection(page: (typeof hubPages)[PageKey]) {
-  return page.layout !== "list";
-}
-
 function ItemGallery({ items }: { items: HubItem[] }) {
   return (
     <section className="site-container section-space pt-0">
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {items.map((item) => <ImageCard key={item.title} item={item} />)}
       </div>
-      <p className="mt-8 text-sm text-muted-foreground">Services and availability may vary. <Link to="/contact" className="font-semibold text-primary hover:underline">Send an enquiry</Link> to find out more.</p>
+      <p className="mt-8 text-sm leading-6 text-muted-foreground">
+        Services and practitioner availability may vary. <Link to="/contact" className="font-semibold text-primary hover:underline">Send an enquiry</Link> with your preferred date so that the next step can be discussed.
+      </p>
     </section>
   );
 }
 
 function ImageCard({ item }: { item: HubItem }) {
   return (
-    <article className="overflow-hidden rounded-md border border-border bg-card">
-      {item.image ? <img src={item.image} alt={item.imageAlt ?? item.title} loading="lazy" className="aspect-[4/3] w-full object-cover" /> : null}
-      <div className="p-5">
+    <article className="hub-image-card">
+      {item.image ? <img src={item.image} alt={item.imageAlt ?? item.title} loading="lazy" className="aspect-[16/10] w-full object-cover" /> : null}
+      <div className="p-5 sm:p-6">
         <h2 className="text-xl text-foreground">{item.title}</h2>
-        <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.description}</p>
+        <p className="mt-2 text-sm leading-7 text-muted-foreground">{item.description}</p>
       </div>
     </article>
   );
@@ -405,21 +532,21 @@ function ItemGrid({ items, list = false }: { items: HubItem[]; list?: boolean })
   return (
     <section className="bg-lavender-soft">
       <div className="site-container section-space">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className={list ? "grid gap-4 md:grid-cols-2" : "grid gap-4 sm:grid-cols-2 xl:grid-cols-3"}>
           {items.map((item) => (
-            <article key={item.title} className={`rounded-md border border-border bg-card p-5 ${list ? "flex gap-4" : ""}`}>
-              <span className="grid size-10 shrink-0 place-items-center rounded-md bg-pink-soft text-primary">
+            <article key={item.title} className={"hub-detail-card" + (list ? " hub-detail-card-list" : "")}>
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-pink-soft text-primary">
                 <Sparkles aria-hidden="true" className="size-5" />
               </span>
               <div>
-                <h2 className="text-xl text-foreground">{item.title}</h2>
-                <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.description}</p>
+                <h2 className="text-lg text-foreground">{item.title}</h2>
+                <p className="mt-2 text-sm leading-7 text-muted-foreground">{item.description}</p>
               </div>
             </article>
           ))}
         </div>
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-          <p className="text-sm text-muted-foreground">Have a question about these services?</p>
+          <p className="text-sm text-muted-foreground">Need help understanding which option fits?</p>
           <Button asChild variant="outline" size="sm"><Link to="/contact">Talk to the Hub <ArrowRight aria-hidden="true" /></Link></Button>
         </div>
       </div>
@@ -431,31 +558,32 @@ function WorkstationContent({ page }: { page: (typeof hubPages)[PageKey] }) {
   return (
     <>
       <section className="site-container section-space">
-        <div className="grid gap-9 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-          <img src={page.image} alt={page.imageAlt} className="aspect-[4/3] w-full rounded-md object-cover" />
-          <div>
-            <p className="eyebrow">Flexible options</p>
+        <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div className="max-w-3xl">
+            <p className="eyebrow">The shared workspace</p>
             <h2 className="mt-3 text-3xl text-foreground md:text-4xl">{page.sectionTitle}</h2>
-            <p className="mt-4 leading-7 text-muted-foreground">{page.sectionText}</p>
-            <div className="mt-6 inline-flex items-center gap-4 rounded-md border border-primary/20 bg-lavender-soft px-5 py-4">
-              <span className="font-display text-4xl text-primary">{workstationCapacity}</span>
-              <span className="text-sm font-medium leading-5 text-foreground">workstations<br />in the Hub</span>
-            </div>
+            <p className="mt-5 text-base leading-8 text-muted-foreground">{page.sectionText}</p>
+          </div>
+          <div className="hub-capacity-card">
+            <span className="font-display text-5xl text-primary">{workstationCapacity}</span>
+            <span className="text-sm font-medium leading-5 text-foreground">workstation<br />capacity</span>
           </div>
         </div>
       </section>
+
       <section className="bg-lavender-soft">
         <div className="site-container section-space">
-          <div className="mb-7">
-            <p className="eyebrow">Choose your rhythm</p>
-            <h2 className="mt-3 text-3xl text-foreground md:text-4xl">Simple rental options.</h2>
-          </div>
-          <div className="grid gap-4 md:grid-cols-3">
+          <SectionIntro
+            eyebrow="Rental options"
+            title="Choose the period that works for you."
+            text="Prices shown below are the listed workstation rental rates. Confirm availability, inclusions and agreement terms with the Hub before making plans."
+          />
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
             {workstationPrices.map((option) => (
-              <article key={option.period} className="rounded-md border border-border bg-card p-6">
-                <h3 className="text-xl text-foreground">{option.period}</h3>
-                <p className="mt-5 font-display text-4xl text-primary">R{option.price.toLocaleString("en-ZA")}</p>
-                <p className="mt-2 text-sm text-muted-foreground">{option.note}</p>
+              <article key={option.period} className="hub-price-card hub-price-card-large">
+                <p className="eyebrow">{option.period}</p>
+                <p className="mt-4 font-display text-4xl text-primary">R{option.price.toLocaleString("en-ZA")}</p>
+                <p className="mt-3 min-h-12 text-sm leading-6 text-muted-foreground">{option.note}</p>
                 <Button asChild variant="outline" className="mt-6 w-full">
                   <Link to="/contact">Enquire about {option.period.toLowerCase()} rental <ArrowRight aria-hidden="true" /></Link>
                 </Button>
@@ -464,6 +592,20 @@ function WorkstationContent({ page }: { page: (typeof hubPages)[PageKey] }) {
           </div>
         </div>
       </section>
+
+      {page.items ? (
+        <section className="site-container section-space">
+          <SectionIntro eyebrow="What the shared environment offers" title="A place to focus on your work." text="The workstation model combines shared facilities with independent business ownership and clear professional expectations." />
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {page.items.map((item) => (
+              <article key={item.title} className="hub-detail-card">
+                <span className="grid size-10 place-items-center rounded-xl bg-pink-soft text-primary"><Check aria-hidden="true" className="size-5" /></span>
+                <div><h3 className="text-lg text-foreground">{item.title}</h3><p className="mt-2 text-sm leading-7 text-muted-foreground">{item.description}</p></div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ) : null}
     </>
   );
 }
@@ -473,19 +615,50 @@ function FaqContent({ page }: { page: (typeof hubPages)[PageKey] }) {
     <section className="site-container section-space">
       <div className="mx-auto max-w-3xl">
         <p className="eyebrow">{page.sectionTitle}</p>
-        <p className="mt-3 text-muted-foreground">{page.sectionText}</p>
+        <p className="mt-3 leading-7 text-muted-foreground">{page.sectionText}</p>
         <div className="mt-8 divide-y divide-border border-y border-border">
           {(page.faqs ?? []).map((item) => (
-            <details key={item.question} className="group py-5">
+            <details key={item.question} className="hub-faq-item group py-5">
               <summary className="flex cursor-pointer list-none items-start justify-between gap-5 text-left text-lg font-semibold text-foreground marker:hidden">
-                {item.question}
-                <span className="grid size-7 shrink-0 place-items-center rounded-full bg-pink-soft text-primary transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                <span>{item.question}</span>
+                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-pink-soft text-primary transition-transform group-open:rotate-45" aria-hidden="true">+</span>
               </summary>
-              <p className="max-w-2xl pt-3 pr-8 leading-7 text-muted-foreground">{item.answer}</p>
+              <p className="max-w-2xl pt-4 pr-8 text-sm leading-7 text-muted-foreground">{item.answer}</p>
             </details>
           ))}
         </div>
-        <p className="mt-8 text-sm text-muted-foreground">Still have a question? <Link to="/contact" className="font-semibold text-primary hover:underline">Get in touch.</Link></p>
+        <p className="mt-8 text-sm text-muted-foreground">Still have a question? <Link to="/contact" className="font-semibold text-primary hover:underline">Contact the Hub.</Link></p>
+      </div>
+    </section>
+  );
+}
+
+function NoticePanel({ notice }: { notice: { title: string; body: string } }) {
+  return (
+    <section className="site-container pb-12 md:pb-16">
+      <aside className="hub-notice" aria-label={notice.title}>
+        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white text-primary"><ShieldCheck aria-hidden="true" className="size-5" /></span>
+        <div>
+          <h2 className="text-lg font-semibold text-foreground">{notice.title}</h2>
+          <p className="mt-2 text-sm leading-7 text-muted-foreground">{notice.body}</p>
+        </div>
+      </aside>
+    </section>
+  );
+}
+
+function PageCallToAction({ label, text }: { label: string; text: string }) {
+  return (
+    <section className="bg-pink-soft">
+      <div className="site-container flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between md:py-14">
+        <div className="max-w-3xl">
+          <p className="eyebrow">Take the next step</p>
+          <h2 className="mt-3 text-2xl text-foreground md:text-3xl">{label}</h2>
+          <p className="mt-3 text-sm leading-7 text-muted-foreground">{text}</p>
+        </div>
+        <Button asChild size="lg" className="shrink-0">
+          <Link to="/contact">Contact the Hub <ArrowUpRight aria-hidden="true" /></Link>
+        </Button>
       </div>
     </section>
   );
@@ -495,50 +668,72 @@ function ContactContent({ page }: { page: (typeof hubPages)[PageKey] }) {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
-    const fields = ["Name", "Email", "I’m interested in", "Message"] as const;
-    const values = fields.map((field) => `${field}: ${String(formData.get(field.toLowerCase().replaceAll(" ", "-")) ?? "")}`);
+    const fields = [
+      "Name: " + String(formData.get("name") ?? ""),
+      "Phone: " + String(formData.get("phone") ?? ""),
+      "Email: " + String(formData.get("email") ?? ""),
+      "Enquiry type: " + String(formData.get("topic") ?? ""),
+      "Message: " + String(formData.get("message") ?? ""),
+    ];
     const subject = encodeURIComponent("Hair & Beauty Creative Hub enquiry");
-    const body = encodeURIComponent(values.join("\n"));
-    window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
+    const body = encodeURIComponent(fields.join("\n"));
+    window.location.href = "mailto:" + hubContact.email + "?subject=" + subject + "&body=" + body;
   }
 
   return (
     <section className="site-container section-space">
-      <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+      <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div>
           <p className="eyebrow">{page.eyebrow}</p>
           <h2 className="mt-3 text-3xl text-foreground md:text-4xl">{page.sectionTitle}</h2>
           <p className="mt-4 max-w-md leading-7 text-muted-foreground">{page.sectionText}</p>
-          <div className="mt-8 border-t border-border pt-5">
-            <p className="text-sm font-semibold text-foreground">Email</p>
-            <a href={`mailto:${contactEmail}`} className="mt-2 inline-block break-all text-sm text-primary hover:underline">{contactEmail}</a>
-            <p className="mt-6 text-sm font-semibold text-foreground">Location</p>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">66 Belgravia Crescent, Belgravia<br />East London (KuGompo), Eastern Cape</p><a href="tel:+27825476265" className="mt-3 inline-block text-sm text-primary hover:underline">082 547 6265</a><a href="https://wa.me/27677872568" className="mt-2 block text-sm text-primary hover:underline">WhatsApp 067 787 2568</a><p className="mt-3 text-xs text-muted-foreground">08:00–18:00 daily, except Sundays</p>
+
+          <div className="mt-8 grid gap-5 border-t border-border pt-6">
+            <ContactDetail icon={<BuildingMark />} label="Operated by" value={hubContact.operator} />
+            <ContactDetail icon={<MapPin aria-hidden="true" />} label="Visit us" value={hubContact.address} href={hubContact.mapHref} external />
+            <ContactDetail icon={<Mail aria-hidden="true" />} label="Email" value={hubContact.email} href={"mailto:" + hubContact.email} />
+            <ContactDetail icon={<Phone aria-hidden="true" />} label="Telephone" value={hubContact.phone} href={hubContact.phoneHref} />
+            <ContactDetail icon={<MessageCircle aria-hidden="true" />} label="WhatsApp" value={hubContact.whatsapp} href={hubContact.whatsappHref} external />
+            <ContactDetail icon={<CalendarDays aria-hidden="true" />} label="Opening hours" value={hubContact.hours + " · " + hubContact.hoursNote} />
           </div>
+          <a href={hubContact.mapHref} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
+            View location on map <ArrowUpRight aria-hidden="true" className="size-4" />
+          </a>
         </div>
-        <form onSubmit={handleSubmit} className="grid gap-5 rounded-md border border-border bg-card p-5 sm:p-7">
-          <div className="grid gap-5 sm:grid-cols-2">
-            <FormField label="Name" name="name" required />
-            <FormField label="Email" name="email" type="email" required />
+
+        <form onSubmit={handleSubmit} className="hub-contact-form">
+          <div>
+            <p className="eyebrow">General enquiry</p>
+            <h3 className="mt-2 text-2xl text-foreground">How can we help?</h3>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">Complete the details below. Your email application will open with the enquiry prepared for you to review and send.</p>
           </div>
-          <label className="grid gap-2 text-sm font-medium text-foreground">
-            I’m interested in
-            <select name="i’m-interested-in" required defaultValue="" className="h-11 rounded-md border border-input bg-background px-3 text-sm font-normal outline-none focus-visible:ring-2 focus-visible:ring-ring">
-              <option value="" disabled>Choose a topic</option>
-              <option>Beauty services</option>
-              <option>Workstation rental</option>
-              <option>Training & business support</option>
-              <option>Partnerships</option>
-              <option>Something else</option>
+          <div className="grid gap-5 sm:grid-cols-2">
+            <FormField label="Full name" name="name" required autoComplete="name" />
+            <FormField label="Phone number" name="phone" type="tel" autoComplete="tel" />
+          </div>
+          <FormField label="Email address" name="email" type="email" required autoComplete="email" />
+          <label className="grid gap-2 text-sm font-medium text-foreground" htmlFor="contact-topic">
+            What is your enquiry about?
+            <select id="contact-topic" name="topic" required defaultValue="" className="hub-form-control">
+              <option value="" disabled>Choose an enquiry type</option>
+              <option value="Hair and beauty service">Hair and beauty service</option>
+              <option value="Workstation rental">Workstation rental</option>
+              <option value="Training">Training and skills development</option>
+              <option value="Business support">Business support</option>
+              <option value="Branding and content">Branding and content</option>
+              <option value="Mentorship and market access">Mentorship and market access</option>
+              <option value="Partnership">Partnership</option>
+              <option value="Health and safety">Health and safety</option>
+              <option value="General contact">Something else</option>
             </select>
           </label>
-          <label className="grid gap-2 text-sm font-medium text-foreground">
+          <label className="grid gap-2 text-sm font-medium text-foreground" htmlFor="contact-message">
             Message
-            <textarea name="message" rows={5} required className="resize-y rounded-md border border-input bg-background px-3 py-3 text-sm font-normal outline-none focus-visible:ring-2 focus-visible:ring-ring" placeholder="Tell us a little about what you need." />
+            <textarea id="contact-message" name="message" rows={5} required className="hub-form-control min-h-32 resize-y py-3" placeholder="Tell us what you need, the service or support you are interested in, and any useful dates." />
           </label>
-          <div className="flex flex-wrap items-center gap-4">
-            <Button type="submit">Open email to send <ArrowUpRight aria-hidden="true" /></Button>
-            <p className="text-xs leading-5 text-muted-foreground">Your email app will open with your enquiry ready.</p>
+          <div className="flex flex-col gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-xs text-xs leading-5 text-muted-foreground">Nothing is sent automatically. Your email app opens so you can review and send the message.</p>
+            <Button type="submit">Prepare email enquiry <ArrowUpRight aria-hidden="true" /></Button>
           </div>
         </form>
       </div>
@@ -546,11 +741,57 @@ function ContactContent({ page }: { page: (typeof hubPages)[PageKey] }) {
   );
 }
 
-function FormField({ label, name, type = "text", required = false }: { label: string; name: string; type?: string; required?: boolean }) {
+function BuildingMark() {
+  return <Store aria-hidden="true" />;
+}
+
+function ContactDetail({
+  icon,
+  label,
+  value,
+  href,
+  external = false,
+}: {
+  icon: ReactNode;
+  label: string;
+  value: string;
+  href?: string;
+  external?: boolean;
+}) {
   return (
-    <label className="grid gap-2 text-sm font-medium text-foreground">
+    <div className="flex items-start gap-3">
+      <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-lg bg-pink-soft text-primary">{icon}</span>
+      <div className="min-w-0">
+        <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{label}</p>
+        {href ? (
+          <a href={href} target={external ? "_blank" : undefined} rel={external ? "noreferrer" : undefined} className="mt-1 inline-block break-words text-sm leading-6 text-foreground transition-colors hover:text-primary hover:underline">
+            {value}
+          </a>
+        ) : (
+          <p className="mt-1 text-sm leading-6 text-foreground">{value}</p>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function FormField({
+  label,
+  name,
+  type = "text",
+  required = false,
+  autoComplete,
+}: {
+  label: string;
+  name: string;
+  type?: string;
+  required?: boolean;
+  autoComplete?: string;
+}) {
+  return (
+    <label className="grid gap-2 text-sm font-medium text-foreground" htmlFor={"contact-" + name}>
       {label}
-      <input name={name} type={type} required={required} className="h-11 rounded-md border border-input bg-background px-3 text-sm font-normal outline-none focus-visible:ring-2 focus-visible:ring-ring" />
+      <input id={"contact-" + name} name={name} type={type} required={required} autoComplete={autoComplete} className="hub-form-control" />
     </label>
   );
 }

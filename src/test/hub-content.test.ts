@@ -142,7 +142,7 @@ describe("public page content", () => {
   });
 
   it("generates page-specific metadata", () => {
-    const result = pageHead("branding");
+    const result = pageHead("creativeStudio");
     expect(result.meta).toEqual(
       expect.arrayContaining([
         expect.objectContaining({ property: "og:title", content: hubPages.creativeStudio.metaTitle }),
