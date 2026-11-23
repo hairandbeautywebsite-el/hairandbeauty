@@ -186,13 +186,13 @@ function SiteFooter() {
               Creative Hub
             </span>
           </Link>
-          <p className="mt-5 max-w-xs text-sm leading-7 text-hub-footer-foreground/75">
+          <ExpandableCopy className="mt-5 max-w-xs text-sm leading-7 text-hub-footer-foreground/75"><p className="mt-5 max-w-xs text-sm leading-7 text-hub-footer-foreground/75">
             A place to work, learn and grow your beauty business. Shared facilities, independent
             talent and practical business development in Belgravia, East London.
-          </p>
-          <p className="mt-4 text-xs leading-5 text-hub-footer-foreground/55">
+          </p></ExpandableCopy>
+          <ExpandableCopy className="mt-4 text-xs leading-5 text-hub-footer-foreground/55"><p className="mt-4 text-xs leading-5 text-hub-footer-foreground/55">
             Operated by {contact.operator}.
-          </p>
+          </p></ExpandableCopy>
         </div>
 
         <FooterLinks
@@ -251,10 +251,10 @@ function SiteFooter() {
             <MessageCircle aria-hidden="true" className="size-4 text-accent-pink" />
             WhatsApp {contact.whatsapp}
           </a>
-          <p className="mt-4 flex items-center gap-2 text-xs text-hub-footer-foreground/65">
+          <ExpandableCopy className="mt-4 flex items-center gap-2 text-xs text-hub-footer-foreground/65"><p className="mt-4 flex items-center gap-2 text-xs text-hub-footer-foreground/65">
             <Clock3 aria-hidden="true" className="size-4" />
             {contact.hours} · {contact.hoursNote}
-          </p>
+          </p></ExpandableCopy>
           <Button asChild variant="secondary" size="sm" className="mt-5">
             <Link to="/contact">
               Send an enquiry <ArrowUpRight aria-hidden="true" />
