@@ -555,3 +555,51 @@ textarea:focus-visible {
     transform: none;
   }
 }
+
+
+/* White editorial canvas, asymmetrical silhouettes and a restrained silver sheen. */
+:root { --lavender-soft: oklch(1 0 0); }
+body, .min-h-screen { background: #fff; }
+.bg-lavender-soft { background-color: #fff !important; }
+.hub-photo-frame { position: relative; overflow: hidden; isolation: isolate; background: #fff; }
+.hub-photo-frame::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, oklch(0.08 0.02 300 / 8%) 0%, oklch(0.08 0.02 300 / 72%) 100%); pointer-events: none; }
+.hub-photo-frame img { display: block; width: 100%; }
+.hub-photo-title { position: absolute; z-index: 2; left: clamp(1rem, 3vw, 1.6rem); right: 1rem; bottom: clamp(1rem, 3vw, 1.6rem); color: #fff; font-family: var(--font-display); font-size: clamp(1.15rem, 2vw, 1.8rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.035em; text-shadow: 0 2px 18px oklch(0 0 0 / 30%); }
+.hub-page-photo-frame { border-radius: inherit; }
+.hub-page-photo-title { font-size: clamp(1.6rem, 3vw, 2.7rem); max-width: 85%; }
+.hub-offering-card, .hub-image-card, .hub-price-card, .hub-detail-card { border-radius: 1.5rem 0.8rem 1.5rem 0.8rem; }
+.hub-offering-card { overflow: hidden; }
+.button, button[data-slot="button"] { border-radius: 0.65rem 1.05rem 0.65rem 1.05rem; }
+.gradient-text { background-size: 220% 100%; animation: silver-glint 7s ease-in-out infinite; }
+@keyframes silver-glint { 0%, 72%, 100% { background-position: 100% 50%; } 84% { background-position: 0% 50%; } }
+.footer-menu-backdrop { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center; background: oklch(0.08 0.02 300 / 42%); backdrop-filter: blur(5px); animation: footer-backdrop-in 180ms ease-out both; }
+.footer-menu-panel { width: min(100%, 64rem); max-height: min(78dvh, 46rem); overflow-y: auto; border-radius: 1.8rem 1.8rem 0 0; background: #fff; padding: clamp(1.5rem, 5vw, 3rem); box-shadow: 0 -24px 70px oklch(0.12 0.03 300 / 18%); animation: footer-panel-up 320ms cubic-bezier(.2,.8,.2,1) both; }
+.footer-menu-close { display: grid; width: 2.5rem; height: 2.5rem; place-items: center; border-radius: 0.6rem 1rem 0.6rem 1rem; background: var(--color-secondary); color: var(--color-foreground); }
+.footer-menu-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem 1.5rem; margin-top: 1.5rem; }
+.footer-menu-link { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--color-border); padding: 0.9rem 0.15rem; font-family: var(--font-display); font-size: clamp(1rem, 2vw, 1.3rem); font-weight: 600; color: var(--color-foreground); transition: color 160ms ease; }
+.footer-menu-link:hover { color: var(--color-primary); }
+@keyframes footer-panel-up { from { transform: translateY(100%); opacity: .7; } to { transform: translateY(0); opacity: 1; } }
+@keyframes footer-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 560px) { .footer-menu-links { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .gradient-text, .footer-menu-backdrop, .footer-menu-panel { animation: none !important; } }
+
+
+/* Keep the footer-origin menu in the page-level stacking context. */
+.footer-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: flex-end;
+  justify-content: stretch;
+  isolation: isolate;
+}
+.footer-menu-panel {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  max-height: min(82dvh, 48rem);
+  margin: 0;
+  border-radius: 1.8rem 1.8rem 0 0;
+  transform-origin: bottom center;
+}

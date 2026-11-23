@@ -7,13 +7,11 @@ import {
   BriefcaseBusiness,
   CalendarDays,
   Check,
-  ChevronDown,
   Clock3,
   GraduationCap,
   Handshake,
   Mail,
   MapPin,
-  Menu,
   MessageCircle,
   Palette,
   Phone,
@@ -68,109 +66,60 @@ const moreNav = [
 ] as const;
 
 export function HubLayout({ children }: { children: ReactNode }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
-      <SiteHeader />
+      <SiteHeader menuOpen={menuOpen} onMenuToggle={() => setMenuOpen((open) => !open)} />
       {children}
       <SiteFooter />
+      <FooterNavigation open={menuOpen} onClose={() => setMenuOpen(false)} />
     </div>
   );
 }
 
-function SiteHeader() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
+function SiteHeader({ menuOpen, onMenuToggle }: { menuOpen: boolean; onMenuToggle: () => void }) {
   return (
-    <header className="site-header sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
+    <header className="site-header sticky top-0 z-40 bg-white/95 backdrop-blur">
       <div className="site-container flex min-h-[4.75rem] items-center justify-between gap-4">
-        <Link
-          to="/"
-          className="group flex min-w-0 items-center gap-3"
-          aria-label="Hair & Beauty Creative Hub home"
-          onClick={() => setMenuOpen(false)}
-        >
-          <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground shadow-sm transition-transform group-hover:-rotate-3">
+        <Link to="/" className="group flex min-w-0 items-center gap-3" aria-label="Hair & Beauty Creative Hub home" onClick={() => { if (menuOpen) onMenuToggle(); }}>
+          <span className="grid size-11 shrink-0 place-items-center rounded-[1.1rem_0.65rem_1.1rem_0.65rem] bg-primary text-primary-foreground transition-transform group-hover:-rotate-3">
             <Scissors aria-hidden="true" className="size-5" />
           </span>
           <span className="leading-tight">
-            <span className="block font-semibold tracking-tight text-foreground">
-              Hair &amp; Beauty
-            </span>
+            <span className="block font-semibold tracking-tight text-foreground">Hair &amp; Beauty</span>
             <span className="block text-sm text-muted-foreground">Creative Hub</span>
           </span>
         </Link>
-
-        <nav className="hidden items-center gap-5 lg:flex" aria-label="Main navigation">
-          {primaryNav.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              activeProps={{ className: "text-primary" }}
-              className="text-sm font-medium text-foreground/80 transition-colors hover:text-primary"
-            >
-              {item.label}
-            </Link>
-          ))}
-          <details className="nav-more group relative">
-            <summary className="flex cursor-pointer list-none items-center gap-1 text-sm font-medium text-foreground/80 transition-colors hover:text-primary">
-              More{" "}
-              <ChevronDown
-                aria-hidden="true"
-                className="size-4 transition-transform group-open:rotate-180"
-              />
-            </summary>
-            <div className="absolute right-0 z-50 mt-3 grid min-w-56 gap-1 rounded-xl border border-border bg-popover p-2 shadow-xl">
-              {moreNav.map((item) => (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  className="rounded-lg px-3 py-2.5 text-sm text-foreground transition-colors hover:bg-muted hover:text-primary"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-          </details>
-          <Button asChild size="sm" className="ml-1">
-            <Link to="/contact">Contact the Hub</Link>
-          </Button>
-        </nav>
-
-        <Button
-          className="lg:hidden"
-          size="icon"
-          variant="outline"
-          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-navigation"
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+        <Button size="sm" variant="outline" className="more-trigger rounded-[0.55rem_1rem_0.55rem_1rem]" aria-label={menuOpen ? "Close menu" : "More navigation"} aria-expanded={menuOpen} aria-controls="footer-navigation" onClick={onMenuToggle}>
+          {menuOpen ? "Close" : "More"} {menuOpen ? <X aria-hidden="true" className="ml-1 size-4" /> : <ArrowUpRight aria-hidden="true" className="ml-1 size-4" /> }
         </Button>
       </div>
-
-      {menuOpen ? (
-        <nav
-          id="mobile-navigation"
-          className="site-container grid gap-1 border-t border-border py-3 lg:hidden"
-          aria-label="Mobile navigation"
-        >
-          {[...primaryNav, ...moreNav, { label: "Contact", to: "/contact" }].map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              onClick={() => setMenuOpen(false)}
-              className="rounded-lg px-3 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted hover:text-primary"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-      ) : null}
     </header>
+  );
+}
+
+function FooterNavigation({ open, onClose }: { open: boolean; onClose: () => void }) {
+  if (!open) return null;
+
+  return (
+    <div className="footer-menu-backdrop" onClick={onClose}>
+      <nav id="footer-navigation" className="footer-menu-panel" aria-label="Site navigation" onClick={(event) => event.stopPropagation()}>
+        <div className="flex items-center justify-between gap-4">
+          <p className="eyebrow">Explore the Hub</p>
+          <button type="button" className="footer-menu-close" aria-label="Close navigation" onClick={onClose}><X aria-hidden="true" /></button>
+        </div>
+        <div className="footer-menu-links">
+          {[...primaryNav, ...moreNav, { label: "Contact", to: "/contact" }].map((item) => (
+            <Link key={item.to} to={item.to} onClick={onClose} className="footer-menu-link">{item.label}<ArrowUpRight aria-hidden="true" className="size-4" /></Link>
+          ))}
+        </div>
+        <p className="mt-6 text-xs text-muted-foreground">Hair &amp; Beauty Creative Hub · Belgravia, East London</p>
+      </nav>
+    </div>
   );
 }
 
@@ -602,12 +551,10 @@ function HomeOffering({
 }) {
   return (
     <Link to={to} className="hub-offering-card group">
-      <img
-        src={image}
-        alt={alt}
-        loading="lazy"
-        className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-      />
+      <div className="hub-photo-frame">
+        <img src={image} alt={alt} loading="lazy" className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+        <span className="hub-photo-title">{title}</span>
+      </div>
       <div className="p-5 sm:p-6">
         <span className="grid size-10 place-items-center rounded-xl bg-pink-soft text-primary">
           {icon}
@@ -678,17 +625,14 @@ export function HubPage({
                 : "hub-page-visual"
             }
           >
-            <img
-              src={page.image ?? "/images/hub-hero.webp"}
-              alt={page.imageAlt ?? "Hair and beauty professionals at work"}
-              className={
-                page.image?.includes("Elegant%20Pink%20and%20Gold") ||
-                page.image?.includes("Luxury%20Purple%20and%20Gold")
-                  ? "aspect-[5/4] w-full object-contain"
-                  : "aspect-[5/4] w-full object-cover"
-              }
-              fetchPriority="high"
-            />
+            {page.image?.includes("Elegant%20Pink%20and%20Gold") || page.image?.includes("Luxury%20Purple%20and%20Gold") ? (
+              <img src={page.image} alt={page.imageAlt ?? "Hair and beauty product collection"} className="aspect-[5/4] w-full object-contain" fetchPriority="high" />
+            ) : (
+              <div className="hub-photo-frame hub-page-photo-frame">
+                <img src={page.image ?? "/images/hub-hero.webp"} alt={page.imageAlt ?? "Hair and beauty professionals at work"} className="aspect-[5/4] w-full object-cover" fetchPriority="high" />
+                <span className="hub-photo-title hub-page-photo-title">{page.title}</span>
+              </div>
+            )}
             <figcaption className="flex items-center justify-between gap-3 border-t border-border bg-white px-4 py-3 text-xs text-muted-foreground">
               <span>Hair &amp; Beauty Creative Hub</span>
               <span className="inline-flex items-center gap-1.5">
@@ -756,12 +700,10 @@ function ImageCard({ item }: { item: HubItem }) {
   return (
     <article className="hub-image-card">
       {item.image ? (
-        <img
-          src={item.image}
-          alt={item.imageAlt ?? item.title}
-          loading="lazy"
-          className="aspect-[16/10] w-full object-cover"
-        />
+        <div className="hub-photo-frame">
+          <img src={item.image} alt={item.imageAlt ?? item.title} loading="lazy" className="aspect-[16/10] w-full object-cover" />
+          <span className="hub-photo-title">{item.title}</span>
+        </div>
       ) : null}
       <div className="p-5 sm:p-6">
         <h2 className="text-xl text-foreground">{item.title}</h2>
