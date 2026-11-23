@@ -663,7 +663,7 @@ export function HubPage({
               </span>
             </nav>
             <p className="eyebrow mt-8">{page.eyebrow}</p>
-            <h1 className="mt-3 font-display text-4xl leading-[1.08] tracking-tight text-primary md:text-5xl lg:text-6xl">
+            <h1 className="gradient-text mt-3 font-display text-4xl leading-[1.08] tracking-tight md:text-5xl lg:text-6xl">
               {page.title}
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-8 text-muted-foreground">
