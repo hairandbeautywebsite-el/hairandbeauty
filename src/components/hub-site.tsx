@@ -110,13 +110,11 @@ function FloatingContactActions() {
         </svg>
       </a>
       <a className="floating-contact-button floating-contact-email" href={`mailto:${contact.email}`} aria-label={`Email ${contact.email}`} title="Email">
-        <svg viewBox="0 0 48 36" aria-hidden="true" className="size-6">
-          <path fill="#4285F4" d="M3 8.2 8.5 12v20H3a3 3 0 0 1-3-3V11.2a3 3 0 0 1 3-3Z"/>
-          <path fill="#34A853" d="M39.5 12 45 8.2a3 3 0 0 1 3 3V29a3 3 0 0 1-3 3h-5.5V12Z"/>
-          <path fill="#EA4335" d="M3 8.2 24 23.7 45 8.2 27.1 1.1a5.5 5.5 0 0 0-6.2 0L3 8.2Z"/>
-          <path fill="#C5221F" d="M0 11.2v2.1l8.5 6.3V12L3 8.2a3 3 0 0 0-3 3Z"/>
-          <path fill="#FBBC04" d="M48 11.2v2.1l-8.5 6.3V12L45 8.2a3 3 0 0 1 3 3Z"/>
-          <path fill="#4285F4" d="M8.5 12v20h31V12L24 23.7 8.5 12Z"/>
+        <svg viewBox="0 0 48 36" aria-hidden="true" className="size-6" fill="none" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M6 29V8l18 14" stroke="#4285F4"/>
+          <path d="M6 8 24 22 42 8" stroke="#EA4335"/>
+          <path d="M24 22 42 8" stroke="#FBBC04" strokeWidth="3"/>
+          <path d="M42 8v21" stroke="#34A853"/>
         </svg>
       </a>
     </nav>
@@ -947,9 +945,9 @@ function FaqContent({ page }: { page: (typeof hubPages)[PageKey] }) {
                   +
                 </span>
               </summary>
-              <ExpandableCopy className="max-w-2xl pt-4 pr-8 text-sm leading-7 text-muted-foreground"><p className="max-w-2xl pt-4 pr-8 text-sm leading-7 text-muted-foreground">
+              <p className="max-w-2xl pt-4 pr-8 text-sm leading-7 text-muted-foreground">
                 {item.answer}
-              </p></ExpandableCopy>
+              </p>
             </details>
           ))}
         </div>
