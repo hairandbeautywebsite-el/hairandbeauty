@@ -1,24 +1,21 @@
-# Simple by Design
+# Hair & Beauty Creative Hub
 
-Keep it simple stupid.
-
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/0dddf90b-b11c-4403-8dfa-76ede298b6e6).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+A place to work, learn and grow your beauty business. The site is operated by Ngebe Holdings (Pty) Ltd and serves customers, independent hair and beauty practitioners, and potential partners in Belgravia, East London.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+This project uses TanStack Start, React, TypeScript, Tailwind CSS and Bun.
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+\`\`\`sh
+bun install
+bun run dev
+bun run lint
+bun run test
+bun run build
+\`\`\`
+
+## Enquiries and administration
+
+The public enquiry forms and protected \`/admin\` dashboard use Supabase Auth/PostgreSQL and server-side TanStack functions. Apply the migration and configure server environment variables before enabling live enquiry collection.
+
+See [docs/enquiry-admin-setup.md](docs/enquiry-admin-setup.md) for the database migration, required secrets, first-admin provisioning, email notifications and security model. An environment template is available in [.env.example](.env.example).

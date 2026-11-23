@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -26,14 +26,30 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { EnquiryForm } from "@/components/enquiry-form";
+import type { EnquiryType } from "@/lib/enquiry-schema";
 import {
-  hubContact,
   hubPages,
-  workstationCapacity,
-  workstationPrices,
+  workstationPrices as defaultWorkstationPrices,
   type HubItem,
   type PageKey,
 } from "@/lib/hub-content";
+import { contactLinks } from "@/lib/hub-settings";
+import { useHubSettings } from "@/lib/hub-settings-context";
+
+const enquiryTypeByPage: Record<PageKey, EnquiryType> = {
+  about: "general_contact",
+  services: "service",
+  workstations: "workstation_rental",
+  training: "training",
+  businessSupport: "business_support",
+  creativeStudio: "branding_content",
+  mentorship: "mentorship_market_access",
+  partnerships: "partnership",
+  healthSafety: "health_safety",
+  faq: "general_contact",
+  contact: "general_contact",
+};
 
 const primaryNav = [
   { label: "About", to: "/about" },
@@ -159,6 +175,9 @@ function SiteHeader() {
 }
 
 function SiteFooter() {
+  const settings = useHubSettings();
+  const contact = contactLinks(settings);
+
   return (
     <footer className="bg-hub-footer text-hub-footer-foreground">
       <div className="site-container grid gap-10 py-12 md:grid-cols-2 md:py-16 xl:grid-cols-[1.25fr_0.8fr_0.8fr_1.2fr]">
@@ -181,7 +200,7 @@ function SiteFooter() {
             talent and practical business development in Belgravia, East London.
           </p>
           <p className="mt-4 text-xs leading-5 text-hub-footer-foreground/55">
-            Operated by {hubContact.operator}.
+            Operated by {contact.operator}.
           </p>
         </div>
 
@@ -211,39 +230,39 @@ function SiteFooter() {
           <h2 className="text-sm font-semibold tracking-wide">Visit or contact us</h2>
           <a
             className="mt-4 flex items-start gap-3 text-sm leading-6 text-hub-footer-foreground/80 transition-colors hover:text-hub-footer-foreground"
-            href={hubContact.mapHref}
+            href={contact.mapHref}
             target="_blank"
             rel="noreferrer"
           >
             <MapPin aria-hidden="true" className="mt-1 size-4 shrink-0 text-accent-pink" />
-            <span>{hubContact.address}</span>
+            <span>{contact.address}</span>
           </a>
           <a
             className="mt-3 flex items-center gap-3 text-sm text-hub-footer-foreground/80 hover:text-hub-footer-foreground"
-            href={"mailto:" + hubContact.email}
+            href={"mailto:" + contact.email}
           >
             <Mail aria-hidden="true" className="size-4 text-accent-pink" />
-            {hubContact.email}
+            {contact.email}
           </a>
           <a
             className="mt-3 flex items-center gap-3 text-sm text-hub-footer-foreground/80 hover:text-hub-footer-foreground"
-            href={hubContact.phoneHref}
+            href={contact.phoneHref}
           >
             <Phone aria-hidden="true" className="size-4 text-accent-pink" />
-            {hubContact.phone}
+            {contact.phone}
           </a>
           <a
             className="mt-3 flex items-center gap-3 text-sm text-hub-footer-foreground/80 hover:text-hub-footer-foreground"
-            href={hubContact.whatsappHref}
+            href={contact.whatsappHref}
             target="_blank"
             rel="noreferrer"
           >
             <MessageCircle aria-hidden="true" className="size-4 text-accent-pink" />
-            WhatsApp {hubContact.whatsapp}
+            WhatsApp {contact.whatsapp}
           </a>
           <p className="mt-4 flex items-center gap-2 text-xs text-hub-footer-foreground/65">
             <Clock3 aria-hidden="true" className="size-4" />
-            {hubContact.hours} · {hubContact.hoursNote}
+            {contact.hours} · {contact.hoursNote}
           </p>
           <Button asChild variant="secondary" size="sm" className="mt-5">
             <Link to="/contact">
@@ -256,9 +275,9 @@ function SiteFooter() {
       <div className="border-t border-hub-footer-foreground/15">
         <div className="site-container flex flex-col gap-2 py-4 text-xs text-hub-footer-foreground/60 sm:flex-row sm:items-center sm:justify-between">
           <span>
-            © {new Date().getFullYear()} Hair &amp; Beauty Creative Hub · Ngebe Holdings (Pty) Ltd
+            © {new Date().getFullYear()} {contact.businessName} · {contact.operator}
           </span>
-          <span>Belgravia, East London (KuGompo), Eastern Cape</span>
+          <span>{contact.address}</span>
         </div>
       </div>
     </footer>
@@ -292,6 +311,16 @@ function FooterLinks({
 }
 
 export function HubHome() {
+  const settings = useHubSettings();
+  const contact = contactLinks(settings);
+  const prices = settings.workstations.prices.map((option) => ({
+    ...option,
+    note:
+      defaultWorkstationPrices.find((defaultOption) => defaultOption.period === option.period)?.note ??
+      "Ask the Hub about this rental period.",
+  }));
+  const dailyPrice = prices.find((option) => option.period === "Daily")?.price ?? 0;
+
   return (
     <main id="main-content">
       <section className="hub-home-hero overflow-hidden">
@@ -320,7 +349,7 @@ export function HubHome() {
                 <MapPin aria-hidden="true" className="size-4 text-primary" /> Belgravia, East London
               </span>
               <span className="inline-flex items-center gap-2">
-                <Clock3 aria-hidden="true" className="size-4 text-primary" /> Mon–Sat, 08:00–18:00
+                <Clock3 aria-hidden="true" className="size-4 text-primary" /> {contact.hours} · {contact.hoursNote}
               </span>
             </div>
           </div>
@@ -349,8 +378,8 @@ export function HubHome() {
 
       <section className="border-y border-border bg-white">
         <div className="site-container grid gap-5 py-6 sm:grid-cols-3 sm:gap-8">
-          <StatPoint value={String(workstationCapacity)} label="workstation capacity" />
-          <StatPoint value="R250" label="daily workstation rental" />
+          <StatPoint value={String(settings.workstations.capacity)} label="workstation capacity" />
+          <StatPoint value={"R" + dailyPrice.toLocaleString("en-ZA")} label="daily workstation rental" />
           <StatPoint value="3 options" label="daily, weekly and monthly rental" />
         </div>
       </section>
@@ -457,7 +486,7 @@ export function HubHome() {
           <SectionIntro
             eyebrow="Work from the Hub"
             title="A workstation that fits your rhythm."
-            text="Choose a rental period and ask us about availability. Capacity is 15 workstations."
+            text={"Choose a rental period and ask us about availability. Capacity is " + settings.workstations.capacity + " workstations."}
           />
           <Button asChild variant="outline" className="shrink-0">
             <Link to="/workstations">
@@ -466,7 +495,7 @@ export function HubHome() {
           </Button>
         </div>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {workstationPrices.map((option) => (
+          {prices.map((option) => (
             <article key={option.period} className="hub-price-card">
               <p className="eyebrow">{option.period} rental</p>
               <p className="mt-3 font-display text-4xl text-primary">
@@ -505,9 +534,9 @@ export function HubHome() {
             <h2 className="mt-3 text-3xl text-foreground md:text-4xl">
               Start with a conversation.
             </h2>
-            <p className="mt-4 max-w-xl leading-7 text-muted-foreground">{hubContact.address}</p>
+            <p className="mt-4 max-w-xl leading-7 text-muted-foreground">{contact.address}</p>
             <p className="mt-3 text-sm text-muted-foreground">
-              {hubContact.hours} · {hubContact.hoursNote}
+              {contact.hours} · {contact.hoursNote}
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row md:flex-col">
@@ -517,7 +546,7 @@ export function HubHome() {
               </Link>
             </Button>
             <Button asChild variant="outline" size="lg">
-              <a href={hubContact.mapHref} target="_blank" rel="noreferrer">
+              <a href={contact.mapHref} target="_blank" rel="noreferrer">
                 Get directions <MapPin aria-hidden="true" />
               </a>
             </Button>
@@ -599,7 +628,13 @@ function ValuePoint({ icon, title, text }: { icon: ReactNode; title: string; tex
   );
 }
 
-export function HubPage({ pageKey }: { pageKey: PageKey }) {
+export function HubPage({
+  pageKey,
+  initialEnquiryType,
+}: {
+  pageKey: PageKey;
+  initialEnquiryType?: EnquiryType;
+}) {
   const page = hubPages[pageKey];
 
   return (
@@ -646,7 +681,7 @@ export function HubPage({ pageKey }: { pageKey: PageKey }) {
 
       {page.layout === "pricing" ? <WorkstationContent page={page} /> : null}
       {page.layout === "faq" ? <FaqContent page={page} /> : null}
-      {page.layout === "contact" ? <ContactContent page={page} /> : null}
+      {page.layout === "contact" ? <ContactContent page={page} initialType={initialEnquiryType} /> : null}
       {page.layout === "gallery" && page.items ? <ItemGallery items={page.items} /> : null}
       {page.layout === "editorial" || page.layout === "grid" || page.layout === "list" ? (
         <>
@@ -656,7 +691,7 @@ export function HubPage({ pageKey }: { pageKey: PageKey }) {
       ) : null}
       {page.notice ? <NoticePanel notice={page.notice} /> : null}
       {page.ctaLabel && page.ctaText ? (
-        <PageCallToAction label={page.ctaLabel} text={page.ctaText} />
+        <PageCallToAction pageKey={pageKey} label={page.ctaLabel} text={page.ctaText} />
       ) : null}
     </main>
   );
@@ -754,6 +789,14 @@ function ItemGrid({ items, list = false }: { items: HubItem[]; list?: boolean })
 }
 
 function WorkstationContent({ page }: { page: (typeof hubPages)[PageKey] }) {
+  const settings = useHubSettings();
+  const prices = settings.workstations.prices.map((option) => ({
+    ...option,
+    note:
+      defaultWorkstationPrices.find((defaultOption) => defaultOption.period === option.period)?.note ??
+      "Ask the Hub about this rental period.",
+  }));
+
   return (
     <>
       <section className="site-container section-space">
@@ -764,7 +807,7 @@ function WorkstationContent({ page }: { page: (typeof hubPages)[PageKey] }) {
             <p className="mt-5 text-base leading-8 text-muted-foreground">{page.sectionText}</p>
           </div>
           <div className="hub-capacity-card">
-            <span className="font-display text-5xl text-primary">{workstationCapacity}</span>
+            <span className="font-display text-5xl text-primary">{settings.workstations.capacity}</span>
             <span className="text-sm font-medium leading-5 text-foreground">
               workstation
               <br />
@@ -782,7 +825,7 @@ function WorkstationContent({ page }: { page: (typeof hubPages)[PageKey] }) {
             text="Prices shown below are the listed workstation rental rates. Confirm availability, inclusions and agreement terms with the Hub before making plans."
           />
           <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {workstationPrices.map((option) => (
+            {prices.map((option) => (
               <article key={option.period} className="hub-price-card hub-price-card-large">
                 <p className="eyebrow">{option.period}</p>
                 <p className="mt-4 font-display text-4xl text-primary">
@@ -792,7 +835,7 @@ function WorkstationContent({ page }: { page: (typeof hubPages)[PageKey] }) {
                   {option.note}
                 </p>
                 <Button asChild variant="outline" className="mt-6 w-full">
-                  <Link to="/contact">
+                  <Link to="/contact" search={{ type: "workstation_rental" }}>
                     Enquire about {option.period.toLowerCase()} rental{" "}
                     <ArrowRight aria-hidden="true" />
                   </Link>
@@ -830,13 +873,15 @@ function WorkstationContent({ page }: { page: (typeof hubPages)[PageKey] }) {
 }
 
 function FaqContent({ page }: { page: (typeof hubPages)[PageKey] }) {
+  const settings = useHubSettings();
+
   return (
     <section className="site-container section-space">
       <div className="mx-auto max-w-3xl">
         <p className="eyebrow">{page.sectionTitle}</p>
         <p className="mt-3 leading-7 text-muted-foreground">{page.sectionText}</p>
         <div className="mt-8 divide-y divide-border border-y border-border">
-          {(page.faqs ?? []).map((item) => (
+          {settings.faqs.map((item) => (
             <details key={item.question} className="hub-faq-item group py-5">
               <summary className="flex cursor-pointer list-none items-start justify-between gap-5 text-left text-lg font-semibold text-foreground marker:hidden">
                 <span>{item.question}</span>
@@ -880,7 +925,15 @@ function NoticePanel({ notice }: { notice: { title: string; body: string } }) {
   );
 }
 
-function PageCallToAction({ label, text }: { label: string; text: string }) {
+function PageCallToAction({
+  pageKey,
+  label,
+  text,
+}: {
+  pageKey: PageKey;
+  label: string;
+  text: string;
+}) {
   return (
     <section className="bg-pink-soft">
       <div className="site-container flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between md:py-14">
@@ -890,7 +943,7 @@ function PageCallToAction({ label, text }: { label: string; text: string }) {
           <p className="mt-3 text-sm leading-7 text-muted-foreground">{text}</p>
         </div>
         <Button asChild size="lg" className="shrink-0">
-          <Link to="/contact">
+          <Link to="/contact" search={{ type: enquiryTypeByPage[pageKey] }}>
             Contact the Hub <ArrowUpRight aria-hidden="true" />
           </Link>
         </Button>
@@ -899,21 +952,15 @@ function PageCallToAction({ label, text }: { label: string; text: string }) {
   );
 }
 
-function ContactContent({ page }: { page: (typeof hubPages)[PageKey] }) {
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const fields = [
-      "Name: " + String(formData.get("name") ?? ""),
-      "Phone: " + String(formData.get("phone") ?? ""),
-      "Email: " + String(formData.get("email") ?? ""),
-      "Enquiry type: " + String(formData.get("topic") ?? ""),
-      "Message: " + String(formData.get("message") ?? ""),
-    ];
-    const subject = encodeURIComponent("Hair & Beauty Creative Hub enquiry");
-    const body = encodeURIComponent(fields.join("\n"));
-    window.location.href = "mailto:" + hubContact.email + "?subject=" + subject + "&body=" + body;
-  }
+function ContactContent({
+  page,
+  initialType,
+}: {
+  page: (typeof hubPages)[PageKey];
+  initialType?: EnquiryType;
+}) {
+  const settings = useHubSettings();
+  const contact = contactLinks(settings);
 
   return (
     <section className="site-container section-space">
@@ -927,42 +974,42 @@ function ContactContent({ page }: { page: (typeof hubPages)[PageKey] }) {
             <ContactDetail
               icon={<BuildingMark />}
               label="Operated by"
-              value={hubContact.operator}
+              value={contact.operator}
             />
             <ContactDetail
               icon={<MapPin aria-hidden="true" />}
               label="Visit us"
-              value={hubContact.address}
-              href={hubContact.mapHref}
+              value={contact.address}
+              href={contact.mapHref}
               external
             />
             <ContactDetail
               icon={<Mail aria-hidden="true" />}
               label="Email"
-              value={hubContact.email}
-              href={"mailto:" + hubContact.email}
+              value={contact.email}
+              href={"mailto:" + contact.email}
             />
             <ContactDetail
               icon={<Phone aria-hidden="true" />}
               label="Telephone"
-              value={hubContact.phone}
-              href={hubContact.phoneHref}
+              value={contact.phone}
+              href={contact.phoneHref}
             />
             <ContactDetail
               icon={<MessageCircle aria-hidden="true" />}
               label="WhatsApp"
-              value={hubContact.whatsapp}
-              href={hubContact.whatsappHref}
+              value={contact.whatsapp}
+              href={contact.whatsappHref}
               external
             />
             <ContactDetail
               icon={<CalendarDays aria-hidden="true" />}
               label="Opening hours"
-              value={hubContact.hours + " · " + hubContact.hoursNote}
+              value={contact.hours + " · " + contact.hoursNote}
             />
           </div>
           <a
-            href={hubContact.mapHref}
+            href={contact.mapHref}
             target="_blank"
             rel="noreferrer"
             className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
@@ -971,73 +1018,7 @@ function ContactContent({ page }: { page: (typeof hubPages)[PageKey] }) {
           </a>
         </div>
 
-        <form onSubmit={handleSubmit} className="hub-contact-form">
-          <div>
-            <p className="eyebrow">General enquiry</p>
-            <h3 className="mt-2 text-2xl text-foreground">How can we help?</h3>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Complete the details below. Your email application will open with the enquiry prepared
-              for you to review and send.
-            </p>
-          </div>
-          <div className="grid gap-5 sm:grid-cols-2">
-            <FormField label="Full name" name="name" required autoComplete="name" />
-            <FormField label="Phone number" name="phone" type="tel" autoComplete="tel" />
-          </div>
-          <FormField
-            label="Email address"
-            name="email"
-            type="email"
-            required
-            autoComplete="email"
-          />
-          <label className="grid gap-2 text-sm font-medium text-foreground" htmlFor="contact-topic">
-            What is your enquiry about?
-            <select
-              id="contact-topic"
-              name="topic"
-              required
-              defaultValue=""
-              className="hub-form-control"
-            >
-              <option value="" disabled>
-                Choose an enquiry type
-              </option>
-              <option value="Hair and beauty service">Hair and beauty service</option>
-              <option value="Workstation rental">Workstation rental</option>
-              <option value="Training">Training and skills development</option>
-              <option value="Business support">Business support</option>
-              <option value="Branding and content">Branding and content</option>
-              <option value="Mentorship and market access">Mentorship and market access</option>
-              <option value="Partnership">Partnership</option>
-              <option value="Health and safety">Health and safety</option>
-              <option value="General contact">Something else</option>
-            </select>
-          </label>
-          <label
-            className="grid gap-2 text-sm font-medium text-foreground"
-            htmlFor="contact-message"
-          >
-            Message
-            <textarea
-              id="contact-message"
-              name="message"
-              rows={5}
-              required
-              className="hub-form-control min-h-32 resize-y py-3"
-              placeholder="Tell us what you need, the service or support you are interested in, and any useful dates."
-            />
-          </label>
-          <div className="flex flex-col gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
-            <p className="max-w-xs text-xs leading-5 text-muted-foreground">
-              Nothing is sent automatically. Your email app opens so you can review and send the
-              message.
-            </p>
-            <Button type="submit">
-              Prepare email enquiry <ArrowUpRight aria-hidden="true" />
-            </Button>
-          </div>
-        </form>
+        <EnquiryForm initialType={initialType} />
       </div>
     </section>
   );
@@ -1083,33 +1064,5 @@ function ContactDetail({
         )}
       </div>
     </div>
-  );
-}
-
-function FormField({
-  label,
-  name,
-  type = "text",
-  required = false,
-  autoComplete,
-}: {
-  label: string;
-  name: string;
-  type?: string;
-  required?: boolean;
-  autoComplete?: string;
-}) {
-  return (
-    <label className="grid gap-2 text-sm font-medium text-foreground" htmlFor={"contact-" + name}>
-      {label}
-      <input
-        id={"contact-" + name}
-        name={name}
-        type={type}
-        required={required}
-        autoComplete={autoComplete}
-        className="hub-form-control"
-      />
-    </label>
   );
 }
