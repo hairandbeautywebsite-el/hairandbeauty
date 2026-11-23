@@ -652,3 +652,75 @@ body, .min-h-screen { background: #fff; }
     --progress-bar-height: 0;
   }
 }
+
+
+/* Compact reading controls: descriptive copy stays available without dominating the page. */
+.hub-copy-disclosure { min-width: 0; }
+.hub-copy-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--color-primary);
+  cursor: pointer;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  line-height: 1.5;
+  list-style: none;
+  transition: color 160ms ease;
+}
+.hub-copy-toggle::-webkit-details-marker { display: none; }
+.hub-copy-toggle::marker { content: ""; }
+.hub-copy-toggle:hover { color: var(--color-accent); }
+.hub-copy-toggle svg { transition: transform 180ms ease; }
+.hub-copy-disclosure[open] > .hub-copy-toggle svg { transform: rotate(90deg); }
+.hub-copy-content { padding-top: 0.45rem; }
+.hub-copy-content > p { margin: 0; }
+.hub-copy-disclosure[open] .hub-copy-toggle span { font-size: 0; }
+.hub-copy-disclosure[open] .hub-copy-toggle span::after { content: "Read less"; font-size: 0.76rem; }
+
+.floating-contact-actions {
+  position: fixed;
+  z-index: 70;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+}
+.floating-contact-button {
+  display: grid;
+  width: 3.35rem;
+  height: 3.35rem;
+  place-items: center;
+  border: 1px solid oklch(0.25 0.03 300 / 10%);
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 8px 24px oklch(0.15 0.03 300 / 18%);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+.floating-contact-button:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 12px 30px oklch(0.15 0.03 300 / 22%);
+}
+.floating-contact-call { background: var(--color-primary); color: #fff; }
+.floating-contact-whatsapp { background: #25d366; color: #fff; }
+.floating-contact-email { background: #fff; }
+.floating-contact-email svg { width: 1.65rem; height: 1.35rem; }
+.floating-contact-button:focus-visible { outline: 3px solid var(--color-ring); outline-offset: 3px; }
+
+@media (max-width: 767px) {
+  .hub-hero-visual,
+  .hub-page-visual {
+    width: 130%;
+    max-width: none;
+    margin-inline: -15%;
+  }
+  .hub-beauty-model { height: 442px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hub-copy-toggle svg,
+  .floating-contact-button { transition: none; }
+  .floating-contact-button:hover { transform: none; }
+}
