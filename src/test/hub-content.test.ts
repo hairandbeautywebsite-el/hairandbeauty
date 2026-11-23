@@ -53,7 +53,10 @@ describe("public page content", () => {
       expect(source, file).toContain("createFileRoute(");
     }
 
-    const legacySource = readFileSync(resolve(process.cwd(), "src/routes/creative-studio.tsx"), "utf8");
+    const legacySource = readFileSync(
+      resolve(process.cwd(), "src/routes/creative-studio.tsx"),
+      "utf8",
+    );
     expect(legacySource).toContain('redirect({ to: "/branding" })');
   });
 
@@ -68,7 +71,8 @@ describe("public page content", () => {
 
   it("covers the complete hair and beauty service offer", () => {
     const services = hubPages.services;
-    const serviceCopy = services.items?.map((item) => item.title + " " + item.description).join(" ") ?? "";
+    const serviceCopy =
+      services.items?.map((item) => item.title + " " + item.description).join(" ") ?? "";
 
     for (const phrase of [
       "Braids",
@@ -102,9 +106,13 @@ describe("public page content", () => {
   });
 
   it("qualifies funding, mentorship and health-and-safety claims", () => {
-    expect(hubPages.businessSupport.notice?.body).toContain("does not promise or guarantee funding");
+    expect(hubPages.businessSupport.notice?.body).toContain(
+      "does not promise or guarantee funding",
+    );
     expect(hubPages.mentorship.notice?.body).toContain("depend on partner arrangements");
-    const safetyCopy = hubPages.healthSafety.items?.map((item) => item.title + " " + item.description).join(" ") ?? "";
+    const safetyCopy =
+      hubPages.healthSafety.items?.map((item) => item.title + " " + item.description).join(" ") ??
+      "";
     expect(safetyCopy).toContain("hazard assessments");
     expect(safetyCopy).toContain("Fire extinguishers");
     expect(safetyCopy).toContain("exit signage");
@@ -116,7 +124,10 @@ describe("public page content", () => {
     const faqs = hubPages.faq.faqs ?? [];
     expect(faqs).toHaveLength(6);
 
-    const faqCopy = faqs.map((item) => item.question + " " + item.answer).join(" ").toLowerCase();
+    const faqCopy = faqs
+      .map((item) => item.question + " " + item.answer)
+      .join(" ")
+      .toLowerCase();
     for (const phrase of [
       "one day",
       "registered business",
@@ -145,7 +156,10 @@ describe("public page content", () => {
     const result = pageHead("creativeStudio");
     expect(result.meta).toEqual(
       expect.arrayContaining([
-        expect.objectContaining({ property: "og:title", content: hubPages.creativeStudio.metaTitle }),
+        expect.objectContaining({
+          property: "og:title",
+          content: hubPages.creativeStudio.metaTitle,
+        }),
         expect.objectContaining({ name: "robots", content: "index,follow" }),
       ]),
     );

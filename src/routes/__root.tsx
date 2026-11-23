@@ -82,10 +82,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Hair & Beauty Creative Hub | East London" },
-      { name: "description", content: "A place to work, learn and grow your beauty business. Find hair and beauty services, rent a workstation and explore practical business support in Belgravia, East London." },
+      {
+        name: "description",
+        content:
+          "A place to work, learn and grow your beauty business. Find hair and beauty services, rent a workstation and explore practical business support in Belgravia, East London.",
+      },
       { name: "author", content: "Ngebe Holdings (Pty) Ltd" },
       { property: "og:title", content: "Hair & Beauty Creative Hub" },
-      { property: "og:description", content: "A place to work, learn and grow your beauty business in Belgravia, East London." },
+      {
+        property: "og:description",
+        content: "A place to work, learn and grow your beauty business in Belgravia, East London.",
+      },
       { property: "og:locale", content: "en_ZA" },
       { name: "theme-color", content: "#ffffff" },
       { property: "og:type", content: "website" },
@@ -99,7 +106,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
