@@ -1,17 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-import { HubLayout, HubPage } from "@/components/hub-site";
-import { pageHead } from "@/lib/hub-content";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/creative-studio")({
-  head: () => pageHead("creativeStudio"),
-  component: CreativeStudioRoute,
+  beforeLoad: () => {
+    throw redirect({ to: "/branding" });
+  },
 });
-
-function CreativeStudioRoute() {
-  return (
-    <HubLayout>
-      <HubPage pageKey="creativeStudio" />
-    </HubLayout>
-  );
-}
