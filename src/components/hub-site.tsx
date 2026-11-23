@@ -77,7 +77,49 @@ export function HubLayout({ children }: { children: ReactNode }) {
       {children}
       <SiteFooter />
       <FooterNavigation open={menuOpen} onClose={() => setMenuOpen(false)} />
+      <FloatingContactActions />
     </div>
+  );
+}
+
+
+function ExpandableCopy({ className = "", children }: { className?: string; children: ReactNode }) {
+  return (
+    <details className={`hub-copy-disclosure ${className}`}>
+      <summary className="hub-copy-toggle">
+        <span>Read more</span>
+        <ArrowRight aria-hidden="true" className="size-3.5" />
+      </summary>
+      <div className="hub-copy-content">{children}</div>
+    </details>
+  );
+}
+
+function FloatingContactActions() {
+  const settings = useHubSettings();
+  const contact = contactLinks(settings);
+
+  return (
+    <nav className="floating-contact-actions" aria-label="Quick contact">
+      <a className="floating-contact-button floating-contact-call" href={contact.phoneHref} aria-label={`Call ${contact.phone}`} title="Call">
+        <Phone aria-hidden="true" className="size-5" />
+      </a>
+      <a className="floating-contact-button floating-contact-whatsapp" href={contact.whatsappHref} target="_blank" rel="noreferrer" aria-label={`WhatsApp ${contact.whatsapp}`} title="WhatsApp">
+        <svg viewBox="0 0 32 32" aria-hidden="true" className="size-6" fill="currentColor">
+          <path d="M16.04 3.2A12.7 12.7 0 0 0 5.1 22.35L3.4 28.6l6.4-1.68A12.7 12.7 0 1 0 16.04 3.2Zm0 23.1c-2.02 0-4-.54-5.72-1.56l-.41-.24-3.8 1 1.02-3.7-.27-.43a10.48 10.48 0 1 1 9.18 4.93Zm5.75-7.85c-.31-.16-1.84-.91-2.12-1.02-.28-.1-.49-.16-.7.16-.2.31-.8 1.02-.98 1.23-.18.2-.36.23-.67.08-.31-.16-1.31-.49-2.5-1.55-.92-.82-1.54-1.83-1.72-2.14-.18-.31-.02-.48.14-.64.14-.14.31-.36.46-.54.15-.18.2-.31.31-.52.1-.2.05-.39-.03-.54-.08-.16-.7-1.68-.96-2.3-.25-.6-.5-.52-.7-.53h-.6c-.2 0-.54.08-.82.39-.28.31-1.08 1.05-1.08 2.56s1.1 2.97 1.25 3.18c.15.2 2.16 3.3 5.23 4.63.73.31 1.3.5 1.75.64.74.23 1.42.2 1.96.12.6-.09 1.84-.75 2.1-1.48.26-.72.26-1.34.18-1.48-.08-.13-.28-.2-.59-.36Z"/>
+        </svg>
+      </a>
+      <a className="floating-contact-button floating-contact-email" href={`mailto:${contact.email}`} aria-label={`Email ${contact.email}`} title="Email">
+        <svg viewBox="0 0 48 36" aria-hidden="true" className="size-6">
+          <path fill="#4285F4" d="M3 8.2 8.5 12v20H3a3 3 0 0 1-3-3V11.2a3 3 0 0 1 3-3Z"/>
+          <path fill="#34A853" d="M39.5 12 45 8.2a3 3 0 0 1 3 3V29a3 3 0 0 1-3 3h-5.5V12Z"/>
+          <path fill="#EA4335" d="M3 8.2 24 23.7 45 8.2 27.1 1.1a5.5 5.5 0 0 0-6.2 0L3 8.2Z"/>
+          <path fill="#C5221F" d="M0 11.2v2.1l8.5 6.3V12L3 8.2a3 3 0 0 0-3 3Z"/>
+          <path fill="#FBBC04" d="M48 11.2v2.1l-8.5 6.3V12L45 8.2a3 3 0 0 1 3 3Z"/>
+          <path fill="#4285F4" d="M8.5 12v20h31V12L24 23.7 8.5 12Z"/>
+        </svg>
+      </a>
+    </nav>
   );
 }
 
@@ -117,7 +159,7 @@ function FooterNavigation({ open, onClose }: { open: boolean; onClose: () => voi
             <Link key={item.to} to={item.to} onClick={onClose} className="footer-menu-link">{item.label}<ArrowUpRight aria-hidden="true" className="size-4" /></Link>
           ))}
         </div>
-        <p className="mt-6 text-xs text-muted-foreground">Hair &amp; Beauty Creative Hub · Belgravia, East London</p>
+        <ExpandableCopy className="mt-6 text-xs text-muted-foreground"><p className="mt-6 text-xs text-muted-foreground">Hair &amp; Beauty Creative Hub · Belgravia, East London</p></ExpandableCopy>
       </nav>
     </div>
   );
@@ -279,10 +321,10 @@ export function HubHome() {
             <h1 className="display-title gradient-text mt-5 max-w-2xl">
               A place to work, learn and grow your beauty business.
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground">
+            <ExpandableCopy className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground"><p className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground">
               Shared salon facilities, independent hair and beauty professionals, practical learning
               and business support — brought together in Belgravia, East London.
-            </p>
+            </p></ExpandableCopy>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg">
                 <Link to="/services">
@@ -402,12 +444,12 @@ export function HubHome() {
             <h2 className="mt-3 text-3xl text-foreground md:text-4xl">
               Independent businesses. A connected place to grow.
             </h2>
-            <p className="mt-5 max-w-xl leading-7 text-muted-foreground">
+            <ExpandableCopy className="mt-5 max-w-xl leading-7 text-muted-foreground"><p className="mt-5 max-w-xl leading-7 text-muted-foreground">
               Practitioners using the Hub operate independently under their own business names. The
               shared environment is designed to make professional facilities, peer connection and
               selected development support more accessible — while each practitioner remains
               responsible for their own services and clients.
-            </p>
+            </p></ExpandableCopy>
             <Button asChild variant="link" className="mt-4 h-auto px-0">
               <Link to="/about">
                 Learn about the Hub <ArrowRight aria-hidden="true" />
@@ -458,7 +500,7 @@ export function HubHome() {
               <p className="mt-3 font-display text-4xl text-primary">
                 R{option.price.toLocaleString("en-ZA")}
               </p>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">{option.note}</p>
+              <ExpandableCopy className="mt-2 text-sm leading-6 text-muted-foreground"><p className="mt-2 text-sm leading-6 text-muted-foreground">{option.note}</p></ExpandableCopy>
             </article>
           ))}
         </div>
@@ -471,10 +513,10 @@ export function HubHome() {
             <h2 className="mt-3 max-w-3xl text-3xl text-foreground md:text-4xl">
               Bring skills, resources and opportunity into the same room.
             </h2>
-            <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">
+            <ExpandableCopy className="mt-4 max-w-2xl leading-7 text-muted-foreground"><p className="mt-4 max-w-2xl leading-7 text-muted-foreground">
               Training institutions, product brands, businesses and development organisations are
               welcome to discuss practical ways to collaborate.
-            </p>
+            </p></ExpandableCopy>
           </div>
           <Button asChild size="lg">
             <Link to="/partnerships">
@@ -491,10 +533,10 @@ export function HubHome() {
             <h2 className="mt-3 text-3xl text-foreground md:text-4xl">
               Start with a conversation.
             </h2>
-            <p className="mt-4 max-w-xl leading-7 text-muted-foreground">{contact.address}</p>
-            <p className="mt-3 text-sm text-muted-foreground">
+            <ExpandableCopy className="mt-4 max-w-xl leading-7 text-muted-foreground"><p className="mt-4 max-w-xl leading-7 text-muted-foreground">{contact.address}</p></ExpandableCopy>
+            <ExpandableCopy className="mt-3 text-sm text-muted-foreground"><p className="mt-3 text-sm text-muted-foreground">
               {contact.hours} · {contact.hoursNote}
-            </p>
+            </p></ExpandableCopy>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row md:flex-col">
             <Button asChild size="lg">
@@ -528,7 +570,7 @@ function SectionIntro({ eyebrow, title, text }: { eyebrow: string; title: string
     <div className="max-w-2xl">
       <p className="eyebrow">{eyebrow}</p>
       <h2 className="mt-3 text-3xl leading-tight text-foreground md:text-4xl">{title}</h2>
-      <p className="mt-4 max-w-xl leading-7 text-muted-foreground">{text}</p>
+      <ExpandableCopy className="mt-4 max-w-xl leading-7 text-muted-foreground"><p className="mt-4 max-w-xl leading-7 text-muted-foreground">{text}</p></ExpandableCopy>
     </div>
   );
 }
@@ -560,7 +602,7 @@ function HomeOffering({
           {icon}
         </span>
         <h3 className="mt-4 text-xl text-foreground">{title}</h3>
-        <p className="mt-2 min-h-14 text-sm leading-6 text-muted-foreground">{description}</p>
+        <ExpandableCopy className="mt-2 min-h-14 text-sm leading-6 text-muted-foreground"><p className="mt-2 min-h-14 text-sm leading-6 text-muted-foreground">{description}</p></ExpandableCopy>
         <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary">
           Explore{" "}
           <ArrowRight
@@ -578,7 +620,7 @@ function ValuePoint({ icon, title, text }: { icon: ReactNode; title: string; tex
     <div className="hub-value-point">
       <span className="text-primary">{icon}</span>
       <h3 className="mt-3 text-xl text-foreground">{title}</h3>
-      <p className="mt-2 text-sm leading-6 text-muted-foreground">{text}</p>
+      <ExpandableCopy className="mt-2 text-sm leading-6 text-muted-foreground"><p className="mt-2 text-sm leading-6 text-muted-foreground">{text}</p></ExpandableCopy>
     </div>
   );
 }
@@ -656,9 +698,9 @@ export function HubPage({
             <h1 className="gradient-text mt-3 font-display text-4xl leading-[1.08] tracking-tight md:text-5xl lg:text-6xl">
               {page.title}
             </h1>
-            <p className="mt-5 max-w-xl text-lg leading-8 text-muted-foreground">
+            <ExpandableCopy className="mt-5 max-w-xl text-lg leading-8 text-muted-foreground"><p className="mt-5 max-w-xl text-lg leading-8 text-muted-foreground">
               {page.description}
-            </p>
+            </p></ExpandableCopy>
           </div>
           <figure
             className={
@@ -716,9 +758,9 @@ function EditorialSection({ page }: { page: (typeof hubPages)[PageKey] }) {
       <div className="hub-editorial-copy">
         <p className="eyebrow">{page.eyebrow}</p>
         <h2 className="mt-3 text-3xl text-foreground md:text-4xl">{page.sectionTitle}</h2>
-        <p className="mt-5 max-w-3xl text-base leading-8 text-muted-foreground">
+        <ExpandableCopy className="mt-5 max-w-3xl text-base leading-8 text-muted-foreground"><p className="mt-5 max-w-3xl text-base leading-8 text-muted-foreground">
           {page.sectionText}
-        </p>
+        </p></ExpandableCopy>
       </div>
     </section>
   );
@@ -732,13 +774,13 @@ function ItemGallery({ items }: { items: HubItem[] }) {
           <ImageCard key={item.title} item={item} />
         ))}
       </div>
-      <p className="mt-8 text-sm leading-6 text-muted-foreground">
+      <ExpandableCopy className="mt-8 text-sm leading-6 text-muted-foreground"><p className="mt-8 text-sm leading-6 text-muted-foreground">
         Services and practitioner availability may vary.{" "}
         <Link to="/contact" className="font-semibold text-primary hover:underline">
           Send an enquiry
         </Link>{" "}
         with your preferred date so that the next step can be discussed.
-      </p>
+      </p></ExpandableCopy>
     </section>
   );
 }
@@ -754,7 +796,7 @@ function ImageCard({ item }: { item: HubItem }) {
       ) : null}
       <div className="p-5 sm:p-6">
         <h2 className="text-xl text-foreground">{item.title}</h2>
-        <p className="mt-2 text-sm leading-7 text-muted-foreground">{item.description}</p>
+        <ExpandableCopy className="mt-2 text-sm leading-7 text-muted-foreground"><p className="mt-2 text-sm leading-7 text-muted-foreground">{item.description}</p></ExpandableCopy>
       </div>
     </article>
   );
@@ -779,15 +821,15 @@ function ItemGrid({ items, list = false }: { items: HubItem[]; list?: boolean })
               </span>
               <div>
                 <h2 className="text-lg text-foreground">{item.title}</h2>
-                <p className="mt-2 text-sm leading-7 text-muted-foreground">{item.description}</p>
+                <ExpandableCopy className="mt-2 text-sm leading-7 text-muted-foreground"><p className="mt-2 text-sm leading-7 text-muted-foreground">{item.description}</p></ExpandableCopy>
               </div>
             </article>
           ))}
         </div>
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-          <p className="text-sm text-muted-foreground">
+          <ExpandableCopy className="text-sm text-muted-foreground"><p className="text-sm text-muted-foreground">
             Need help understanding which option fits?
-          </p>
+          </p></ExpandableCopy>
           <Button asChild variant="outline" size="sm">
             <Link to="/contact">
               Talk to the Hub <ArrowRight aria-hidden="true" />
@@ -815,7 +857,7 @@ function WorkstationContent({ page }: { page: (typeof hubPages)[PageKey] }) {
           <div className="max-w-3xl">
             <p className="eyebrow">The shared workspace</p>
             <h2 className="mt-3 text-3xl text-foreground md:text-4xl">{page.sectionTitle}</h2>
-            <p className="mt-5 text-base leading-8 text-muted-foreground">{page.sectionText}</p>
+            <ExpandableCopy className="mt-5 text-base leading-8 text-muted-foreground"><p className="mt-5 text-base leading-8 text-muted-foreground">{page.sectionText}</p></ExpandableCopy>
           </div>
           <div className="hub-capacity-card">
             <span className="font-display text-5xl text-primary">
@@ -844,9 +886,9 @@ function WorkstationContent({ page }: { page: (typeof hubPages)[PageKey] }) {
                 <p className="mt-4 font-display text-4xl text-primary">
                   R{option.price.toLocaleString("en-ZA")}
                 </p>
-                <p className="mt-3 min-h-12 text-sm leading-6 text-muted-foreground">
+                <ExpandableCopy className="mt-3 min-h-12 text-sm leading-6 text-muted-foreground"><p className="mt-3 min-h-12 text-sm leading-6 text-muted-foreground">
                   {option.note}
-                </p>
+                </p></ExpandableCopy>
                 <Button asChild variant="outline" className="mt-6 w-full">
                   <Link to="/contact" search={{ type: "workstation_rental" }}>
                     Enquire about {option.period.toLowerCase()} rental{" "}
@@ -874,7 +916,7 @@ function WorkstationContent({ page }: { page: (typeof hubPages)[PageKey] }) {
                 </span>
                 <div>
                   <h3 className="text-lg text-foreground">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-7 text-muted-foreground">{item.description}</p>
+                  <ExpandableCopy className="mt-2 text-sm leading-7 text-muted-foreground"><p className="mt-2 text-sm leading-7 text-muted-foreground">{item.description}</p></ExpandableCopy>
                 </div>
               </article>
             ))}
@@ -892,7 +934,7 @@ function FaqContent({ page }: { page: (typeof hubPages)[PageKey] }) {
     <section className="site-container section-space">
       <div className="mx-auto max-w-3xl">
         <p className="eyebrow">{page.sectionTitle}</p>
-        <p className="mt-3 leading-7 text-muted-foreground">{page.sectionText}</p>
+        <ExpandableCopy className="mt-3 leading-7 text-muted-foreground"><p className="mt-3 leading-7 text-muted-foreground">{page.sectionText}</p></ExpandableCopy>
         <div className="mt-8 divide-y divide-border border-y border-border">
           {settings.faqs.map((item) => (
             <details key={item.question} className="hub-faq-item group py-5">
@@ -905,18 +947,18 @@ function FaqContent({ page }: { page: (typeof hubPages)[PageKey] }) {
                   +
                 </span>
               </summary>
-              <p className="max-w-2xl pt-4 pr-8 text-sm leading-7 text-muted-foreground">
+              <ExpandableCopy className="max-w-2xl pt-4 pr-8 text-sm leading-7 text-muted-foreground"><p className="max-w-2xl pt-4 pr-8 text-sm leading-7 text-muted-foreground">
                 {item.answer}
-              </p>
+              </p></ExpandableCopy>
             </details>
           ))}
         </div>
-        <p className="mt-8 text-sm text-muted-foreground">
+        <ExpandableCopy className="mt-8 text-sm text-muted-foreground"><p className="mt-8 text-sm text-muted-foreground">
           Still have a question?{" "}
           <Link to="/contact" className="font-semibold text-primary hover:underline">
             Contact the Hub.
           </Link>
-        </p>
+        </p></ExpandableCopy>
       </div>
     </section>
   );
@@ -931,7 +973,7 @@ function NoticePanel({ notice }: { notice: { title: string; body: string } }) {
         </span>
         <div>
           <h2 className="text-lg font-semibold text-foreground">{notice.title}</h2>
-          <p className="mt-2 text-sm leading-7 text-muted-foreground">{notice.body}</p>
+          <ExpandableCopy className="mt-2 text-sm leading-7 text-muted-foreground"><p className="mt-2 text-sm leading-7 text-muted-foreground">{notice.body}</p></ExpandableCopy>
         </div>
       </aside>
     </section>
@@ -953,7 +995,7 @@ function PageCallToAction({
         <div className="max-w-3xl">
           <p className="eyebrow">Take the next step</p>
           <h2 className="mt-3 text-2xl text-foreground md:text-3xl">{label}</h2>
-          <p className="mt-3 text-sm leading-7 text-muted-foreground">{text}</p>
+          <ExpandableCopy className="mt-3 text-sm leading-7 text-muted-foreground"><p className="mt-3 text-sm leading-7 text-muted-foreground">{text}</p></ExpandableCopy>
         </div>
         <Button asChild size="lg" className="shrink-0">
           <Link to="/contact" search={{ type: enquiryTypeByPage[pageKey] }}>
@@ -981,7 +1023,7 @@ function ContactContent({
         <div>
           <p className="eyebrow">{page.eyebrow}</p>
           <h2 className="mt-3 text-3xl text-foreground md:text-4xl">{page.sectionTitle}</h2>
-          <p className="mt-4 max-w-md leading-7 text-muted-foreground">{page.sectionText}</p>
+          <ExpandableCopy className="mt-4 max-w-md leading-7 text-muted-foreground"><p className="mt-4 max-w-md leading-7 text-muted-foreground">{page.sectionText}</p></ExpandableCopy>
 
           <div className="mt-8 grid gap-5 border-t border-border pt-6">
             <ContactDetail icon={<BuildingMark />} label="Operated by" value={contact.operator} />
@@ -1056,9 +1098,9 @@ function ContactDetail({
         {icon}
       </span>
       <div className="min-w-0">
-        <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        <ExpandableCopy className="text-xs font-semibold uppercase tracking-wide text-muted-foreground"><p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
           {label}
-        </p>
+        </p></ExpandableCopy>
         {href ? (
           <a
             href={href}
