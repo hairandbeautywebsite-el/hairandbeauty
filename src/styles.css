@@ -331,10 +331,10 @@ textarea:focus-visible {
 .hub-hero-image {
   position: relative;
   z-index: 1;
-  border: 1px solid var(--color-border);
-  border-radius: 1.5rem;
-  background: white;
-  box-shadow: 0 24px 60px oklch(0.25 0.04 300 / 10%);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .hub-hero-caption {
@@ -363,6 +363,21 @@ textarea:focus-visible {
   border-radius: 1.5rem;
   background: white;
   box-shadow: 0 20px 50px oklch(0.25 0.04 300 / 8%);
+}
+
+.hub-page-product-visual {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.hub-page-product-visual img {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .hub-page-visual img {
