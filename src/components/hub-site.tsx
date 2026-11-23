@@ -327,7 +327,7 @@ export function HubHome() {
         <div className="site-container grid items-center gap-10 py-12 md:grid-cols-[0.92fr_1.08fr] md:py-16 lg:gap-16 lg:py-20">
           <div className="relative z-10 max-w-2xl">
             <p className="eyebrow">A shared salon and business-development hub</p>
-            <h1 className="display-title mt-5 max-w-2xl text-primary">
+            <h1 className="display-title gradient-text mt-5 max-w-2xl">
               A place to work, learn and grow your beauty business.
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground">
@@ -357,9 +357,9 @@ export function HubHome() {
 
           <figure className="hub-hero-visual relative">
             <img
-              src="/images/hub-hero.webp"
-              alt="Hair and beauty professional working in a bright salon"
-              className="hub-hero-image aspect-[5/4] w-full object-cover md:aspect-[4/3]"
+              src="/Hair%20%26%20Beauty%20Purple%20Gold%20Collection-1.png"
+              alt="Hair and beauty product collection presented in purple and gold packaging"
+              className="hub-hero-image aspect-[5/4] w-full object-contain md:aspect-[4/3]"
               fetchPriority="high"
             />
             <figcaption className="hub-hero-caption">
