@@ -711,6 +711,7 @@ body, .min-h-screen { background: #fff; }
 .floating-contact-button:focus-visible { outline: 3px solid var(--color-ring); outline-offset: 3px; }
 
 @media (max-width: 767px) {
+  .hub-page-hero { overflow: hidden; }
   .hub-hero-visual,
   .hub-page-visual {
     width: 130%;
