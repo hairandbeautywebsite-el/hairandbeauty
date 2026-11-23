@@ -75,8 +75,8 @@ export const hubPages: Record<PageKey, HubPageContent> = {
     sectionTitle: "Beauty skill deserves room to grow.",
     sectionText:
       "Hair & Beauty Creative Hub is a shared salon and business-development space operated by Ngebe Holdings (Pty) Ltd. It responds to a familiar challenge for independent beauty professionals: good technical skill is only one part of building a sustainable business. Access to suitable workspace, equipment, business guidance, networks and customers can be just as important. The Hub brings these areas together in one place so practitioners can focus on their craft while exploring the next step in their business.",
-    image: "/images/shared-salon.webp",
-    imageAlt: "Shared salon interior with styling stations and mirrors",
+    image: "/Elegant%20Pink%20and%20Gold%20Makeup%20Set-2.png",
+    imageAlt: "Elegant pink and gold makeup product collection",
     layout: "editorial",
     items: [
       {
@@ -124,8 +124,8 @@ export const hubPages: Record<PageKey, HubPageContent> = {
     sectionTitle: "Care, craft and personal style.",
     sectionText:
       "The Hub helps customers connect with suitable independent hair and beauty practitioners who work from the shared salon. Practitioners operate independently; the Hub does not represent every practitioner as an employee or claim to perform every service itself. Tell us what you need and your preferred date so we can help direct your enquiry. The practitioner will confirm their availability, service details and price.",
-    image: "/images/braiding-session.webp",
-    imageAlt: "A hair professional carefully braiding a client's hair",
+    image: "/Luxury%20Purple%20and%20Gold%20Lipstick%20Duo-3.png",
+    imageAlt: "Luxury purple and gold lipstick duo product image",
     layout: "gallery",
     items: [
       {
