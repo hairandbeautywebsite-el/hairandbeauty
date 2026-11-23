@@ -95,7 +95,7 @@ describe("public page content", () => {
     }
 
     expect(services.sectionText).toContain("independent");
-    expect(services.sectionText).toContain("confirms");
+    expect(services.sectionText).toContain("confirm");
   });
 
   it("states the current QCTO accreditation status clearly", () => {

@@ -319,7 +319,7 @@ export const hubPages: Record<PageKey, HubPageContent> = {
     ],
     notice: {
       title: "No funding or contract guarantee",
-      body: "Business guidance and funding-readiness support do not mean that the Hub provides funding, secures contracts or guarantees an application outcome. Funding and commercial opportunities remain subject to the relevant organisation's criteria and decisions.",
+      body: "The Hub does not provide funding and does not promise or guarantee funding, grants, contracts or a successful application outcome. Funding and commercial opportunities remain subject to the relevant organisation's criteria and decisions.",
     },
     ctaLabel: "Discuss business support",
     ctaText:
