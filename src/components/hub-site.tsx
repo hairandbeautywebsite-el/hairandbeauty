@@ -70,7 +70,6 @@ export function HubLayout({ children }: { children: ReactNode }) {
       {children}
       <SiteFooter />
       <FooterNavigation open={menuOpen} onClose={() => setMenuOpen(false)} />
-      <FloatingContactActions />
     </div>
   );
 }
@@ -88,22 +87,6 @@ function ExpandableCopy({ className = "", children }: { className?: string; chil
   );
 }
 
-function FloatingContactActions() {
-  const settings = useHubSettings();
-  const contact = contactLinks(settings);
-
-  return (
-    <nav className="floating-contact-actions" aria-label="Quick contact">
-      <a className="floating-contact-button floating-contact-call" href={contact.phoneHref} aria-label={`Call ${contact.phone}`} title="Call">
-        <Phone aria-hidden="true" className="size-5" />
-      </a>
-      <a className="floating-contact-button floating-contact-whatsapp" href={contact.whatsappHref} target="_blank" rel="noreferrer" aria-label={`WhatsApp ${contact.whatsapp}`} title="WhatsApp">
-        <img src="/icons/whatsapp.png" alt="" aria-hidden="true" className="size-6" />
-      </a>
-    </nav>
-  );
-}
-
 function SiteHeader({ menuOpen, onMenuToggle }: { menuOpen: boolean; onMenuToggle: (forceOpen?: boolean) => void }) {
   const contact = contactLinks(useHubSettings());
   return (
@@ -111,7 +94,9 @@ function SiteHeader({ menuOpen, onMenuToggle }: { menuOpen: boolean; onMenuToggl
       <div className="site-container flex min-h-[4.75rem] items-center justify-between gap-4">
         <div className="site-header-brand">
           <Link to="/" aria-label="Hair & Beauty Creative Hub home"><img src="/logo.jpg" alt="Hair & Beauty Creative Hub" /></Link>
-          <a href={`mailto:${contact.email}`} aria-label={`Email ${contact.email}`} title="Email the Hub"><img src="/icons/gmail.png" alt="" aria-hidden="true" /></a>
+          <a href={`mailto:${contact.email}`} aria-label={`Email ${contact.email}`} title="Email the Hub" className="site-header-contact-icon"><img src="/icons/gmail.png" alt="" aria-hidden="true" /></a>
+          <a href={contact.whatsappHref} target="_blank" rel="noreferrer" aria-label={`WhatsApp ${contact.whatsapp}`} title="WhatsApp the Hub" className="site-header-contact-icon"><img src="/icons/whatsapp.png" alt="" aria-hidden="true" /></a>
+          <a href={contact.phoneHref} aria-label={`Call ${contact.phone}`} title="Call the Hub" className="site-header-contact-icon"><Phone aria-hidden="true" /></a>
         </div>
         <button type="button" className={`site-menu-toggle ${menuOpen ? "is-open" : ""}`} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="footer-navigation" onClick={() => onMenuToggle()}>
           <span className="site-menu-toggle-lines" aria-hidden="true">
@@ -275,55 +260,18 @@ export function HubPage({
 
   return (
     <main id="main-content">
-      <section className="hub-page-hero">
-        <div className="site-container grid items-center gap-9 py-10 md:grid-cols-[1fr_0.9fr] md:py-14 lg:gap-16 lg:py-16">
-          <div className="max-w-2xl">
-            <nav
-              className="flex items-center gap-2 text-xs font-medium text-muted-foreground"
-              aria-label="Breadcrumb"
-            >
-              <Link to="/" className="transition-colors hover:text-primary">
-                Home
-              </Link>
-              <span aria-hidden="true">/</span>
-              <span aria-current="page" className="text-foreground">
-                {page.navLabel}
-              </span>
-            </nav>
-            <p className="eyebrow mt-8">{page.eyebrow}</p>
-            <h1 className="gradient-text mt-3 font-display text-4xl leading-[1.08] tracking-tight md:text-5xl lg:text-6xl">
-              {page.title}
-            </h1>
-            <ExpandableCopy className="mt-5 max-w-xl text-lg leading-8 text-muted-foreground"><p className="mt-5 max-w-xl text-lg leading-8 text-muted-foreground">
-              {page.description}
-            </p></ExpandableCopy>
+      <section className="hub-page-hero hub-shared-page-hero">
+        <div className="site-container grid items-center gap-8 py-10 md:grid-cols-[0.92fr_1.08fr] md:py-14 lg:gap-16 lg:py-16">
+          <div className="relative z-10 max-w-2xl">
+            <h1 className="display-title gradient-text max-w-2xl">{page.title}</h1>
           </div>
-          <figure
-            className={
-              page.model
-                ? "hub-page-visual hub-page-model-visual"
-                : page.image?.includes("Elegant%20Pink%20and%20Gold") ||
-                    page.image?.includes("Luxury%20Purple%20and%20Gold")
-                  ? "hub-page-visual hub-page-product-visual"
-                  : "hub-page-visual"
-            }
-          >
-            {page.model ? (
-              <BeautyModelViewer src={page.model} alt={page.modelAlt ?? page.imageAlt ?? page.title} />
-            ) : page.image?.includes("Elegant%20Pink%20and%20Gold") || page.image?.includes("Luxury%20Purple%20and%20Gold") ? (
-              <img src={page.image} alt={page.imageAlt ?? "Hair and beauty product collection"} className="aspect-[5/4] w-full object-contain" fetchPriority="high" />
-            ) : (
-              <div className="hub-photo-frame hub-page-photo-frame">
-                <img src={page.image ?? "/images/hub-hero.webp"} alt={page.imageAlt ?? "Hair and beauty professionals at work"} className="aspect-[5/4] w-full object-cover" fetchPriority="high" />
-                <span className="hub-photo-title hub-page-photo-title">{page.title}</span>
-              </div>
-            )}
-            <figcaption className="flex items-center justify-between gap-3 border-t border-border bg-white px-4 py-3 text-xs text-muted-foreground">
-              <span>Hair &amp; Beauty Creative Hub</span>
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin aria-hidden="true" className="size-3.5 text-primary" /> East London
-              </span>
-            </figcaption>
+          <figure className="hub-hero-visual relative" aria-label={page.imageAlt ?? page.title}>
+            <img
+              src={page.image ?? "/Elegant%20Pink%20and%20Gold%20Makeup%20Set-2.png"}
+              alt={page.imageAlt ?? page.title}
+              className="hub-hero-image"
+              fetchPriority="high"
+            />
           </figure>
         </div>
       </section>
