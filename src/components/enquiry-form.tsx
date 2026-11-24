@@ -134,7 +134,6 @@ export function EnquiryForm({
       {showTabs ? (
         <div className="hub-enquiry-tabs" role="tablist" aria-label="Choose enquiry type">
           {([
-            ["general_contact", "Inquiry"],
             ["workstation_rental", "Workstation"],
             ["service", "Service"],
           ] as const).map(([value, label]) => (
