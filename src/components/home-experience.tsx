@@ -26,8 +26,8 @@ function HubSplashScreen() {
   const [mounted, setMounted] = useState(true);
 
   useEffect(() => {
-    const fadeTimer = window.setTimeout(() => setVisible(false), 3200);
-    const removeTimer = window.setTimeout(() => setMounted(false), 4300);
+    const fadeTimer = window.setTimeout(() => setVisible(false), 4500);
+    const removeTimer = window.setTimeout(() => setMounted(false), 5700);
     return () => {
       window.clearTimeout(fadeTimer);
       window.clearTimeout(removeTimer);
@@ -37,7 +37,7 @@ function HubSplashScreen() {
   if (!mounted) return null;
   return (
     <div className={`hub-splash-screen ${visible ? "is-visible" : "is-leaving"}`} aria-label="Hair & Beauty Creative Hub loading" role="status">
-      <img src="/images/hair-beauty-logo.svg" alt="Hair & Beauty Creative Hub" />
+      <img src="/flashscreen-logo.jpg" alt="Hair & Beauty Creative Hub" />
     </div>
   );
 }
@@ -73,17 +73,17 @@ function RouteCarousel() {
       </div>
       <div className="hub-route-carousel">
         <button type="button" className="hub-carousel-arrow hub-carousel-prev" onClick={previous} aria-label="Previous section"><ChevronLeft /></button>
-        <Link key={`${left.title}-left`} to={left.to} className="hub-route-card hub-route-card-side hub-route-card-left" aria-label={`Previous: ${left.title}`}>
+        <Link key={left.to} to={left.to} className="hub-route-card hub-route-card-side hub-route-card-left" aria-label={`Previous: ${left.title}`}>
           <img src={left.image} alt="" />
           <span className="hub-route-card-overlay" />
           <span className="hub-route-card-copy"><strong>{left.title}</strong><small>{left.description}</small></span>
         </Link>
-        <Link key={`${center.title}-center`} to={center.to} className="hub-route-card hub-route-card-center">
+        <Link key={center.to} to={center.to} className="hub-route-card hub-route-card-center">
           <img src={center.image} alt="" />
           <span className="hub-route-card-overlay" />
           <span className="hub-route-card-copy"><strong>{center.title}</strong><small>{center.description}</small><em>Explore section</em></span>
         </Link>
-        <Link key={`${right.title}-right`} to={right.to} className="hub-route-card hub-route-card-side hub-route-card-right" aria-label={`Next: ${right.title}`}>
+        <Link key={right.to} to={right.to} className="hub-route-card hub-route-card-side hub-route-card-right" aria-label={`Next: ${right.title}`}>
           <img src={right.image} alt="" />
           <span className="hub-route-card-overlay" />
           <span className="hub-route-card-copy"><strong>{right.title}</strong><small>{right.description}</small></span>
