@@ -29,17 +29,36 @@ function newIdempotencyKey(): string {
   throw new Error("This browser cannot securely submit the form. Please contact the Hub directly.");
 }
 
-export function EnquiryForm({ initialType = "general_contact" }: { initialType?: EnquiryType }) {
+export function EnquiryForm({
+  initialType = "general_contact",
+  initialRentalPeriod = "",
+  showTabs = false,
+  requireBothContact = false,
+}: {
+  initialType?: EnquiryType;
+  initialRentalPeriod?: "Daily" | "Weekly" | "Monthly" | "";
+  showTabs?: boolean;
+  requireBothContact?: boolean;
+}) {
   const [type, setType] = useState<EnquiryType>(initialType);
   const [startedAt, setStartedAt] = useState(() => Date.now());
   const [idempotencyKey, setIdempotencyKey] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [step, setStep] = useState(1);
 
   useEffect(() => {
     setType(initialType);
+    setStep(1);
   }, [initialType]);
+
+  function advanceStep() {
+    const section = document.getElementById(`enquiry-step-${step}`);
+    const invalid = section?.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>("input:invalid, select:invalid, textarea:invalid");
+    if (invalid) { invalid.reportValidity(); return; }
+    setStep((current) => Math.min(3, current + 1));
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -47,6 +66,13 @@ export function EnquiryForm({ initialType = "general_contact" }: { initialType?:
     setSuccess("");
 
     const form = event.currentTarget;
+    const invalid = Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>("input, select, textarea")).find((field) => !field.checkValidity());
+    if (invalid) {
+      const invalidStep = Number(invalid.closest("[data-enquiry-step]")?.getAttribute("data-enquiry-step") || 1);
+      setStep(invalidStep);
+      window.setTimeout(() => invalid.reportValidity(), 0);
+      return;
+    }
     const formData = new FormData(form);
     let key = idempotencyKey;
 
@@ -68,7 +94,7 @@ export function EnquiryForm({ initialType = "general_contact" }: { initialType?:
         experience: String(formData.get("experience") ?? ""),
         organisation_name: String(formData.get("organisation_name") ?? ""),
         message: String(formData.get("message") ?? ""),
-        metadata: {},
+        metadata: { enquiry_interest: String(formData.get("enquiry_interest") ?? "") },
         privacy_acknowledged: formData.get("privacy_acknowledged") === "on",
         website: String(formData.get("website") ?? ""),
         submitted_at: startedAt,
@@ -91,6 +117,7 @@ export function EnquiryForm({ initialType = "general_contact" }: { initialType?:
           : "Your enquiry has been received. The Hub will follow up using the details provided.",
       );
       form.reset();
+      setStep(1);
       setIdempotencyKey("");
       setStartedAt(Date.now());
     } catch (submitError) {
@@ -104,14 +131,16 @@ export function EnquiryForm({ initialType = "general_contact" }: { initialType?:
     }
   }
 
+  const showInquiry = type === "general_contact";
   const showService = type === "service";
   const showTraining = type === "training";
   const showWorkstation = type === "workstation_rental";
   const showPartnership = type === "partnership";
 
   return (
-    <form onSubmit={handleSubmit} className="hub-contact-form">
-      <div>
+    <form onSubmit={handleSubmit} className="hub-contact-form" noValidate>
+      <div className="hub-form-heading">
+        <img src="/form-logo.jpg" alt="Hair & Beauty Creative Hub" className="hub-form-logo" />
         <p className="eyebrow">Send an enquiry</p>
         <h3 className="mt-2 text-2xl text-foreground">How can the Hub help?</h3>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
@@ -120,24 +149,44 @@ export function EnquiryForm({ initialType = "general_contact" }: { initialType?:
         </p>
       </div>
 
-      <label className="grid gap-2 text-sm font-medium text-foreground" htmlFor="enquiry-type">
-        Enquiry type
-        <select
-          id="enquiry-type"
-          name="enquiry_type"
-          required
-          value={type}
-          onChange={(event) => setType(enquiryTypeSchema.parse(event.target.value))}
-          className="hub-form-control"
-        >
-          {Object.entries(enquiryTypeLabels).map(([value, label]) => (
-            <option key={value} value={value}>
+      {showTabs ? (
+        <div className="hub-enquiry-tabs" role="tablist" aria-label="Choose enquiry type">
+          {([
+            ["workstation_rental", "Workstation"],
+            ["service", "Service"],
+          ] as const).map(([value, label]) => (
+            <button
+              key={value}
+              type="button"
+              role="tab"
+              aria-selected={type === value}
+              className={`hub-enquiry-tab ${type === value ? "is-active" : ""}`}
+              onClick={() => { setType(value); setStep(1); }}
+            >
               {label}
-            </option>
+            </button>
           ))}
-        </select>
-      </label>
+        </div>
+      ) : null}
+      {!showTabs ? (
+        <label className="grid gap-2 text-sm font-medium text-foreground" htmlFor="enquiry-type">
+          Enquiry type
+          <select
+            id="enquiry-type"
+            name="enquiry_type"
+            required
+            value={type}
+            onChange={(event) => setType(enquiryTypeSchema.parse(event.target.value))}
+            className="hub-form-control"
+          >
+            {Object.entries(enquiryTypeLabels).map(([value, label]) => (
+              <option key={value} value={value}>{label}</option>
+            ))}
+          </select>
+        </label>
+      ) : null}
 
+      <section id="enquiry-step-1" data-enquiry-step="1" className="hub-form-step" hidden={step !== 1}>
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="grid gap-2 text-sm font-medium text-foreground" htmlFor="enquiry-name">
           Full name
@@ -158,6 +207,7 @@ export function EnquiryForm({ initialType = "general_contact" }: { initialType?:
             name="phone"
             type="tel"
             maxLength={40}
+            required={requireBothContact}
             autoComplete="tel"
             className="hub-form-control"
           />
@@ -171,13 +221,33 @@ export function EnquiryForm({ initialType = "general_contact" }: { initialType?:
           name="email"
           type="email"
           maxLength={254}
+          required={requireBothContact}
           autoComplete="email"
           className="hub-form-control"
         />
       </label>
       <p className="-mt-3 text-xs text-muted-foreground">
-        Provide at least one contact method: a phone number or email address.
+        {requireBothContact ? "Please provide both an email address and phone number." : "Provide at least one contact method: a phone number or email address."}
       </p>
+
+      </section>
+
+      <section id="enquiry-step-2" data-enquiry-step="2" className="hub-form-step" hidden={step !== 2}>
+      {showInquiry ? (
+        <label className="grid gap-2 text-sm font-medium text-foreground" htmlFor="enquiry-interest">
+          What would you like help with?
+          <select id="enquiry-interest" name="enquiry_interest" className="hub-form-control" defaultValue="">
+            <option value="" disabled>Choose an area</option>
+            <option value="General information">General information</option>
+            <option value="Hair and beauty services">Hair and beauty services</option>
+            <option value="Workstation rental">Workstation rental</option>
+            <option value="Training and skills development">Training and skills development</option>
+            <option value="Business support">Business support</option>
+            <option value="Partnerships">Partnerships</option>
+            <option value="Other">Other</option>
+          </select>
+        </label>
+      ) : null}
 
       <label className="grid gap-2 text-sm font-medium text-foreground" htmlFor="enquiry-business">
         Business name <span className="font-normal text-muted-foreground">(optional)</span>
@@ -238,7 +308,7 @@ export function EnquiryForm({ initialType = "general_contact" }: { initialType?:
                 id="enquiry-rental"
                 name="rental_period"
                 required
-                defaultValue=""
+                defaultValue={initialRentalPeriod}
                 className="hub-form-control"
               >
                 <option value="" disabled>
@@ -345,6 +415,11 @@ export function EnquiryForm({ initialType = "general_contact" }: { initialType?:
         <input id="enquiry-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
+      </section>
+
+      <section id="enquiry-step-3" data-enquiry-step="3" className="hub-form-step" hidden={step !== 3}>
+        <h4 className="text-lg font-semibold text-foreground">Review and submit</h4>
+        <p className="text-sm text-muted-foreground">Check that your details are correct, then acknowledge the privacy notice and submit your enquiry.</p>
       <label className="flex items-start gap-3 text-sm leading-6 text-muted-foreground">
         <input
           type="checkbox"
@@ -356,6 +431,8 @@ export function EnquiryForm({ initialType = "general_contact" }: { initialType?:
           I acknowledge that the Hub will use the details I provide to respond to this enquiry.
         </span>
       </label>
+
+      </section>
 
       {error ? (
         <p
@@ -374,15 +451,14 @@ export function EnquiryForm({ initialType = "general_contact" }: { initialType?:
         </p>
       ) : null}
 
-      <div className="flex flex-col gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-xs text-xs leading-5 text-muted-foreground">
-          An enquiry is not a confirmed appointment or workstation reservation. The Hub will confirm
-          availability and next steps with you.
-        </p>
-        <Button type="submit" disabled={submitting}>
-          {submitting ? "Sending enquiry…" : "Send enquiry"}
-        </Button>
+      <div className="hub-form-step-actions">
+        <p className="hub-form-step-count">Step {step} of 3</p>
+        <div className="flex items-center gap-3">
+          {step > 1 ? <Button type="button" variant="outline" onClick={() => setStep((current) => Math.max(1, current - 1))}>Back</Button> : null}
+          {step < 3 ? <Button type="button" onClick={advanceStep}>Continue</Button> : <Button type="submit" disabled={submitting}>{submitting ? "Sending enquiry…" : "Send enquiry"}</Button>}
+        </div>
       </div>
-    </form>
+      <p className="max-w-xl text-xs leading-5 text-muted-foreground">An enquiry is not a confirmed appointment or workstation reservation. The Hub will confirm availability and next steps with you.</p>
+   </form>
   );
 }
