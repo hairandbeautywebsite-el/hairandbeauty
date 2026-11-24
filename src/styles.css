@@ -1119,3 +1119,73 @@ footer.bg-hub-footer::before { content: ""; position: absolute; left: 0; right: 
   .hub-form-step-actions > div { justify-content: space-between; }
   footer.bg-hub-footer::before { background-size: 130px 30px; height: 1.9rem; top: -1.8rem; }
 }
+
+
+/* Shared hero, header contact actions and homepage visit buttons. */
+.site-header-brand { gap: .55rem; }
+.site-header-brand > a:first-child img { height: 3.15rem; }
+.site-header-brand .site-header-contact-icon {
+  display: grid;
+  width: 3.15rem;
+  height: 3.15rem;
+  flex: 0 0 3.15rem;
+  place-items: center;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-primary);
+}
+.site-header-brand .site-header-contact-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.site-header-brand .site-header-contact-icon svg { width: 2.15rem; height: 2.15rem; stroke-width: 1.8; }
+.hub-shared-page-hero, .hub-home-hero { background: #fff; }
+.hub-shared-page-hero .site-container { min-height: min(660px, calc(100svh - 4.75rem)); }
+.hub-shared-page-hero h1 { max-width: 12ch; font-size: clamp(2.8rem, 5.4vw, 5.4rem); line-height: 1.02; }
+.hub-shared-page-hero .hub-hero-visual,
+.hub-home-hero .hub-hero-visual {
+  width: 100%;
+  max-width: 48rem;
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+  overflow: hidden;
+}
+.hub-shared-page-hero .hub-hero-image,
+.hub-home-hero .hub-hero-image { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.hub-hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-bottom: 1.5rem; }
+.hub-hero-action {
+  display: inline-flex;
+  min-height: 2.9rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-primary);
+  border-radius: .8rem;
+  padding: .7rem 1.25rem;
+  font-size: .9rem;
+  font-weight: 700;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+.hub-hero-action:hover { transform: translateY(-2px); }
+.hub-hero-action-primary { background: var(--color-primary); color: #fff; }
+.hub-hero-action-primary:hover { background: var(--color-accent); border-color: var(--color-accent); }
+.hub-hero-action-secondary { background: #fff; color: var(--color-primary); }
+.hub-hero-action-secondary:hover { background: #f4f0f7; }
+.hub-route-card img { object-fit: cover; }
+@media (max-width: 767px) {
+  .site-header-brand { gap: .28rem; }
+  .site-header-brand > a:first-child img { height: 2.65rem; max-width: 30vw; }
+  .site-header-brand .site-header-contact-icon { width: 2.65rem; height: 2.65rem; flex-basis: 2.65rem; }
+  .site-header-brand .site-header-contact-icon svg { width: 1.9rem; height: 1.9rem; }
+  .hub-shared-page-hero .site-container { min-height: 0; padding-block: 2.5rem; justify-items: center; text-align: center; }
+  .hub-shared-page-hero h1 { max-width: 13ch; margin-inline: auto; font-size: clamp(2.55rem, 10vw, 4rem); }
+  .hub-shared-page-hero .hub-hero-visual { max-width: 32rem; }
+  .hub-home-hero .hub-hero-image { object-fit: cover; }
+  .hub-hero-actions { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hub-hero-action { transition: none; }
+  .hub-hero-action:hover { transform: none; }
+}
