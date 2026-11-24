@@ -1189,3 +1189,62 @@ footer.bg-hub-footer::before { content: ""; position: absolute; left: 0; right: 
   .hub-hero-action { transition: none; }
   .hub-hero-action:hover { transform: none; }
 }
+
+
+/* Accepted refinement: preserve the original unframed homepage hero image. */
+.hub-home-hero .hub-hero-visual {
+  width: 100%;
+  max-width: 48rem;
+  aspect-ratio: auto;
+  margin-inline: auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.hub-home-hero .hub-hero-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: unset;
+  object-position: initial;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Compact header contact icons; keep the brand mark and menu unchanged. */
+.site-header-brand .site-header-contact-icon {
+  width: 2.45rem;
+  height: 2.45rem;
+  flex-basis: 2.45rem;
+}
+.site-header-brand .site-header-contact-icon img {
+  width: 86%;
+  height: 86%;
+}
+.site-header-brand .site-header-contact-icon-dialer {
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+}
+.site-header-brand .site-header-contact-icon-dialer svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  stroke: #fff;
+  stroke-width: 2.2;
+}
+@media (max-width: 767px) {
+  .site-header-brand .site-header-contact-icon {
+    width: 2.2rem;
+    height: 2.2rem;
+    flex-basis: 2.2rem;
+  }
+  .site-header-brand .site-header-contact-icon-dialer svg {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+}
