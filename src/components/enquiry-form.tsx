@@ -161,7 +161,7 @@ export function EnquiryForm({
               role="tab"
               aria-selected={type === value}
               className={`hub-enquiry-tab ${type === value ? "is-active" : ""}`}
-              onClick={() => setType(value)}
+              onClick={() => { setType(value); setStep(1); }}
             >
               {label}
             </button>
