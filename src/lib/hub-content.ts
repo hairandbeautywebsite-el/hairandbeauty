@@ -78,7 +78,7 @@ export const hubPages: Record<PageKey, HubPageContent> = {
     sectionText:
       "Hair & Beauty Creative Hub is a shared salon and business-development space operated by Ngebe Holdings (Pty) Ltd. It responds to a familiar challenge for independent beauty professionals: good technical skill is only one part of building a sustainable business. Access to suitable workspace, equipment, business guidance, networks and customers can be just as important. The Hub brings these areas together in one place so practitioners can focus on their craft while exploring the next step in their business.",
     image: "/Hair%20%26%20Beauty%20Purple%20Gold%20Collection-1.png",
-    imageAlt: "Elegant pink and gold makeup product collection",
+    imageAlt: "Hair & Beauty Purple Gold Collection",
     layout: "editorial",
     items: [
       {
@@ -127,7 +127,7 @@ export const hubPages: Record<PageKey, HubPageContent> = {
     sectionText:
       "The Hub helps customers connect with suitable independent hair and beauty practitioners who work from the shared salon. Practitioners operate independently; the Hub does not represent every practitioner as an employee or claim to perform every service itself. Tell us what you need and your preferred date so we can help direct your enquiry. The practitioner will confirm their availability, service details and price.",
     image: "/Luxury%20Purple%20and%20Gold%20Lipstick%20Duo-3.png",
-    imageAlt: "Luxury purple and gold lipstick duo product image",
+    imageAlt: "Luxury purple and gold lipstick duo",
     layout: "gallery",
     items: [
       {
@@ -188,7 +188,7 @@ export const hubPages: Record<PageKey, HubPageContent> = {
     sectionText:
       "The Hub has capacity for 15 workstations. Rent a place to serve your clients in a managed shared-salon environment while continuing to operate under your own business name. Rental is subject to availability and a workstation agreement; submitting an enquiry does not reserve or allocate a station.",
     image: "/Elegant%20Pink%20and%20Gold%20Makeup%20Set-2.png",
-    imageAlt: "Shared salon floor with styling chairs, mirrors and workstations",
+    imageAlt: "Elegant pink and gold makeup set",
     model: "/lipstick.glb",
     modelAlt: "A rotating 3D lipstick product model",
     layout: "pricing",
@@ -238,7 +238,7 @@ export const hubPages: Record<PageKey, HubPageContent> = {
     sectionText:
       "The Hub aims to create opportunities for practical workshops, masterclasses and business learning. Topics may include hair preparation and relaxing, styling, cutting, hair and scalp care, hygiene, customer service, salon management, pricing, record-keeping, compliance and customer relationships. Specific sessions, facilitators, dates and entry requirements are confirmed before enrolment.",
     image: "/IMG-20261123-WA0575.jpg",
-    imageAlt: "A practical learning session in a hair and beauty workspace",
+    imageAlt: "Training and skills development",
     model: "/nail-polish.glb",
     modelAlt: "A rotating 3D nail polish bottle model",
     layout: "editorial",
@@ -290,7 +290,7 @@ export const hubPages: Record<PageKey, HubPageContent> = {
     sectionText:
       "Business support is shaped around the needs of each practitioner. The Hub can provide guidance and help people understand where to seek further assistance; it does not replace professional legal, tax, accounting or regulatory advice.",
     image: "/IMG-20261123-WA3158.jpg",
-    imageAlt: "A professional shared salon workspace",
+    imageAlt: "Beauty business support",
     layout: "grid",
     items: [
       {
@@ -342,7 +342,7 @@ export const hubPages: Record<PageKey, HubPageContent> = {
     sectionText:
       "A clear brand helps customers understand what you offer and what makes your work distinct. The Hub can help practitioners shape their positioning, present their services and plan more consistent communications. The scope of each project is agreed before work begins.",
     image: "/IMG-20261123-WA4698.jpg",
-    imageAlt: "A beauty professional creating a detailed hairstyle",
+    imageAlt: "Branding and content",
     layout: "grid",
     items: [
       {
@@ -391,7 +391,7 @@ export const hubPages: Record<PageKey, HubPageContent> = {
     sectionText:
       "The Hub aims to connect practitioners with people, spaces and experiences that can support professional development. Depending on partner arrangements, this may include mentorship, exhibitions, pop-up markets, product demonstrations, industry discussions, event styling and referrals to suitable employment or workplace-experience opportunities.",
     image: "/IMG-20261123-WA6292.jpg",
-    imageAlt: "Beauty professionals learning and sharing ideas",
+    imageAlt: "Mentorship and market access",
     layout: "grid",
     items: [
       {
@@ -441,7 +441,7 @@ export const hubPages: Record<PageKey, HubPageContent> = {
     sectionText:
       "The Hub welcomes conversations with training institutions, beauty-product brands, businesses, development agencies and relevant organisations or individuals. Partnership ideas can be shaped around practical learning, enterprise development and access to wider networks.",
     image: "/IMG-20261123-WA8662.jpg",
-    imageAlt: "A collaborative training session in a beauty workspace",
+    imageAlt: "Hub partnerships",
     layout: "grid",
     items: [
       {
@@ -581,8 +581,8 @@ export const hubPages: Record<PageKey, HubPageContent> = {
     sectionTitle: "Start with a conversation.",
     sectionText:
       "Contact the Hub about hair and beauty services, workstation rental, training, business development, branding, mentorship, health and safety or a potential partnership.",
-    image: "/images/hub-hero.webp",
-    imageAlt: "Hair and beauty professional at work",
+    image: "/images/nail-artistry.webp",
+    imageAlt: "Nail artistry at the Hub",
     layout: "contact",
     ctaLabel: "Contact the Hub",
     ctaText: "The Hub is open Monday to Saturday, 08:00–18:00, and closed on Sundays.",
