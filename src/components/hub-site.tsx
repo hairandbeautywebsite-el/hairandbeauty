@@ -229,7 +229,11 @@ function FooterLinks({
   );
 }
 
-export function HubHome() {\n  return <HomeExperience />;\n}\n\nfunction BeautyModelViewer({ src, alt }: { src: string; alt: string }) {
+export function HubHome() {
+  return <HomeExperience />;
+}
+
+function BeautyModelViewer({ src, alt }: { src: string; alt: string }) {
   useEffect(() => {
     const selector = "script[data-beauty-model-viewer]";
     if (!document.querySelector(selector)) {
