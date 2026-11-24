@@ -78,7 +78,7 @@ export function EnquiryForm({
         experience: String(formData.get("experience") ?? ""),
         organisation_name: String(formData.get("organisation_name") ?? ""),
         message: String(formData.get("message") ?? ""),
-        metadata: {},
+        metadata: { enquiry_interest: String(formData.get("enquiry_interest") ?? "") },
         privacy_acknowledged: formData.get("privacy_acknowledged") === "on",
         website: String(formData.get("website") ?? ""),
         submitted_at: startedAt,
@@ -114,6 +114,7 @@ export function EnquiryForm({
     }
   }
 
+  const showInquiry = type === "general_contact";
   const showService = type === "service";
   const showTraining = type === "training";
   const showWorkstation = type === "workstation_rental";
@@ -210,6 +211,22 @@ export function EnquiryForm({
       <p className="-mt-3 text-xs text-muted-foreground">
         {requireBothContact ? "Please provide both an email address and phone number." : "Provide at least one contact method: a phone number or email address."}
       </p>
+
+      {showInquiry ? (
+        <label className="grid gap-2 text-sm font-medium text-foreground" htmlFor="enquiry-interest">
+          What would you like help with?
+          <select id="enquiry-interest" name="enquiry_interest" className="hub-form-control" defaultValue="">
+            <option value="" disabled>Choose an area</option>
+            <option value="General information">General information</option>
+            <option value="Hair and beauty services">Hair and beauty services</option>
+            <option value="Workstation rental">Workstation rental</option>
+            <option value="Training and skills development">Training and skills development</option>
+            <option value="Business support">Business support</option>
+            <option value="Partnerships">Partnerships</option>
+            <option value="Other">Other</option>
+          </select>
+        </label>
+      ) : null}
 
       <label className="grid gap-2 text-sm font-medium text-foreground" htmlFor="enquiry-business">
         Business name <span className="font-normal text-muted-foreground">(optional)</span>
