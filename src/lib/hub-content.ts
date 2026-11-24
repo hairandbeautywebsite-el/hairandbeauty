@@ -489,7 +489,7 @@ export const hubPages: Record<PageKey, HubPageContent> = {
     sectionTitle: "Practical support for safer workplaces.",
     sectionText:
       "The Hub offers health and safety support for salon and beauty-work environments. The scope may include identifying common workplace risks, improving hygiene routines, preparing practical checklists and sourcing suitable safety equipment. Requirements differ by workplace and activity; specific legal duties should be confirmed with an appropriately qualified adviser or relevant authority.",
-    image: "/images/nail-artistry.webp",
+    image: "/images/shared-salon.webp",
     imageAlt: "Clean and organised salon workstations",
     layout: "list",
     items: [
