@@ -369,9 +369,11 @@ function AboutPageContent({ page }: { page: (typeof hubPages)[PageKey] }) {
                 data-tooltip="Mock comment for UI/UX preview only. Replace with approved, verified customer feedback before connecting the official domain."
                 aria-label={`Mock testimonial from ${testimonial.name}. ${testimonial.comment} This is placeholder content for UI/UX and must be replaced before the official domain is connected.`}
               >
-                <img src={testimonial.image} alt={testimonial.imageAlt} loading="lazy" />
-                <h3>{testimonial.name}</h3>
-                <p>“{testimonial.comment}”</p>
+                <div className="hub-about-testimonial-content">
+                  <img src={testimonial.image} alt={testimonial.imageAlt} loading="lazy" />
+                  <h3>{testimonial.name}</h3>
+                  <p>“{testimonial.comment}”</p>
+                </div>
               </article>
             ))}
           </div>
