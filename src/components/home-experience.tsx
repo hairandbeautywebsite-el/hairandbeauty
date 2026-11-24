@@ -7,9 +7,9 @@ import { useHubSettings } from "@/lib/hub-settings-context";
 import { contactLinks } from "@/lib/hub-settings";
 
 const routeCards = [
-  { title: "About the Hub", description: "A shared space for independent beauty professionals.", to: "/about", image: "/images/braiding-session.webp" },
-  { title: "Hair & Beauty Services", description: "Explore professional hair and beauty services.", to: "/services", image: "/images/hub-hero.webp" },
-  { title: "Workstations", description: "Build your beauty business in a professional shared salon.", to: "/workstations", image: "/images/training-workshop.webp" },
+  { title: "About the Hub", description: "A shared space for independent beauty professionals.", to: "/about", image: "/images/carousel/pexels-mirrorimages-10897179.jpg" },
+  { title: "Hair & Beauty Services", description: "Explore professional hair and beauty services.", to: "/services", image: "/images/carousel/pexels-mk_photoz-2149411980-33371306.jpg" },
+  { title: "Workstations", description: "Build your beauty business in a professional shared salon.", to: "/workstations", image: "/images/carousel/pexels-oye-2152098681-33170458.jpg" },
 ];
 
 function HubSplashScreen() {
