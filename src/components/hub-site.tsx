@@ -98,20 +98,21 @@ function FloatingContactActions() {
         <Phone aria-hidden="true" className="size-5" />
       </a>
       <a className="floating-contact-button floating-contact-whatsapp" href={contact.whatsappHref} target="_blank" rel="noreferrer" aria-label={`WhatsApp ${contact.whatsapp}`} title="WhatsApp">
-        <img src="/icons/whatsapp.svg" alt="" aria-hidden="true" className="size-6" />
-      </a>
-      <a className="floating-contact-button floating-contact-email" href={`mailto:${contact.email}`} aria-label={`Email ${contact.email}`} title="Email">
-        <img src="/icons/gmail.svg" alt="" aria-hidden="true" className="size-6" />
+        <img src="/icons/whatsapp.png" alt="" aria-hidden="true" className="size-6" />
       </a>
     </nav>
   );
 }
 
 function SiteHeader({ menuOpen, onMenuToggle }: { menuOpen: boolean; onMenuToggle: (forceOpen?: boolean) => void }) {
+  const contact = contactLinks(useHubSettings());
   return (
     <header className="site-header sticky top-0 z-40 bg-white/95 backdrop-blur">
       <div className="site-container flex min-h-[4.75rem] items-center justify-between gap-4">
-        <span className="flex-1" aria-hidden="true" />
+        <div className="site-header-brand">
+          <Link to="/" aria-label="Hair & Beauty Creative Hub home"><img src="/logo.jpg" alt="Hair & Beauty Creative Hub" /></Link>
+          <a href={`mailto:${contact.email}`} aria-label={`Email ${contact.email}`} title="Email the Hub"><img src="/icons/gmail.png" alt="" aria-hidden="true" /></a>
+        </div>
         <button type="button" className={`site-menu-toggle ${menuOpen ? "is-open" : ""}`} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="footer-navigation" onClick={() => onMenuToggle()}>
           <span className="site-menu-toggle-lines" aria-hidden="true">
             <span />
