@@ -20,6 +20,7 @@ Set these in the deployment environment (Development, Preview and Production as 
 | \`ENQUIRY_IP_HASH_SECRET\` | Random secret of at least 32 characters for one-way IP HMAC hashing |
 | \`RESEND_API_KEY\` | Resend API key for email notifications |
 | \`ENQUIRY_FROM_EMAIL\` | Sender identity verified by Resend |
+| \`ENQUIRY_TO_EMAIL\` | Comma-separated notification recipients; defaults to \`info@cseh.co.za\` |
 
 Generate an IP hash secret with \`openssl rand -hex 32\`. Store the result in Vercel or the hosting provider's encrypted environment settings, not in this repository. Enquiries continue to persist if the Resend variables are absent or email delivery fails; the admin inbox shows the notification state.
 
@@ -45,7 +46,7 @@ There is no public registration flow and no default administrator account. An au
 
 ## Email delivery
 
-Verify the sender domain/address in Resend before setting \`ENQUIRY_FROM_EMAIL\`. Notifications are sent to \`info@cseh.co.za\`. A successful database write is returned to the visitor even if Resend is unavailable; the notification state is recorded as \`failed\` for administrator follow-up.
+Verify the sender domain/address in Resend before setting \`ENQUIRY_FROM_EMAIL\`. Notifications are sent to the comma-separated addresses in \`ENQUIRY_TO_EMAIL\`; if it is omitted, they go to \`info@cseh.co.za\`. A successful database write is returned to the visitor even if Resend is unavailable or \`RESEND_API_KEY\` has not yet been configured; the notification state is recorded as \`failed\` for administrator follow-up.
 
 ## Security and operations
 

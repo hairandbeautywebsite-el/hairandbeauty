@@ -1378,3 +1378,49 @@ footer.bg-hub-footer::before {
   .hub-floating-call { right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); width: 3.5rem; height: 3.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { .hub-floating-call { transition: none; } .hub-floating-call:hover { transform: none; } }
+
+
+/* Homepage action corners use an asymmetric four-corner radius. */
+.hub-home-hero .hub-hero-action {
+  border-radius: 1.1rem 0.25rem 1.1rem 0.25rem;
+}
+
+/* Keep the homepage enquiry form and every nested control square-edged. */
+.hub-home-enquiry-section .hub-contact-form,
+.hub-home-enquiry-section .hub-contact-form :where(*) {
+  border-radius: 0 !important;
+}
+
+/* Crossfade the pink and purple hero collections in phase with silver-glint. */
+.hub-home-hero .hub-hero-visual {
+  position: relative;
+}
+.hub-home-hero .hub-hero-image-pink {
+  animation: hub-hero-image-pink 7s ease-in-out infinite;
+}
+.hub-home-hero .hub-hero-image-purple {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  animation: hub-hero-image-purple 7s ease-in-out infinite;
+}
+@keyframes hub-hero-image-pink {
+  0%, 72%, 100% { opacity: 1; }
+  84% { opacity: 0; }
+}
+@keyframes hub-hero-image-purple {
+  0%, 72%, 100% { opacity: 0; }
+  84% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hub-home-hero .hub-hero-image-pink,
+  .hub-home-hero .hub-hero-image-purple {
+    animation: none !important;
+  }
+  .hub-home-hero .hub-hero-image-pink { opacity: 1; }
+  .hub-home-hero .hub-hero-image-purple { opacity: 0; }
+}

@@ -353,9 +353,15 @@ function notificationText(id: string, data: EnquirySubmission): string {
 }
 
 async function sendEnquiryNotification(id: string, data: EnquirySubmission): Promise<void> {
-  const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.ENQUIRY_FROM_EMAIL;
-  if (!apiKey || !from) throw new Error("notification_not_configured");
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  const from = process.env.ENQUIRY_FROM_EMAIL?.trim();
+  const recipients = (process.env.ENQUIRY_TO_EMAIL ?? "info@cseh.co.za")
+    .split(",")
+    .map((address) => address.trim())
+    .filter(Boolean);
+  if (!apiKey || !from || recipients.length === 0) {
+    throw new Error("notification_not_configured");
+  }
 
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -365,8 +371,8 @@ async function sendEnquiryNotification(id: string, data: EnquirySubmission): Pro
     },
     body: JSON.stringify({
       from,
-      to: ["info@cseh.co.za"],
-      subject: "New Hub enquiry: " + data.full_name,
+      to: recipients,
+      subject: "New Hair & Beauty Creative Hub enquiry",
       text: notificationText(id, data),
     }),
     signal: AbortSignal.timeout(8000),
