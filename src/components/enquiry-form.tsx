@@ -188,6 +188,7 @@ export function EnquiryForm({
             name="phone"
             type="tel"
             maxLength={40}
+            required={requireBothContact}
             autoComplete="tel"
             className="hub-form-control"
           />
@@ -268,7 +269,7 @@ export function EnquiryForm({
                 id="enquiry-rental"
                 name="rental_period"
                 required
-                defaultValue=""
+                defaultValue={initialRentalPeriod}
                 className="hub-form-control"
               >
                 <option value="" disabled>
