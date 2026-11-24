@@ -1105,3 +1105,5 @@ body, .min-h-screen { background: #fff; }
     transition: none !important;
   }
 }
+
+.hub-enquiry-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
