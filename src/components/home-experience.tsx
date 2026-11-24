@@ -42,15 +42,15 @@ function HubSplashScreen() {
   );
 }
 
-function WorkstationFeature() {
+function WorkstationFeature({ onChoose }: { onChoose: (period: "Daily" | "Weekly" | "Monthly") => void }) {
   return (
     <section className="hub-workstation-banner">
       <div className="hub-workstation-banner-content site-container">
         <h2>Run your own brand in a professional environment.</h2>
         <div className="hub-workstation-price-actions">
-          <span><strong>R250</strong><small>Daily</small></span>
-          <span><strong>R1,200</strong><small>Weekly</small></span>
-          <span><strong>R4,500</strong><small>Monthly</small></span>
+          <button type="button" onClick={() => onChoose("Daily")}><strong>R250</strong><span>Daily</span></button>
+          <button type="button" onClick={() => onChoose("Weekly")}><strong>R1,200</strong><span>Weekly</span></button>
+          <button type="button" onClick={() => onChoose("Monthly")}><strong>R4,500</strong><span>Monthly</span></button>
         </div>
       </div>
     </section>
@@ -73,17 +73,17 @@ function RouteCarousel() {
       </div>
       <div className="hub-route-carousel">
         <button type="button" className="hub-carousel-arrow hub-carousel-prev" onClick={previous} aria-label="Previous section"><ChevronLeft /></button>
-        <Link to={left.to} className="hub-route-card hub-route-card-side hub-route-card-left" aria-label={`Previous: ${left.title}`}>
+        <Link key={`${left.title}-left`} to={left.to} className="hub-route-card hub-route-card-side hub-route-card-left" aria-label={`Previous: ${left.title}`}>
           <img src={left.image} alt="" />
           <span className="hub-route-card-overlay" />
           <span className="hub-route-card-copy"><strong>{left.title}</strong><small>{left.description}</small></span>
         </Link>
-        <Link to={center.to} className="hub-route-card hub-route-card-center">
+        <Link key={`${center.title}-center`} to={center.to} className="hub-route-card hub-route-card-center">
           <img src={center.image} alt="" />
           <span className="hub-route-card-overlay" />
           <span className="hub-route-card-copy"><strong>{center.title}</strong><small>{center.description}</small><em>Explore section</em></span>
         </Link>
-        <Link to={right.to} className="hub-route-card hub-route-card-side hub-route-card-right" aria-label={`Next: ${right.title}`}>
+        <Link key={`${right.title}-right`} to={right.to} className="hub-route-card hub-route-card-side hub-route-card-right" aria-label={`Next: ${right.title}`}>
           <img src={right.image} alt="" />
           <span className="hub-route-card-overlay" />
           <span className="hub-route-card-copy"><strong>{right.title}</strong><small>{right.description}</small></span>
@@ -99,6 +99,13 @@ export function HomeExperience() {
   const settings = useHubSettings();
   const contact = contactLinks(settings);
   const [formType, setFormType] = useState<EnquiryType>("service");
+  const [rentalPeriod, setRentalPeriod] = useState<"Daily" | "Weekly" | "Monthly" | "">("");
+
+  function chooseRental(period: "Daily" | "Weekly" | "Monthly") {
+    setFormType("workstation_rental");
+    setRentalPeriod(period);
+    document.getElementById("homepage-enquiry")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 
   return (
     <main id="main-content">
@@ -115,7 +122,7 @@ export function HomeExperience() {
         </div>
       </section>
 
-      <WorkstationFeature />
+      <WorkstationFeature onChoose={chooseRental} />
 
       <RouteCarousel />
 
@@ -143,8 +150,9 @@ export function HomeExperience() {
           <p>Choose the enquiry that best matches what you need. The Hub will follow up using your contact details.</p>
         </div>
         <EnquiryForm
-          key={formType}
+          key={`${formType}-${rentalPeriod}`}
           initialType={formType}
+          initialRentalPeriod={rentalPeriod}
           showTabs
           requireBothContact
         />
