@@ -3,23 +3,16 @@ import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   ArrowUpRight,
-  BookOpen,
-  BriefcaseBusiness,
   CalendarDays,
   Check,
-  Clock3,
-  GraduationCap,
-  Handshake,
   Mail,
   MapPin,
   MessageCircle,
-  Palette,
   Phone,
   Scissors,
   ShieldCheck,
   Sparkles,
   Store,
-  Users,
   X,
 } from "lucide-react";
 
