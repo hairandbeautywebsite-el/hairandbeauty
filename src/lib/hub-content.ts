@@ -120,7 +120,7 @@ export const hubPages: Record<PageKey, HubPageContent> = {
     navLabel: "Services",
     eyebrow: "Hair and beauty services",
     title: "Find the right professional for your moment.",
-    metaTitle: "Hair & Beauty Services | Hair & Beauty Creative Hub, East London",
+    metaTitle: "Find a Hair & Beauty Professional | Hair & Beauty Creative Hub, East London",
     description:
       "Explore hair styling, braids, loc care, hair treatments, nails, make-up and occasion styling through independent practitioners connected with the Hub in East London.",
     sectionTitle: "Care, craft and personal style.",

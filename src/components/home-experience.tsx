@@ -96,12 +96,6 @@ export function HomeExperience() {
               className="hub-hero-image hub-hero-image-pink"
               fetchPriority="high"
             />
-            <img
-              src="/Hair%20%26%20Beauty%20Purple%20Gold%20Collection-1.png"
-              alt=""
-              aria-hidden="true"
-              className="hub-hero-image hub-hero-image-purple"
-            />
           </figure>
         </div>
       </section>
@@ -127,8 +121,17 @@ export function HomeExperience() {
         </div>
         <div className="hub-map-frame">
           <iframe
-            title="Google Map showing Hair & Beauty Creative Hub at 66 Belgravia Crescent, East London"
+            className="hub-map-desktop"
+            title="Satellite map showing Hair & Beauty Creative Hub at 66 Belgravia Crescent, East London"
             src={`https://www.google.com/maps?q=${encodeURIComponent(contact.address)}&output=embed&t=k`}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+          <iframe
+            className="hub-map-mobile"
+            title="Map showing Hair & Beauty Creative Hub at 66 Belgravia Crescent, East London"
+            src={`https://www.google.com/maps?q=${encodeURIComponent(contact.address)}&output=embed`}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             allowFullScreen

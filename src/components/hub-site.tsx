@@ -13,6 +13,11 @@ import {
   Sparkles,
   Store,
   X,
+  Scissors,
+  Droplets,
+  Palette,
+  Hand,
+  Crown,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -275,18 +280,19 @@ export function HubPage({
   const page = hubPages[pageKey];
 
   if (pageKey === "about") return <AboutPageContent page={page} />;
+  if (pageKey === "services") return <ServicesPageContent page={page} />;
 
   return (
     <main id="main-content">
-      <section className="hub-page-hero hub-shared-page-hero">
+      <section className={`hub-page-hero hub-shared-page-hero ${pageKey === "workstations" ? "hub-workstation-page-hero" : ""}`}>
         <div className="site-container grid items-center gap-8 py-10 md:grid-cols-[0.92fr_1.08fr] md:py-14 lg:gap-16 lg:py-16">
           <div className="relative z-10 max-w-2xl">
-            <h1 className="display-title gradient-text max-w-2xl">A place to work, learn and grow your beauty business</h1>
+            <h1 className="display-title gradient-text max-w-2xl">{pageKey === "workstations" ? page.title : "A place to work, learn and grow your beauty business"}</h1>
           </div>
           <figure className="hub-hero-visual relative" aria-label={page.imageAlt ?? page.title}>
             <img
-              src={page.image ?? "/Elegant%20Pink%20and%20Gold%20Makeup%20Set-2.png"}
-              alt={page.imageAlt ?? page.title}
+              src={pageKey === "workstations" ? "/IMG-20261123-WA3158.jpg" : page.image ?? "/Elegant%20Pink%20and%20Gold%20Makeup%20Set-2.png"}
+              alt={pageKey === "workstations" ? "Hair and beauty workstation rental space" : page.imageAlt ?? page.title}
               className="hub-hero-image"
               fetchPriority="high"
             />
@@ -309,6 +315,98 @@ export function HubPage({
       {page.notice ? <NoticePanel notice={page.notice} /> : null}
       {page.ctaLabel && page.ctaText ? (
         <PageCallToAction pageKey={pageKey} label={page.ctaLabel} text={page.ctaText} />
+      ) : null}
+    </main>
+  );
+}
+
+type ServiceModalState = { kind: "details" | "request"; service: HubItem; serviceCategory: string } | null;
+
+const serviceIcons = [Scissors, Droplets, Palette, Sparkles, Hand, Palette, Crown];
+const serviceCategories = [
+  "Braids, twists and cornrows",
+  "Washing, treatments and hair care",
+  "Colouring and relaxing",
+  "Dreadlocks and maintenance",
+  "Nails",
+  "Make-up",
+  "Bridal, graduation, matric ball or engagement styling",
+];
+
+function ServicesPageContent({ page }: { page: (typeof hubPages)[PageKey] }) {
+  const [modal, setModal] = useState<ServiceModalState>(null);
+
+  useEffect(() => {
+    if (!modal) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setModal(null);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [modal]);
+
+  const services = (page.items ?? []).flatMap((service) => service.title === "Nails and make-up"
+    ? [
+        { ...service, title: "Nail services", description: "Nail care and styling for everyday wear, celebrations and special occasions, based on the practitioner's offering." },
+        { ...service, title: "Make-up artistry", description: "Make-up for everyday looks, celebrations, photographs and special occasions, with a consultation about the finish you want." },
+      ]
+    : [service]);
+
+  return (
+    <main id="main-content" className="hub-services-page">
+      <section className="site-container hub-services-intro section-space">
+        <h1 className="display-title gradient-text">{page.title.replace(/HAIR AND BEAUTY SERVICES/gi, "").trim()}</h1>
+        <p className="mt-5 max-w-3xl text-base leading-8 text-muted-foreground">{page.sectionText}</p>
+      </section>
+
+      <section className="hub-services-grid-section" aria-label="Available hair and beauty services">
+        <div className="site-container section-space pt-0">
+          <div className="hub-services-grid">
+            {services.map((service, index) => {
+              const Icon = serviceIcons[index] ?? Sparkles;
+              const serviceCategory = serviceCategories[index] ?? "Other hair or beauty service";
+              return (
+                <article className="hub-service-card" key={service.title}>
+                  <span className="hub-service-icon"><Icon aria-hidden="true" /></span>
+                  <h2>{service.title}</h2>
+                  <p>{service.description}</p>
+                  <div className="hub-service-card-actions">
+                    <Button type="button" variant="outline" onClick={() => setModal({ kind: "details", service, serviceCategory })}>Learn more</Button>
+                    <Button type="button" onClick={() => setModal({ kind: "request", service, serviceCategory })}>Request</Button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="site-container hub-services-note">
+        <p>Services are provided by independent practitioners. Availability, service details and pricing are confirmed directly with the practitioner.</p>
+      </section>
+
+      {modal ? (
+        <div className="hub-service-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setModal(null); }}>
+          <section className="hub-service-modal" role="dialog" aria-modal="true" aria-labelledby="hub-service-modal-title">
+            <button type="button" className="hub-service-modal-close" onClick={() => setModal(null)} aria-label="Close dialog"><X aria-hidden="true" /></button>
+            {modal.kind === "details" ? (
+              <div className="hub-service-modal-copy">
+                <p className="eyebrow">Hair and beauty service</p>
+                <h2 id="hub-service-modal-title">{modal.service.title}</h2>
+                <p>{modal.service.description}</p>
+                <p>Tell us what result you have in mind and your preferred date. The relevant independent practitioner will confirm suitability, availability and pricing.</p>
+                <Button type="button" onClick={() => setModal({ ...modal, kind: "request" })}>Request this service</Button>
+              </div>
+            ) : (
+              <div className="hub-service-modal-form">
+                <p className="eyebrow">Service request</p>
+                <h2 id="hub-service-modal-title">Request: {modal.service.title}</h2>
+                <p className="mb-5 text-sm leading-6 text-muted-foreground">Your service selection is prefilled. Submit your details and the Hub will follow up using the existing enquiry process.</p>
+                <EnquiryForm key={modal.serviceCategory} initialType="service" initialServiceCategory={modal.serviceCategory} />
+              </div>
+            )}
+          </section>
+        </div>
       ) : null}
     </main>
   );
@@ -472,6 +570,16 @@ function ItemGrid({ items, list = false }: { items: HubItem[]; list?: boolean })
   );
 }
 
+function SectionIntro({ eyebrow, title, text }: { eyebrow: string; title: string; text: string }) {
+  return (
+    <div className="max-w-3xl">
+      <p className="eyebrow">{eyebrow}</p>
+      <h2 className="mt-3 text-3xl text-foreground md:text-4xl">{title}</h2>
+      <p className="mt-4 text-base leading-7 text-muted-foreground">{text}</p>
+    </div>
+  );
+}
+
 function WorkstationContent({ page }: { page: (typeof hubPages)[PageKey] }) {
   const settings = useHubSettings();
   const prices = settings.workstations.prices.map((option) => ({
@@ -489,6 +597,10 @@ function WorkstationContent({ page }: { page: (typeof hubPages)[PageKey] }) {
             <p className="eyebrow">The shared workspace</p>
             <h2 className="mt-3 text-3xl text-foreground md:text-4xl">{page.sectionTitle}</h2>
             <ExpandableCopy className="mt-5 text-base leading-8 text-muted-foreground"><p className="mt-5 text-base leading-8 text-muted-foreground">{page.sectionText}</p></ExpandableCopy>
+            <p className="mt-5 max-w-3xl text-sm leading-7 text-muted-foreground">
+              Workstation rental is subject to availability, approval and a written rental agreement. Renters operate their own independent businesses, manage their own clients and are responsible for their tools, products, licences and applicable business or professional requirements. Shared areas and equipment must be used responsibly; each renter is expected to maintain cleanliness, follow health and safety procedures, respect other practitioners and clients, and comply with the Hub’s operating rules. Rental fees must be paid in accordance with the agreed schedule. Deposits, cancellations, access hours, included facilities, damage, notice periods and any additional charges will be confirmed in the individual agreement before a booking is accepted. An enquiry alone does not reserve a workstation.
+            </p>
+            <img className="hub-workstation-editorial-image hub-workstation-mid-image" src="/IMG-20261123-WA6292.jpg" alt="Workstation facilities at the Hub" loading="lazy" />
           </div>
           <div className="hub-capacity-card">
             <span className="font-display text-5xl text-primary">
@@ -510,6 +622,9 @@ function WorkstationContent({ page }: { page: (typeof hubPages)[PageKey] }) {
             title="Choose the period that works for you."
             text="Prices shown below are the listed workstation rental rates. Confirm availability, inclusions and agreement terms with the Hub before making plans."
           />
+          <p className="mt-5 max-w-3xl text-sm leading-7 text-muted-foreground">
+            Workstation rental is currently listed at R250 per day, R1,200 per week or R4,500 per month. The applicable rate and rental period are agreed before occupation. Renters should budget separately for their own stock, consumables, tools, transport, staffing and business overheads unless an item is expressly included in the written agreement. Any deposit, payment due date, late-payment arrangement, utilities or equipment charges, and applicable refunds will be disclosed before payment. The Hub will confirm the current rate, availability and what is included when responding to an enquiry; rates should not be treated as a confirmed booking or financial commitment until both parties agree in writing.
+          </p>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {prices.map((option) => (
               <article key={option.period} className="hub-price-card hub-price-card-large">
@@ -529,6 +644,7 @@ function WorkstationContent({ page }: { page: (typeof hubPages)[PageKey] }) {
               </article>
             ))}
           </div>
+          <img className="hub-workstation-editorial-image hub-workstation-final-image" src="/IMG-20261123-WA8662.jpg" alt="Additional view of the workstation environment" loading="lazy" />
         </div>
       </section>
 

@@ -32,11 +32,13 @@ function newIdempotencyKey(): string {
 export function EnquiryForm({
   initialType = "general_contact",
   initialRentalPeriod = "",
+  initialServiceCategory = "",
   showTabs = false,
   requireBothContact = false,
 }: {
   initialType?: EnquiryType;
   initialRentalPeriod?: "Daily" | "Weekly" | "Monthly" | "";
+  initialServiceCategory?: string;
   showTabs?: boolean;
   requireBothContact?: boolean;
 }) {
@@ -271,7 +273,7 @@ export function EnquiryForm({
               id="enquiry-service"
               name="service_category"
               required
-              defaultValue=""
+              defaultValue={initialServiceCategory}
               className="hub-form-control"
             >
               <option value="" disabled>
