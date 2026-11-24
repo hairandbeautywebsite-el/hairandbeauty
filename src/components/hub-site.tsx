@@ -18,6 +18,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { HomeExperience } from "@/components/home-experience";
+import { aboutBlogPosts, mockTestimonials } from "@/lib/about-content";
 import type { EnquiryType } from "@/lib/enquiry-schema";
 import {
   hubPages,
@@ -273,6 +274,8 @@ export function HubPage({
 }) {
   const page = hubPages[pageKey];
 
+  if (pageKey === "about") return <AboutPageContent page={page} />;
+
   return (
     <main id="main-content">
       <section className="hub-page-hero hub-shared-page-hero">
@@ -307,6 +310,73 @@ export function HubPage({
       {page.ctaLabel && page.ctaText ? (
         <PageCallToAction pageKey={pageKey} label={page.ctaLabel} text={page.ctaText} />
       ) : null}
+    </main>
+  );
+}
+
+function AboutPageContent({ page }: { page: (typeof hubPages)[PageKey] }) {
+  return (
+    <main id="main-content" className="hub-about-page">
+      <section className="hub-about-hero" aria-label="Hair & Beauty Creative Hub">
+        <div className="site-container">
+          <img
+            src={page.image ?? "/Hair%20%26%20Beauty%20Purple%20Gold%20Collection-1.png"}
+            alt={page.imageAlt ?? "Hair & Beauty Creative Hub collection"}
+            fetchPriority="high"
+          />
+        </div>
+      </section>
+
+      <section className="site-container hub-about-blogs" aria-labelledby="hub-about-blogs-title">
+        <div className="hub-about-section-heading">
+          <p className="eyebrow">Ideas, care and community</p>
+          <h1 id="hub-about-blogs-title">Stories from the Hub</h1>
+          <p>Explore the people, practices and ideas shaping a confident beauty business.</p>
+        </div>
+        <div className="hub-about-blog-grid">
+          {aboutBlogPosts.map((post) => (
+            <article className="hub-about-blog-card" key={post.slug}>
+              <img src={post.image} alt={post.imageAlt} loading="lazy" />
+              <div className="hub-about-blog-card-content">
+                <p className="hub-about-blog-category">{post.category}</p>
+                <h2>{post.title}</h2>
+                <p className="hub-about-blog-meta">
+                  <time>{post.date}</time><span aria-hidden="true">·</span><span>{post.author}</span>
+                </p>
+                <p className="hub-about-blog-description">{post.description}</p>
+                <a className="hub-about-read-more" href={`/about/blog/${post.slug}`}>
+                  Read more <ArrowRight aria-hidden="true" />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="hub-about-testimonials" aria-labelledby="hub-about-testimonials-title">
+        <div className="site-container">
+          <div className="hub-about-section-heading">
+            <p className="eyebrow">Community voices</p>
+            <h2 id="hub-about-testimonials-title">A shared space to grow</h2>
+            <p>Sample testimonial cards for the page layout.</p>
+          </div>
+          <div className="hub-about-testimonial-grid">
+            {mockTestimonials.map((testimonial) => (
+              <article
+                className="hub-about-testimonial"
+                key={testimonial.name}
+                tabIndex={0}
+                data-tooltip="Mock comment for UI/UX preview only. Replace with approved, verified customer feedback before connecting the official domain."
+                aria-label={`Mock testimonial from ${testimonial.name}. ${testimonial.comment} This is placeholder content for UI/UX and must be replaced before the official domain is connected.`}
+              >
+                <img src={testimonial.image} alt={testimonial.imageAlt} loading="lazy" />
+                <h3>{testimonial.name}</h3>
+                <p>“{testimonial.comment}”</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
