@@ -263,7 +263,7 @@ export function HubPage({
       <section className="hub-page-hero hub-shared-page-hero">
         <div className="site-container grid items-center gap-8 py-10 md:grid-cols-[0.92fr_1.08fr] md:py-14 lg:gap-16 lg:py-16">
           <div className="relative z-10 max-w-2xl">
-            <h1 className="display-title gradient-text max-w-2xl">{page.title}</h1>
+            <h1 className="display-title gradient-text max-w-2xl">A place to work, learn and grow your beauty business</h1>
           </div>
           <figure className="hub-hero-visual relative" aria-label={page.imageAlt ?? page.title}>
             <img
