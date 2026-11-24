@@ -1093,3 +1093,29 @@ body, .min-h-screen { background: #fff; }
 }
 
 .hub-enquiry-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+
+/* Homepage and enquiry form refinement */
+.site-header-brand { display: flex; align-items: center; gap: .8rem; min-width: 0; }
+.site-header-brand > a:first-child { display: flex; align-items: center; }
+.site-header-brand > a:first-child img { display: block; width: auto; height: 3.15rem; max-width: min(42vw, 12rem); object-fit: contain; }
+.site-header-brand > a:last-child { display: grid; width: 2.65rem; height: 2.65rem; place-items: center; border-radius: 999px; background: #f4f0f7; }
+.site-header-brand > a:last-child img { width: 1.55rem; height: 1.55rem; object-fit: contain; }
+.hub-home-hero .hub-hero-visual { aspect-ratio: 1 / 1; }
+.hub-home-hero .hub-hero-image { object-fit: contain; }
+.hub-form-heading { display: grid; justify-items: start; gap: .7rem; }
+.hub-form-logo { width: auto; max-width: 11rem; height: 4rem; object-fit: contain; object-position: left center; }
+.hub-form-step[hidden] { display: none !important; }
+.hub-form-step { display: grid; gap: 1.25rem; }
+.hub-form-step-actions { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--color-border); padding-top: 1.25rem; }
+.hub-form-step-count { color: var(--color-muted-foreground); font-size: .8rem; font-weight: 700; letter-spacing: .08em; }
+footer.bg-hub-footer { position: relative; margin-top: 2.2rem; border-top: 0 !important; }
+footer.bg-hub-footer::before { content: ""; position: absolute; left: 0; right: 0; top: -2.1rem; height: 2.2rem; background-repeat: repeat-x; background-size: 180px 34px; background-position: bottom center; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 34' preserveAspectRatio='none'%3E%3Cpath d='M0 17 C22 2 45 2 67 17 S112 32 135 17 S158 2 180 17 V34 H0Z' fill='%23251b2f'/%3E%3C/svg%3E"); }
+@media (max-width: 767px) {
+  .site-header-brand { gap: .45rem; }
+  .site-header-brand > a:first-child img { height: 2.65rem; max-width: 38vw; }
+  .site-header-brand > a:last-child { width: 2.35rem; height: 2.35rem; }
+  .hub-form-step-actions { align-items: stretch; flex-direction: column; }
+  .hub-form-step-actions > div { justify-content: space-between; }
+  footer.bg-hub-footer::before { background-size: 130px 30px; height: 1.9rem; top: -1.8rem; }
+}
