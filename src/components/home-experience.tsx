@@ -17,8 +17,8 @@ const routeCards = [
   { title: "Mentorship", description: "Connect with experience, peer learning and market opportunities.", to: "/mentorship", image: "/IMG-20261123-WA6292.jpg" },
   { title: "Partnerships", description: "Bring skills, resources and opportunity into the same room.", to: "/partnerships", image: "/IMG-20261123-WA8662.jpg" },
   { title: "Health & Safety", description: "Make safer salon routines part of your professional standard.", to: "/health-safety", image: "/images/shared-salon.webp" },
-  { title: "FAQs", description: "Find clear answers about services, workstation rental and the Hub.", to: "/faq", image: "/IMG-20261123-WA6292.jpg" },
-  { title: "Contact", description: "Tell the Hub what you need and start a conversation.", to: "/contact", image: "/IMG-20261123-WA8662.jpg" },
+  { title: "FAQs", description: "Find clear answers about services, workstation rental and the Hub.", to: "/faq", image: "/images/hub-hero.webp" },
+  { title: "Contact", description: "Tell the Hub what you need and start a conversation.", to: "/contact", image: "/images/nail-artistry.webp" },
 ];
 
 function HubSplashScreen() {
