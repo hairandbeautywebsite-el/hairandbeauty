@@ -5,103 +5,103 @@ const features = [
     title: "Home page",
     description:
       "Introduces the Hub, its shared-salon model and the primary paths to services, workstations, training and business support.",
-    status: "complete",
+    status: "incomplete",
   },
   {
     title: "About the Hub",
     description:
       "Explains Ngebe Holdings (Pty) Ltd, the Hub's purpose and its workspace, learning, business-development and industry-support focus areas.",
-    status: "complete",
+    status: "incomplete",
   },
   {
     title: "Hair and beauty services",
     description:
       "Presents hair styling, braids, twists, cornrows, treatments, colouring, relaxing, loc care, nails, make-up and occasion styling, with an enquiry path.",
-    status: "complete",
+    status: "incomplete",
   },
   {
     title: "Workstation rental",
     description:
       "Displays the 15-workstation capacity, shared facilities, professional standards and daily (R250), weekly (R1,200) and monthly (R4,500) rates.",
-    status: "complete",
+    status: "incomplete",
   },
   {
     title: "Workstation enquiry",
     description:
       "Collects the applicant's services, experience and preferred rental period, and explains that availability and the agreement are confirmed separately.",
-    status: "complete",
+    status: "incomplete",
   },
   {
     title: "Training and skills development",
     description:
       "Describes workshops, masterclasses and learning topics covering hair care, styling, hygiene, client service, salon operations and business skills.",
-    status: "complete",
+    status: "incomplete",
   },
   {
     title: "QCTO accreditation disclosure",
     description:
       "States that QCTO accreditation is being pursued, distinguishes workshops from accredited qualifications and directs visitors to verify programme status.",
-    status: "complete",
+    status: "incomplete",
   },
   {
     title: "Business support",
     description:
       "Covers business registration guidance, planning, profiles, pricing, basic finances, marketing, compliance and funding readiness without promising funding.",
-    status: "complete",
+    status: "incomplete",
   },
   {
     title: "Branding and content creation",
     description:
       "Presents brand positioning, business profiles, promotional content, social-media planning and management, and creative collaborations.",
-    status: "complete",
+    status: "incomplete",
   },
   {
     title: "Mentorship, placements and market access",
     description:
       "Explains mentorship, peer learning, exhibitions, pop-up markets, demonstrations, industry discussions, event styling and workplace referrals.",
-    status: "complete",
+    status: "incomplete",
   },
   {
     title: "Partner with us",
     description:
       "Identifies training institutions, product brands, businesses and development agencies, and provides a partnership enquiry path.",
-    status: "complete",
+    status: "incomplete",
   },
   {
     title: "Health and safety compliance",
     description:
       "Presents hazard assessments, hygiene guidance, fire and safety equipment, emergency signage, OHS guidance and documentation support.",
-    status: "complete",
+    status: "incomplete",
   },
   {
     title: "Frequently asked questions",
     description:
       "Answers the six specified questions about workstation rental, business registration, independent brands, accreditation, funding and service enquiries.",
-    status: "complete",
+    status: "incomplete",
   },
   {
     title: "Contact information",
     description:
       "Displays the Hub's address, telephone, WhatsApp, email, map link and Monday-to-Saturday operating hours.",
-    status: "complete",
+    status: "incomplete",
   },
   {
     title: "Site navigation and shared layout",
     description:
       "Provides navigation to all defined sections, consistent page layouts, footer links and quick call, WhatsApp and email actions.",
-    status: "complete",
+    status: "incomplete",
   },
   {
     title: "Enquiry journeys",
     description:
       "Supports customer service, workstation, training and partnership enquiries, with clear follow-up expectations and no false booking confirmation.",
-    status: "complete",
+    status: "incomplete",
   },
   {
     title: "Enquiry handling",
     description:
       "Validates submissions, records enquiries through the server workflow and applies privacy acknowledgement, anti-spam and duplicate-submission safeguards.",
-    status: "complete",
+    status: "incomplete",
   },
 ] as const;
 
