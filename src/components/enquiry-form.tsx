@@ -202,6 +202,7 @@ export function EnquiryForm({
           name="email"
           type="email"
           maxLength={254}
+          required={requireBothContact}
           autoComplete="email"
           className="hub-form-control"
         />
