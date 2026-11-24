@@ -162,6 +162,17 @@ export function HomeExperience() {
   const [formType, setFormType] = useState<EnquiryType>("general_contact");
   const [rentalPeriod, setRentalPeriod] = useState<"Daily" | "Weekly" | "Monthly" | "">("");
 
+  useEffect(() => {
+    const selector = "script[data-beauty-model-viewer]";
+    if (!document.querySelector(selector)) {
+      const script = document.createElement("script");
+      script.type = "module";
+      script.src = "https://ajax.googleapis.com/ajax/libs/model-viewer/4.1.0/model-viewer.min.js";
+      script.dataset.beautyModelViewer = "true";
+      document.head.appendChild(script);
+    }
+  }, []);
+
   function chooseRental(period: "Daily" | "Weekly" | "Monthly") {
     setFormType("workstation_rental");
     setRentalPeriod(period);
