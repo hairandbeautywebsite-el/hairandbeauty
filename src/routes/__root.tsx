@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { getPublicHubSettingsFn } from "../lib/public-settings.functions";
 import { HubSettingsProvider } from "../lib/hub-settings-context";
+import { HubSplash } from "@/components/home-experience";
 
 function NotFoundComponent() {
   return (
@@ -142,6 +143,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <HubSettingsProvider value={settings}>
+        <HubSplash />
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <Outlet />
       </HubSettingsProvider>
