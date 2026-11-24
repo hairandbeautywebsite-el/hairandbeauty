@@ -29,7 +29,17 @@ function newIdempotencyKey(): string {
   throw new Error("This browser cannot securely submit the form. Please contact the Hub directly.");
 }
 
-export function EnquiryForm({\n  initialType = "general_contact",\n  initialRentalPeriod = "",\n  showTabs = false,\n  requireBothContact = false,\n}: {\n  initialType?: EnquiryType;\n  initialRentalPeriod?: "Daily" | "Weekly" | "Monthly" | "";\n  showTabs?: boolean;\n  requireBothContact?: boolean;\n}) {
+export function EnquiryForm({
+  initialType = "general_contact",
+  initialRentalPeriod = "",
+  showTabs = false,
+  requireBothContact = false,
+}: {
+  initialType?: EnquiryType;
+  initialRentalPeriod?: "Daily" | "Weekly" | "Monthly" | "";
+  showTabs?: boolean;
+  requireBothContact?: boolean;
+}) {
   const [type, setType] = useState<EnquiryType>(initialType);
   const [startedAt, setStartedAt] = useState(() => Date.now());
   const [idempotencyKey, setIdempotencyKey] = useState("");
@@ -120,23 +130,43 @@ export function EnquiryForm({\n  initialType = "general_contact",\n  initialRent
         </p>
       </div>
 
-      {!showTabs ? <label className="grid gap-2 text-sm font-medium text-foreground" htmlFor="enquiry-type">
-        Enquiry type
-        <select
-          id="enquiry-type"
-          name="enquiry_type"
-          required
-          value={type}
-          onChange={(event) => setType(enquiryTypeSchema.parse(event.target.value))}
-          className="hub-form-control"
-        >
-          {Object.entries(enquiryTypeLabels).map(([value, label]) => (
-            <option key={value} value={value}>
+      {showTabs ? (
+        <div className="hub-enquiry-tabs" role="tablist" aria-label="Choose enquiry type">
+          {([
+            ["general_contact", "Inquiry"],
+            ["workstation_rental", "Workstation"],
+            ["service", "Service"],
+          ] as const).map(([value, label]) => (
+            <button
+              key={value}
+              type="button"
+              role="tab"
+              aria-selected={type === value}
+              className={`hub-enquiry-tab ${type === value ? "is-active" : ""}`}
+              onClick={() => setType(value)}
+            >
               {label}
-            </option>
+            </button>
           ))}
-        </select>
-      </label>
+        </div>
+      ) : null}
+      {!showTabs ? (
+        <label className="grid gap-2 text-sm font-medium text-foreground" htmlFor="enquiry-type">
+          Enquiry type
+          <select
+            id="enquiry-type"
+            name="enquiry_type"
+            required
+            value={type}
+            onChange={(event) => setType(enquiryTypeSchema.parse(event.target.value))}
+            className="hub-form-control"
+          >
+            {Object.entries(enquiryTypeLabels).map(([value, label]) => (
+              <option key={value} value={value}>{label}</option>
+            ))}
+          </select>
+        </label>
+      ) : null}
 
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="grid gap-2 text-sm font-medium text-foreground" htmlFor="enquiry-name">
@@ -176,7 +206,7 @@ export function EnquiryForm({\n  initialType = "general_contact",\n  initialRent
         />
       </label>
       <p className="-mt-3 text-xs text-muted-foreground">
-        Provide at least one contact method: a phone number or email address.
+        {requireBothContact ? "Please provide both an email address and phone number." : "Provide at least one contact method: a phone number or email address."}
       </p>
 
       <label className="grid gap-2 text-sm font-medium text-foreground" htmlFor="enquiry-business">
