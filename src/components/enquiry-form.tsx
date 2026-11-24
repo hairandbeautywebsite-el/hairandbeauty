@@ -46,10 +46,19 @@ export function EnquiryForm({
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [step, setStep] = useState(1);
 
   useEffect(() => {
     setType(initialType);
+    setStep(1);
   }, [initialType]);
+
+  function advanceStep() {
+    const section = document.getElementById(`enquiry-step-${step}`);
+    const invalid = section?.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>("input:invalid, select:invalid, textarea:invalid");
+    if (invalid) { invalid.reportValidity(); return; }
+    setStep((current) => Math.min(3, current + 1));
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -57,6 +66,13 @@ export function EnquiryForm({
     setSuccess("");
 
     const form = event.currentTarget;
+    const invalid = Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>("input, select, textarea")).find((field) => !field.checkValidity());
+    if (invalid) {
+      const invalidStep = Number(invalid.closest("[data-enquiry-step]")?.getAttribute("data-enquiry-step") || 1);
+      setStep(invalidStep);
+      window.setTimeout(() => invalid.reportValidity(), 0);
+      return;
+    }
     const formData = new FormData(form);
     let key = idempotencyKey;
 
@@ -101,6 +117,7 @@ export function EnquiryForm({
           : "Your enquiry has been received. The Hub will follow up using the details provided.",
       );
       form.reset();
+      setStep(1);
       setIdempotencyKey("");
       setStartedAt(Date.now());
     } catch (submitError) {
@@ -121,8 +138,9 @@ export function EnquiryForm({
   const showPartnership = type === "partnership";
 
   return (
-    <form onSubmit={handleSubmit} className="hub-contact-form">
-      <div>
+    <form onSubmit={handleSubmit} className="hub-contact-form" noValidate>
+      <div className="hub-form-heading">
+        <img src="/form-logo.jpg" alt="Hair & Beauty Creative Hub" className="hub-form-logo" />
         <p className="eyebrow">Send an enquiry</p>
         <h3 className="mt-2 text-2xl text-foreground">How can the Hub help?</h3>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
@@ -168,6 +186,7 @@ export function EnquiryForm({
         </label>
       ) : null}
 
+      <section id="enquiry-step-1" data-enquiry-step="1" className="hub-form-step" hidden={step !== 1}>
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="grid gap-2 text-sm font-medium text-foreground" htmlFor="enquiry-name">
           Full name
@@ -211,6 +230,9 @@ export function EnquiryForm({
         {requireBothContact ? "Please provide both an email address and phone number." : "Provide at least one contact method: a phone number or email address."}
       </p>
 
+      </section>
+
+      <section id="enquiry-step-2" data-enquiry-step="2" className="hub-form-step" hidden={step !== 2}>
       {showInquiry ? (
         <label className="grid gap-2 text-sm font-medium text-foreground" htmlFor="enquiry-interest">
           What would you like help with?
@@ -393,6 +415,11 @@ export function EnquiryForm({
         <input id="enquiry-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
+      </section>
+
+      <section id="enquiry-step-3" data-enquiry-step="3" className="hub-form-step" hidden={step !== 3}>
+        <h4 className="text-lg font-semibold text-foreground">Review and submit</h4>
+        <p className="text-sm text-muted-foreground">Check that your details are correct, then acknowledge the privacy notice and submit your enquiry.</p>
       <label className="flex items-start gap-3 text-sm leading-6 text-muted-foreground">
         <input
           type="checkbox"
@@ -404,6 +431,8 @@ export function EnquiryForm({
           I acknowledge that the Hub will use the details I provide to respond to this enquiry.
         </span>
       </label>
+
+      </section>
 
       {error ? (
         <p
@@ -422,15 +451,14 @@ export function EnquiryForm({
         </p>
       ) : null}
 
-      <div className="flex flex-col gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-xs text-xs leading-5 text-muted-foreground">
-          An enquiry is not a confirmed appointment or workstation reservation. The Hub will confirm
-          availability and next steps with you.
-        </p>
-        <Button type="submit" disabled={submitting}>
-          {submitting ? "Sending enquiry…" : "Send enquiry"}
-        </Button>
+      <div className="hub-form-step-actions">
+        <p className="hub-form-step-count">Step {step} of 3</p>
+        <div className="flex items-center gap-3">
+          {step > 1 ? <Button type="button" variant="outline" onClick={() => setStep((current) => Math.max(1, current - 1))}>Back</Button> : null}
+          {step < 3 ? <Button type="button" onClick={advanceStep}>Continue</Button> : <Button type="submit" disabled={submitting}>{submitting ? "Sending enquiry…" : "Send enquiry"}</Button>}
+        </div>
       </div>
-    </form>
+      <p className="max-w-xl text-xs leading-5 text-muted-foreground">An enquiry is not a confirmed appointment or workstation reservation. The Hub will confirm availability and next steps with you.</p>
+   </form>
   );
 }
