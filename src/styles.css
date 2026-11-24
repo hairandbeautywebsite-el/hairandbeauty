@@ -965,7 +965,7 @@ body, .min-h-screen { background: #fff; }
 
 /* Revision: static homepage hero, click-only navigation, square sliding route cards. */
 .hub-splash-screen {
-  transition: opacity 1000ms ease, visibility 1000ms ease;
+  transition: opacity 1200ms ease, visibility 1200ms ease;
 }
 .hub-home-hero .hub-hero-visual {
   width: 100%;
@@ -1040,21 +1040,7 @@ body, .min-h-screen { background: #fff; }
   aspect-ratio: 1 / 1;
   border-radius: 1.4rem;
 }
-.hub-route-card-center {
-  animation: hub-carousel-card-in 560ms cubic-bezier(.2,.8,.2,1) both;
-}
-.hub-route-card-left,
-.hub-route-card-right {
-  animation: hub-carousel-side-in 560ms cubic-bezier(.2,.8,.2,1) both;
-}
-@keyframes hub-carousel-card-in {
-  from { opacity: .35; transform: translateX(5%) scale(.96); }
-  to { opacity: 1; transform: translateX(0) scale(1); }
-}
-@keyframes hub-carousel-side-in {
-  from { opacity: .15; }
-  to { opacity: .38; }
-}
+
 
 @media (max-width: 767px) {
   .hub-home-hero .site-container {
