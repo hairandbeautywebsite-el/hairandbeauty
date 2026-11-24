@@ -25,7 +25,7 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { EnquiryForm } from "@/components/enquiry-form";
-import { HomeExperience, HubSplash } from "@/components/home-experience";
+import { HomeExperience } from "@/components/home-experience";
 import type { EnquiryType } from "@/lib/enquiry-schema";
 import {
   hubPages,
