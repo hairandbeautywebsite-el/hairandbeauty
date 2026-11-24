@@ -29,7 +29,7 @@ function newIdempotencyKey(): string {
   throw new Error("This browser cannot securely submit the form. Please contact the Hub directly.");
 }
 
-export function EnquiryForm({ initialType = "general_contact" }: { initialType?: EnquiryType }) {
+export function EnquiryForm({\n  initialType = "general_contact",\n  initialRentalPeriod = "",\n  showTabs = false,\n  requireBothContact = false,\n}: {\n  initialType?: EnquiryType;\n  initialRentalPeriod?: "Daily" | "Weekly" | "Monthly" | "";\n  showTabs?: boolean;\n  requireBothContact?: boolean;\n}) {
   const [type, setType] = useState<EnquiryType>(initialType);
   const [startedAt, setStartedAt] = useState(() => Date.now());
   const [idempotencyKey, setIdempotencyKey] = useState("");
@@ -120,7 +120,7 @@ export function EnquiryForm({ initialType = "general_contact" }: { initialType?:
         </p>
       </div>
 
-      <label className="grid gap-2 text-sm font-medium text-foreground" htmlFor="enquiry-type">
+      {!showTabs ? <label className="grid gap-2 text-sm font-medium text-foreground" htmlFor="enquiry-type">
         Enquiry type
         <select
           id="enquiry-type"
