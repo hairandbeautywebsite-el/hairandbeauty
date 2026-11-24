@@ -7,9 +7,9 @@ import { useHubSettings } from "@/lib/hub-settings-context";
 import { contactLinks } from "@/lib/hub-settings";
 
 const routeCards = [
-  { title: "About the Hub", description: "A shared space for independent beauty professionals.", to: "/about", image: "/Hair%20%26%20Beauty%20Purple%20Gold%20Collection-1.png" },
-  { title: "Hair & Beauty Services", description: "Explore professional hair and beauty services.", to: "/services", image: "/Luxury%20Purple%20and%20Gold%20Lipstick%20Duo-3.png" },
-  { title: "Workstations", description: "Build your beauty business in a professional shared salon.", to: "/workstations", image: "/Elegant%20Pink%20and%20Gold%20Makeup%20Set-2.png" },
+  { title: "About the Hub", description: "A shared space for independent beauty professionals.", to: "/about", image: "/images/braiding-session.webp" },
+  { title: "Hair & Beauty Services", description: "Explore professional hair and beauty services.", to: "/services", image: "/images/hub-hero.webp" },
+  { title: "Workstations", description: "Build your beauty business in a professional shared salon.", to: "/workstations", image: "/images/training-workshop.webp" },
 ];
 
 function HubSplashScreen() {
@@ -50,17 +50,17 @@ function RouteCarousel() {
       <div className="hub-route-carousel">
         <button type="button" className="hub-carousel-arrow hub-carousel-prev" onClick={previous} aria-label="Previous section"><ChevronLeft /></button>
         <Link key={left.to} to={left.to} className="hub-route-card hub-route-card-side hub-route-card-left" aria-label={`Previous: ${left.title}`}>
-          <img src={left.image} alt="" />
+          <img src={left.image} alt="" className="object-cover" />
           <span className="hub-route-card-overlay" />
           <span className="hub-route-card-copy"><strong>{left.title}</strong><small>{left.description}</small></span>
         </Link>
         <Link key={center.to} to={center.to} className="hub-route-card hub-route-card-center">
-          <img src={center.image} alt="" />
+          <img src={center.image} alt="" className="object-cover" />
           <span className="hub-route-card-overlay" />
           <span className="hub-route-card-copy"><strong>{center.title}</strong><small>{center.description}</small></span>
         </Link>
         <Link key={right.to} to={right.to} className="hub-route-card hub-route-card-side hub-route-card-right" aria-label={`Next: ${right.title}`}>
-          <img src={right.image} alt="" />
+          <img src={right.image} alt="" className="object-cover" />
           <span className="hub-route-card-overlay" />
           <span className="hub-route-card-copy"><strong>{right.title}</strong><small>{right.description}</small></span>
         </Link>
