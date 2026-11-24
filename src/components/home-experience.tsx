@@ -7,17 +7,9 @@ import { useHubSettings } from "@/lib/hub-settings-context";
 import { contactLinks } from "@/lib/hub-settings";
 
 const routeCards = [
-  { title: "About the Hub", description: "A shared space for independent beauty professionals to work, learn and grow.", to: "/about", image: "/Hair%20%26%20Beauty%20Purple%20Gold%20Collection-1.png" },
-  { title: "Hair & Beauty Services", description: "Explore styling, braids, loc care, treatments, nails and make-up.", to: "/services", image: "/Luxury%20Purple%20and%20Gold%20Lipstick%20Duo-3.png" },
-  { title: "Workstations", description: "Build your own beauty brand in a professional shared salon.", to: "/workstations", image: "/Elegant%20Pink%20and%20Gold%20Makeup%20Set-2.png" },
-  { title: "Training", description: "Develop practical skills and strengthen your professional practice.", to: "/training", image: "/IMG-20261123-WA0575.jpg" },
-  { title: "Business Support", description: "Get practical guidance for the business behind your craft.", to: "/business-support", image: "/IMG-20261123-WA3158.jpg" },
-  { title: "Branding & Content", description: "Present your work clearly and build a recognisable business identity.", to: "/branding", image: "/IMG-20261123-WA4698.jpg" },
-  { title: "Mentorship", description: "Connect with experience, peer learning and market opportunities.", to: "/mentorship", image: "/IMG-20261123-WA6292.jpg" },
-  { title: "Partnerships", description: "Bring skills, resources and opportunity into the same room.", to: "/partnerships", image: "/IMG-20261123-WA8662.jpg" },
-  { title: "Health & Safety", description: "Make safer salon routines part of your professional standard.", to: "/health-safety", image: "/images/shared-salon.webp" },
-  { title: "FAQs", description: "Find clear answers about services, workstation rental and the Hub.", to: "/faq", image: "/images/hub-hero.webp" },
-  { title: "Contact", description: "Tell the Hub what you need and start a conversation.", to: "/contact", image: "/images/nail-artistry.webp" },
+  { title: "About the Hub", description: "A shared space for independent beauty professionals.", to: "/about", image: "/Hair%20%26%20Beauty%20Purple%20Gold%20Collection-1.png" },
+  { title: "Hair & Beauty Services", description: "Explore professional hair and beauty services.", to: "/services", image: "/Luxury%20Purple%20and%20Gold%20Lipstick%20Duo-3.png" },
+  { title: "Workstations", description: "Build your beauty business in a professional shared salon.", to: "/workstations", image: "/Elegant%20Pink%20and%20Gold%20Makeup%20Set-2.png" },
 ];
 
 function HubSplashScreen() {
@@ -88,6 +80,10 @@ export function HomeExperience() {
       <section className="hub-home-hero overflow-hidden">
         <div className="site-container grid items-center gap-8 py-10 md:grid-cols-[0.92fr_1.08fr] md:py-14 lg:gap-16 lg:py-16">
           <div className="relative z-10 max-w-2xl">
+            <div className="hub-hero-actions">
+              <Link to="/contact" className="hub-hero-action hub-hero-action-primary">Contact Us</Link>
+              <a href={contact.mapHref} target="_blank" rel="noreferrer" className="hub-hero-action hub-hero-action-secondary">Visit Us</a>
+            </div>
             <h1 className="display-title gradient-text max-w-2xl">
               A place to work, learn and grow your beauty business
             </h1>
@@ -99,6 +95,19 @@ export function HomeExperience() {
       </section>
 
       <RouteCarousel />
+
+      <section id="homepage-enquiry" className="site-container hub-home-enquiry-section">
+        <div className="hub-map-heading">
+          <p className="eyebrow">Start a conversation</p>
+          <h2>Tell us what you are looking for.</h2>
+          <p>Choose the enquiry that best matches what you need. The Hub will follow up using your contact details.</p>
+        </div>
+        <EnquiryForm
+          initialType="service"
+          showTabs
+          requireBothContact
+        />
+      </section>
 
       <section className="site-container hub-home-map-section">
         <div className="hub-map-heading">
@@ -115,19 +124,6 @@ export function HomeExperience() {
             allowFullScreen
           />
         </div>
-      </section>
-
-      <section id="homepage-enquiry" className="site-container hub-home-enquiry-section">
-        <div className="hub-map-heading">
-          <p className="eyebrow">Start a conversation</p>
-          <h2>Tell us what you are looking for.</h2>
-          <p>Choose the enquiry that best matches what you need. The Hub will follow up using your contact details.</p>
-        </div>
-        <EnquiryForm
-          initialType="service"
-          showTabs
-          requireBothContact
-        />
       </section>
     </main>
   );
