@@ -5,7 +5,6 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { useHubSettings } from "@/lib/hub-settings-context";
 import { contactLinks } from "@/lib/hub-settings";
-import type { EnquiryType } from "@/lib/enquiry-schema";
 
 const routeCards = [
   { title: "About the Hub", description: "A shared space for independent beauty professionals to work, learn and grow.", to: "/about", image: "/Hair%20%26%20Beauty%20Purple%20Gold%20Collection-1.png" },
@@ -42,21 +41,6 @@ function HubSplashScreen() {
   );
 }
 
-function WorkstationFeature({ onChoose }: { onChoose: (period: "Daily" | "Weekly" | "Monthly") => void }) {
-  return (
-    <section className="hub-workstation-banner">
-      <div className="hub-workstation-banner-content site-container">
-        <h2>Run your own brand in a professional environment.</h2>
-        <div className="hub-workstation-price-actions">
-          <button type="button" onClick={() => onChoose("Daily")}><strong>R250</strong><span>Daily</span></button>
-          <button type="button" onClick={() => onChoose("Weekly")}><strong>R1,200</strong><span>Weekly</span></button>
-          <button type="button" onClick={() => onChoose("Monthly")}><strong>R4,500</strong><span>Monthly</span></button>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function RouteCarousel() {
   const [active, setActive] = useState(0);
   const previous = () => setActive((current) => (current - 1 + routeCards.length) % routeCards.length);
@@ -81,7 +65,7 @@ function RouteCarousel() {
         <Link key={center.to} to={center.to} className="hub-route-card hub-route-card-center">
           <img src={center.image} alt="" />
           <span className="hub-route-card-overlay" />
-          <span className="hub-route-card-copy"><strong>{center.title}</strong><small>{center.description}</small><em>Explore section</em></span>
+          <span className="hub-route-card-copy"><strong>{center.title}</strong><small>{center.description}</small></span>
         </Link>
         <Link key={right.to} to={right.to} className="hub-route-card hub-route-card-side hub-route-card-right" aria-label={`Next: ${right.title}`}>
           <img src={right.image} alt="" />
@@ -98,14 +82,6 @@ function RouteCarousel() {
 export function HomeExperience() {
   const settings = useHubSettings();
   const contact = contactLinks(settings);
-  const [formType, setFormType] = useState<EnquiryType>("service");
-  const [rentalPeriod, setRentalPeriod] = useState<"Daily" | "Weekly" | "Monthly" | "">("");
-
-  function chooseRental(period: "Daily" | "Weekly" | "Monthly") {
-    setFormType("workstation_rental");
-    setRentalPeriod(period);
-    document.getElementById("homepage-enquiry")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
 
   return (
     <main id="main-content">
@@ -117,12 +93,10 @@ export function HomeExperience() {
             </h1>
           </div>
           <figure className="hub-hero-visual relative" aria-label="Hair and beauty product collection">
-            <img src="/IMG-20261123-WA8701.jpg" alt="Hair and beauty product collection" className="hub-hero-image" fetchPriority="high" />
+            <img src="/Elegant%20Pink%20and%20Gold%20Makeup%20Set-2.png" alt="Hair and beauty product collection" className="hub-hero-image" fetchPriority="high" />
           </figure>
         </div>
       </section>
-
-      <WorkstationFeature onChoose={chooseRental} />
 
       <RouteCarousel />
 
@@ -150,9 +124,7 @@ export function HomeExperience() {
           <p>Choose the enquiry that best matches what you need. The Hub will follow up using your contact details.</p>
         </div>
         <EnquiryForm
-          key={`${formType}-${rentalPeriod}`}
-          initialType={formType}
-          initialRentalPeriod={rentalPeriod}
+          initialType="service"
           showTabs
           requireBothContact
         />
