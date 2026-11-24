@@ -1248,3 +1248,30 @@ footer.bg-hub-footer::before { content: ""; position: absolute; left: 0; right: 
     height: 1.2rem;
   }
 }
+
+
+/* Homepage action buttons: square corners, complementary gradients, white labels. */
+.hub-hero-action {
+  border-radius: 0;
+  border: 0;
+  color: #fff;
+}
+.hub-hero-action-primary {
+  background: linear-gradient(110deg, #b91d70 0%, #e875a6 52%, #e99a72 100%);
+  color: #fff;
+}
+.hub-hero-action-secondary {
+  background: linear-gradient(110deg, #e99a72 0%, #e875a6 48%, #b91d70 100%);
+  color: #fff;
+}
+.hub-hero-action-primary:hover,
+.hub-hero-action-secondary:hover {
+  border: 0;
+  color: #fff;
+  filter: brightness(.96);
+}
+/* Match the decorative wave to the footer's actual theme background. */
+footer.bg-hub-footer::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 34' preserveAspectRatio='none'%3E%3Cpath d='M0 17 C22 2 45 2 67 17 S112 32 135 17 S158 2 180 17 V34 H0Z' fill='%23251b2f'/%3E%3C/svg%3E");
+  background-color: var(--color-hub-footer, #251b2f);
+}
