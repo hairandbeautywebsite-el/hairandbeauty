@@ -76,7 +76,6 @@ export function HubLayout({ children }: { children: ReactNode }) {
       </a>
       <SiteHeader menuOpen={menuOpen} onMenuToggle={(forceOpen) => setMenuOpen((open) => forceOpen ?? !open)} />
       {children}
-      <HubSplash />
       <SiteFooter />
       <FooterNavigation open={menuOpen} onClose={() => setMenuOpen(false)} />
       <FloatingContactActions />
