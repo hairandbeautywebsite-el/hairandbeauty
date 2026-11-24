@@ -1279,3 +1279,102 @@ footer.bg-hub-footer::before {
 
 /* Restore the 50% pill radius requested for homepage hero actions. */
 .hub-hero-action { border-radius: 9999px; }
+
+
+/* Requested homepage visual refinements. */
+/* Keep the dialer as a free-standing contact icon, matching its neighbours. */
+.site-header-brand > a:last-child.site-header-contact-icon,
+.site-header-brand .site-header-contact-icon-dialer {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-primary);
+}
+.site-header-brand .site-header-contact-icon-dialer img {
+  width: 86%;
+  height: 86%;
+}
+
+/* Synchronise the hero action gradient movement with the hero headline. */
+.hub-hero-action-primary,
+.hub-hero-action-secondary {
+  background-image: linear-gradient(112deg, var(--primary) 0%, var(--accent) 54%, var(--tertiary) 100%);
+  background-size: 220% 100%;
+  background-position: 100% 50%;
+  animation: silver-glint 7s ease-in-out infinite;
+}
+
+/* Use the shared-salon photograph as the clipped fill of the carousel heading. */
+.hub-route-carousel-heading h2.hub-route-carousel-title {
+  color: transparent;
+  background-image:
+    linear-gradient(115deg, oklch(0.2 0.04 300 / 18%), oklch(0.2 0.04 300 / 8%)),
+    url("/images/shared-salon.webp");
+  background-size: cover;
+  background-position: center 48%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Shape the footer's top edge with its own background colour, not a flat rule. */
+footer.bg-hub-footer {
+  border-top: 0 !important;
+}
+footer.bg-hub-footer::before {
+  background-color: var(--color-hub-footer);
+  background-image: none;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 34' preserveAspectRatio='none'%3E%3Cpath d='M0 17 C22 2 45 2 67 17 S112 32 135 17 S158 2 180 17 V34 H0Z' fill='%23fff'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 34' preserveAspectRatio='none'%3E%3Cpath d='M0 17 C22 2 45 2 67 17 S112 32 135 17 S158 2 180 17 V34 H0Z' fill='%23fff'/%3E%3C/svg%3E");
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  -webkit-mask-size: 180px 34px;
+  mask-size: 180px 34px;
+  -webkit-mask-position: bottom center;
+  mask-position: bottom center;
+}
+@media (max-width: 767px) {
+  footer.bg-hub-footer::before {
+    -webkit-mask-size: 130px 30px;
+    mask-size: 130px 30px;
+  }
+}
+@media (forced-colors: active) {
+  .hub-route-carousel-heading h2.hub-route-carousel-title {
+    color: CanvasText;
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hub-hero-action-primary,
+  .hub-hero-action-secondary {
+    animation: none !important;
+  }
+}
+
+
+/* Persistent call action: use the configured phone link, independent of the header. */
+.hub-floating-call {
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: 60;
+  display: grid;
+  width: 3.75rem;
+  height: 3.75rem;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 8px 26px oklch(0.18 0.04 300 / 28%);
+  transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+.hub-floating-call svg { width: 1.55rem; height: 1.55rem; stroke-width: 2.2; }
+.hub-floating-call:hover { transform: translateY(-3px); background: #1fb85a; box-shadow: 0 12px 30px oklch(0.18 0.04 300 / 34%); }
+.hub-floating-call:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 4px; }
+@media (max-width: 767px) {
+  .hub-floating-call { right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); width: 3.5rem; height: 3.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .hub-floating-call { transition: none; } .hub-floating-call:hover { transform: none; } }

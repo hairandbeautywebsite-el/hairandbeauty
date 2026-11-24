@@ -10,6 +10,8 @@ const routeCards = [
   { title: "About the Hub", description: "A shared space for independent beauty professionals.", to: "/about", image: "/images/carousel/pexels-mirrorimages-10897179.jpg" },
   { title: "Hair & Beauty Services", description: "Explore professional hair and beauty services.", to: "/services", image: "/images/carousel/pexels-mk_photoz-2149411980-33371306.jpg" },
   { title: "Workstations", description: "Build your beauty business in a professional shared salon.", to: "/workstations", image: "/images/carousel/pexels-oye-2152098681-33170458.jpg" },
+  { title: "Make-up artistry", description: "Discover creative make-up and beauty inspiration.", to: "/services", image: "/images/carousel/pexels-abraham-benjamin-2154693623-33351978.jpg" },
+  { title: "Beauty creativity", description: "Explore the people and ideas shaping the beauty industry.", to: "/branding", image: "/images/carousel/pexels-savage-photography-155346698-30448810.jpg" },
 ];
 
 function HubSplashScreen() {
@@ -44,8 +46,7 @@ function RouteCarousel() {
   return (
     <section className="site-container hub-route-carousel-section" aria-label="Explore website sections">
       <div className="hub-route-carousel-heading">
-        <p className="eyebrow">Explore the Hub</p>
-        <h2>Find the next step for your beauty business.</h2>
+        <h2 className="hub-route-carousel-title">Find the next step for your beauty business.</h2>
       </div>
       <div className="hub-route-carousel">
         <button type="button" className="hub-carousel-arrow hub-carousel-prev" onClick={previous} aria-label="Previous section"><ChevronLeft /></button>
@@ -98,7 +99,6 @@ export function HomeExperience() {
 
       <section id="homepage-enquiry" className="site-container hub-home-enquiry-section">
         <div className="hub-map-heading">
-          <p className="eyebrow">Start a conversation</p>
           <h2>Tell us what you are looking for.</h2>
           <p>Choose the enquiry that best matches what you need. The Hub will follow up using your contact details.</p>
         </div>
@@ -111,7 +111,6 @@ export function HomeExperience() {
 
       <section className="site-container hub-home-map-section">
         <div className="hub-map-heading">
-          <p className="eyebrow">Visit the Hub</p>
           <h2>Find us in Belgravia, East London.</h2>
           <p>{contact.address}</p>
         </div>

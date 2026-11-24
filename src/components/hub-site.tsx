@@ -70,10 +70,26 @@ export function HubLayout({ children }: { children: ReactNode }) {
       {children}
       <SiteFooter />
       <FooterNavigation open={menuOpen} onClose={() => setMenuOpen(false)} />
+      <FloatingCallButton />
     </div>
   );
 }
 
+
+function FloatingCallButton() {
+  const contact = contactLinks(useHubSettings());
+
+  return (
+    <a
+      href={contact.phoneHref}
+      className="hub-floating-call"
+      aria-label={`Call the Hub at ${contact.phone}`}
+      title={`Call ${contact.phone}`}
+    >
+      <Phone aria-hidden="true" />
+    </a>
+  );
+}
 
 function ExpandableCopy({ className = "", children }: { className?: string; children: ReactNode }) {
   return (
@@ -96,7 +112,6 @@ function SiteHeader({ menuOpen, onMenuToggle }: { menuOpen: boolean; onMenuToggl
           <Link to="/" aria-label="Hair & Beauty Creative Hub home"><img src="/logo.jpg" alt="Hair & Beauty Creative Hub" /></Link>
           <a href={`mailto:${contact.email}`} aria-label={`Email ${contact.email}`} title="Email the Hub" className="site-header-contact-icon"><img src="/icons/gmail.png" alt="" aria-hidden="true" /></a>
           <a href={contact.whatsappHref} target="_blank" rel="noreferrer" aria-label={`WhatsApp ${contact.whatsapp}`} title="WhatsApp the Hub" className="site-header-contact-icon"><img src="/icons/whatsapp.png" alt="" aria-hidden="true" /></a>
-          <a href={contact.phoneHref} aria-label={`Call ${contact.phone}`} title="Call the Hub" className="site-header-contact-icon site-header-contact-icon-dialer"><img src="/icons/Green-Phone-Call-Icon.png" alt="" aria-hidden="true" /></a>
         </div>
         <button type="button" className={`site-menu-toggle ${menuOpen ? "is-open" : ""}`} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="footer-navigation" onClick={() => onMenuToggle()}>
           <span className="site-menu-toggle-lines" aria-hidden="true">
