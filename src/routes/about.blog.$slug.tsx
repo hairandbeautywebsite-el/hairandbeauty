@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { HubLayout } from "@/components/hub-site";
 import { aboutBlogPosts } from "@/lib/about-content";
 
 export const Route = createFileRoute("/about/blog/$slug")({
@@ -21,8 +20,7 @@ function AboutBlogPostRoute() {
   const post = aboutBlogPosts.find((item) => item.slug === slug);
 
   return (
-    <HubLayout>
-      <main id="main-content" className="hub-blog-article-page">
+    <main id="main-content" className="hub-blog-article-page">
         {post ? (
           <article className="site-container hub-blog-article">
             <a className="hub-blog-back-link" href="/about">← Back to About</a>
@@ -50,7 +48,6 @@ function AboutBlogPostRoute() {
             <a className="hub-blog-back-link" href="/about">Return to About</a>
           </section>
         )}
-      </main>
-    </HubLayout>
+    </main>
   );
 }
