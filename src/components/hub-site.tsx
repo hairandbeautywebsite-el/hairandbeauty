@@ -9,7 +9,6 @@ import {
   MapPin,
   MessageCircle,
   Phone,
-  Menu,
   ShieldCheck,
   Sparkles,
   Store,
