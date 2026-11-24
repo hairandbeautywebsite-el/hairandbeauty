@@ -9,7 +9,7 @@ import {
   MapPin,
   MessageCircle,
   Phone,
-  Scissors,
+  Menu,
   ShieldCheck,
   Sparkles,
   Store,
@@ -112,18 +112,14 @@ function SiteHeader({ menuOpen, onMenuToggle }: { menuOpen: boolean; onMenuToggl
   return (
     <header className="site-header sticky top-0 z-40 bg-white/95 backdrop-blur">
       <div className="site-container flex min-h-[4.75rem] items-center justify-between gap-4">
-        <Link to="/" className="group flex min-w-0 items-center gap-3" aria-label="Hair & Beauty Creative Hub home" onClick={() => { if (menuOpen) onMenuToggle(); }}>
-          <span className="grid size-11 shrink-0 place-items-center rounded-[1.1rem_0.65rem_1.1rem_0.65rem] bg-primary text-primary-foreground transition-transform group-hover:-rotate-3">
-            <Scissors aria-hidden="true" className="size-5" />
+        <span className="flex-1" aria-hidden="true" />
+        <button type="button" className={`site-menu-toggle ${menuOpen ? "is-open" : ""}`} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="footer-navigation" onClick={() => onMenuToggle()}>
+          <span className="site-menu-toggle-lines" aria-hidden="true">
+            <span />
+            <span />
+            <span />
           </span>
-          <span className="leading-tight">
-            <span className="block font-semibold tracking-tight text-foreground">Hair &amp; Beauty</span>
-            <span className="block text-sm text-muted-foreground">Creative Hub</span>
-          </span>
-        </Link>
-        <Button size="sm" variant="outline" className="more-trigger rounded-[0.55rem_1rem_0.55rem_1rem]" aria-label={menuOpen ? "Close menu" : "More navigation"} aria-expanded={menuOpen} aria-controls="footer-navigation" onMouseEnter={() => { if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) onMenuToggle(true); }} onClick={() => onMenuToggle()}>
-          {menuOpen ? "Close" : "More"} {menuOpen ? <X aria-hidden="true" className="ml-1 size-4" /> : <ArrowUpRight aria-hidden="true" className="ml-1 size-4" /> }
-        </Button>
+        </button>
       </div>
     </header>
   );
