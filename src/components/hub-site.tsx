@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   ArrowUpRight,
+  ExternalLink,
   CalendarDays,
   Check,
   Mail,
@@ -281,13 +282,17 @@ export function HubPage({
 
   if (pageKey === "about") return <AboutPageContent page={page} />;
   if (pageKey === "services") return <ServicesPageContent page={page} />;
+  if (pageKey === "training") return <TrainingPageContent page={page} />;
+  if (["businessSupport", "creativeStudio", "mentorship", "partnerships", "healthSafety", "faq"].includes(pageKey)) {
+    return <main id="main-content" className="hub-empty-page" aria-label="Page content" />;
+  }
 
   return (
     <main id="main-content">
       <section className={`hub-page-hero hub-shared-page-hero ${pageKey === "workstations" ? "hub-workstation-page-hero" : ""}`}>
         <div className="site-container grid items-center gap-8 py-10 md:grid-cols-[0.92fr_1.08fr] md:py-14 lg:gap-16 lg:py-16">
           <div className="relative z-10 max-w-2xl">
-            <h1 className="display-title gradient-text max-w-2xl">{pageKey === "workstations" ? page.title : "A place to work, learn and grow your beauty business"}</h1>
+            {pageKey !== "workstations" ? <h1 className="display-title gradient-text max-w-2xl">A place to work, learn and grow your beauty business</h1> : null}
           </div>
           <figure className="hub-hero-visual relative" aria-label={page.imageAlt ?? page.title}>
             <img
@@ -313,8 +318,87 @@ export function HubPage({
         </>
       ) : null}
       {page.notice ? <NoticePanel notice={page.notice} /> : null}
-      {page.ctaLabel && page.ctaText ? (
+      {pageKey !== "workstations" && page.ctaLabel && page.ctaText ? (
         <PageCallToAction pageKey={pageKey} label={page.ctaLabel} text={page.ctaText} />
+      ) : null}
+    </main>
+  );
+}
+
+function TrainingPageContent({ page }: { page: (typeof hubPages)[PageKey] }) {
+  const [modal, setModal] = useState<{ kind: "course"; course: HubItem } | { kind: "register" } | null>(null);
+
+  useEffect(() => {
+    if (!modal) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setModal(null);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [modal]);
+
+  return (
+    <main id="main-content" className="hub-training-page">
+      <section className="hub-training-hero" aria-labelledby="hub-training-title">
+        <div className="hub-training-hero-overlay">
+          <div className="site-container hub-training-hero-content">
+            <h1 id="hub-training-title">Learn practical skills in the beauty industry</h1>
+          </div>
+        </div>
+      </section>
+
+      <section id="training-courses" className="site-container section-space hub-training-courses" aria-labelledby="hub-training-courses-title">
+        <div className="hub-training-section-heading">
+          <p className="eyebrow">Explore the learning areas</p>
+          <h2 id="hub-training-courses-title">Practical skills for your next step</h2>
+          <p>Explore the techniques and professional knowledge covered in the Hub's training sessions.</p>
+        </div>
+        <div className="hub-training-course-grid">
+          {(page.items ?? []).map((course) => (
+            <button
+              type="button"
+              className="hub-training-course-card"
+              key={course.title}
+              onClick={() => setModal({ kind: "course", course })}
+              aria-label={`Read more about ${course.title}`}
+            >
+              {course.image ? (
+                <span className="hub-training-course-image">
+                  <img src={course.image} alt={course.imageAlt ?? course.title} loading="lazy" />
+                  <span className="hub-training-course-image-overlay" aria-hidden="true" />
+                  <span className="hub-training-course-more">More <ExternalLink aria-hidden="true" /></span>
+                </span>
+              ) : null}
+              <span className="hub-training-course-copy">
+                <span className="hub-training-course-title">{course.title}</span>
+                <span className="hub-training-course-description">{course.description}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {modal ? (
+        <div className="hub-training-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setModal(null); }}>
+          <section className="hub-training-modal" role="dialog" aria-modal="true" aria-labelledby="hub-training-modal-title">
+            <button type="button" className="hub-training-modal-close" onClick={() => setModal(null)} aria-label="Close dialog"><X aria-hidden="true" /></button>
+            {modal.kind === "course" ? (
+              <div className="hub-training-course-detail">
+                {modal.course.image ? <img src={modal.course.image} alt={modal.course.imageAlt ?? modal.course.title} /> : null}
+                <p className="eyebrow">Training topic</p>
+                <h2 id="hub-training-modal-title">{modal.course.title}</h2>
+                <p>{modal.course.description}</p>
+              </div>
+            ) : (
+              <div className="hub-training-registration">
+                <p className="eyebrow">Training registration</p>
+                <h2 id="hub-training-modal-title">Register your interest</h2>
+                <p className="mb-5 text-sm leading-6 text-muted-foreground">Share your contact details and the skills you would like to develop. The Hub will follow up with available session information.</p>
+                <EnquiryForm initialType="training" />
+              </div>
+            )}
+          </section>
+        </div>
       ) : null}
     </main>
   );

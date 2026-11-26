@@ -1809,3 +1809,162 @@ footer.bg-hub-footer::before {
 }
 .hub-workstation-mid-image { margin-top: 2rem; }
 .hub-workstation-final-image { margin-top: 2.5rem; }
+
+
+/* Training page refresh */
+.hub-training-hero {
+  min-height: min(78vh, 760px);
+  display: flex;
+  align-items: stretch;
+  background-image: url("/Luxurious%20Modern%20Hair%20Salon%20Interior-2.png");
+  background-size: cover;
+  background-position: center 42%;
+  background-repeat: no-repeat;
+}
+.hub-training-hero-overlay {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  background: linear-gradient(90deg, oklch(0.12 0.025 305 / 82%) 0%, oklch(0.12 0.025 305 / 58%) 58%, oklch(0.12 0.025 305 / 22%) 100%);
+}
+.hub-training-hero-content { padding-block: clamp(5rem, 12vw, 9rem); color: white; }
+.hub-training-hero-content .eyebrow { color: oklch(0.94 0.08 84); }
+.hub-training-hero-content h1 {
+  max-width: 13ch;
+  margin-top: 1rem;
+  color: white;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  font-weight: 700;
+  line-height: .98;
+  letter-spacing: -.045em;
+}
+.hub-training-actions { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 2rem; }
+.hub-training-actions button, .hub-training-actions a { min-width: 9.5rem; min-height: 3rem; border-radius: 0 !important; }
+.hub-training-courses { scroll-margin-top: 6rem; }
+.hub-training-section-heading { max-width: 46rem; margin-bottom: 2.5rem; }
+.hub-training-section-heading h2 { margin-top: .65rem; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.08; }
+.hub-training-section-heading > p:last-child { margin-top: .9rem; color: var(--color-muted-foreground); line-height: 1.7; }
+.hub-training-course-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.hub-training-course-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0 !important;
+  background: white;
+  color: var(--color-foreground);
+  text-align: left;
+  box-shadow: 0 8px 26px oklch(0.2 0.04 300 / 10%);
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.hub-training-course-card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px oklch(0.2 0.04 300 / 16%); }
+.hub-training-course-card:focus-visible { outline: 3px solid var(--color-ring); outline-offset: 3px; }
+.hub-training-course-card > img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.hub-training-course-copy { display: grid; gap: .65rem; padding: 1.35rem; }
+.hub-training-course-title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; line-height: 1.2; }
+.hub-training-course-description { color: var(--color-muted-foreground); font-size: .92rem; line-height: 1.7; }
+.hub-training-modal-backdrop {
+  position: fixed; inset: 0; z-index: 110; display: grid; place-items: center;
+  overflow-y: auto; background: oklch(0.08 0.02 300 / 64%); padding: 1rem;
+}
+.hub-training-modal {
+  position: relative; width: min(100%, 48rem); max-height: min(92dvh, 60rem);
+  overflow-y: auto; border: 0; border-radius: 0 !important; background: white;
+  padding: clamp(1.4rem, 4vw, 2.5rem); box-shadow: 0 24px 80px oklch(0.08 0.02 300 / 32%);
+}
+.hub-training-modal-close {
+  position: absolute; top: .8rem; right: .8rem; z-index: 2; display: grid;
+  width: 2.5rem; height: 2.5rem; place-items: center; border: 0; border-radius: 0;
+  background: var(--color-lavender-soft); color: var(--color-foreground); cursor: pointer;
+}
+.hub-training-course-detail { padding-right: 1.5rem; }
+.hub-training-course-detail > img { width: 100%; max-height: 20rem; margin-bottom: 1.5rem; object-fit: cover; }
+.hub-training-course-detail h2, .hub-training-registration h2 {
+  margin-top: .65rem; font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1.1; color: var(--color-foreground);
+}
+.hub-training-course-detail > p:last-child { margin-top: 1rem; color: var(--color-muted-foreground); line-height: 1.85; }
+.hub-training-modal .hub-contact-form, .hub-training-modal .hub-contact-form :where(*) { border-radius: 0 !important; }
+.hub-training-modal .hub-contact-form { margin-top: 1.25rem; }
+.hub-training-registration { padding-right: 1rem; }
+@media (max-width: 900px) { .hub-training-course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) {
+  .hub-training-course-grid { grid-template-columns: 1fr; }
+  .hub-training-hero { min-height: 72vh; background-position: 56% center; }
+  .hub-training-hero-overlay { background: oklch(0.12 0.025 305 / 62%); }
+  .hub-training-actions { display: grid; grid-template-columns: 1fr; max-width: 18rem; }
+}
+@media (prefers-reduced-motion: reduce) { .hub-training-course-card { transition: none; } .hub-training-course-card:hover { transform: none; } }
+
+/* Services page uses a true white canvas; card shadows remain visible against it. */
+.hub-services-page { background: #fff !important; }
+.hub-services-grid-section { background: #fff !important; }
+.hub-services-intro { background: #fff; }
+.hub-service-card { background: #fff; box-shadow: 0 8px 28px oklch(0.2 0.04 300 / 12%); }
+.hub-service-card:hover { box-shadow: 0 14px 36px oklch(0.2 0.04 300 / 18%); }
+@media (max-width: 900px) { .hub-training-course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .hub-training-course-grid { grid-template-columns: 1fr; } }
+
+
+/* Training course imagery: translucent purple wash with a clear More affordance. */
+.hub-training-course-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+.hub-training-course-image > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 220ms ease;
+}
+.hub-training-course-image-overlay {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: rgb(83 35 117 / 38%);
+  transition: background-color 180ms ease;
+}
+.hub-training-course-more {
+  position: absolute;
+  z-index: 2;
+  right: .9rem;
+  bottom: .8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  border: 0;
+  background: transparent;
+  padding: .15rem;
+  color: #fff;
+  font-size: .9rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  text-shadow: 0 1px 5px rgb(0 0 0 / 45%);
+  transition: opacity 180ms ease;
+}
+.hub-training-course-more svg { width: 1rem; height: 1rem; }
+.hub-training-course-card:hover .hub-training-course-image > img { transform: scale(1.035); }
+.hub-training-course-card:hover .hub-training-course-image-overlay { background: rgb(83 35 117 / 48%); }
+.hub-training-course-card:hover .hub-training-course-more { opacity: .88; }
+.hub-training-course-card:focus-visible .hub-training-course-more { outline: 2px solid #fff; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .hub-training-course-image > img,
+  .hub-training-course-image-overlay,
+  .hub-training-course-more { transition: none; }
+}
+
+/* Intentionally empty navigation destinations retain only the shared shell. */
+.hub-empty-page {
+  min-height: clamp(24rem, 55vh, 44rem);
+  background: #fff;
+}
+.min-h-screen:has(.hub-empty-page) .hub-floating-call { display: none; }

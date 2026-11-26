@@ -148,7 +148,7 @@ export const hubPages: Record<PageKey, HubPageContent> = {
         title: "Colouring and relaxing",
         description:
           "Colour and relaxing services, with consultation about hair condition, desired results and appropriate aftercare.",
-        image: "/images/shared-salon.webp",
+        image: "/Luxurious%20Modern%20Salon%20Showcase-5.png",
         imageAlt: "Professional salon workspace",
       },
       {
@@ -230,54 +230,54 @@ export const hubPages: Record<PageKey, HubPageContent> = {
   training: {
     navLabel: "Training",
     eyebrow: "Training and skills development",
-    title: "Build your craft through practical learning.",
-    metaTitle: "Hair & Beauty Training | Hair & Beauty Creative Hub, East London",
+    title: "Learn practical skills in the beauty industry",
+    metaTitle: "Beauty Industry Training | Hair & Beauty Creative Hub, East London",
     description:
-      "Explore practical hair and beauty workshops, masterclasses and business learning at Hair & Beauty Creative Hub in East London.",
-    sectionTitle: "Learning that connects technique with professional practice.",
+      "Explore practical hair and beauty skills, professional salon practice and business learning at Hair & Beauty Creative Hub in East London.",
+    sectionTitle: "Practical skills for your next step",
     sectionText:
-      "The Hub aims to create opportunities for practical workshops, masterclasses and business learning. Topics may include hair preparation and relaxing, styling, cutting, hair and scalp care, hygiene, customer service, salon management, pricing, record-keeping, compliance and customer relationships. Specific sessions, facilitators, dates and entry requirements are confirmed before enrolment.",
-    image: "/IMG-20261123-WA0575.jpg",
-    imageAlt: "Training and skills development",
-    model: "/nail-polish.glb",
-    modelAlt: "A rotating 3D nail polish bottle model",
-    layout: "editorial",
+      "Explore practical learning across hair care, safe salon practice, client service, salon operations, business skills and compliance awareness.",
+    image: "/Luxurious%20Modern%20Hair%20Salon%20Interior-2.png",
+    imageAlt: "Warm, contemporary luxury hair salon interior",
+    layout: "grid",
     items: [
       {
         title: "Hair preparation and care",
-        description: "Preparation, relaxing, styling, cutting techniques, and hair and scalp care.",
+        description: "Learn the foundations of hair preparation, relaxing, styling and cutting techniques, alongside hair and scalp care. Explore how to assess hair needs, prepare clients and select an appropriate care routine.",
+        image: "/images/braiding-session.webp",
+        imageAlt: "A hair professional working on a client's hair",
       },
       {
         title: "Hygiene and safe practice",
-        description: "Clean tools, sanitation routines, product handling and safe service habits.",
+        description: "Build consistent salon hygiene habits through tool cleaning, sanitation routines, product handling and safe service practices. Understand how good preparation protects both clients and practitioners.",
+        image: "/images/shared-salon.webp",
+        imageAlt: "A contemporary luxury salon interior",
       },
       {
         title: "Client service",
-        description:
-          "Consultation, communication, customer care and professional client relationships.",
+        description: "Develop consultation and communication skills, strengthen customer care and learn how to build professional client relationships. Practice listening to client needs and setting clear service expectations.",
+        image: "/images/training-workshop.webp",
+        imageAlt: "A practical beauty training session",
       },
       {
         title: "Salon operations",
-        description: "Practical salon management, workflow, organisation and record-keeping.",
+        description: "Explore the day-to-day running of a salon, including workflow, organisation, appointment planning and record-keeping. Learn how clear processes support a reliable client experience.",
+        image: "/images/hub-hero.webp",
+        imageAlt: "A beauty professional at work",
       },
       {
         title: "Pricing and business skills",
-        description:
-          "Pricing services, understanding costs, basic financial management and business planning.",
+        description: "Understand the basics of pricing services, identifying costs, managing business finances and planning for growth. Connect practical business decisions with the value of your time and skills.",
+        image: "/images/nail-artistry.webp",
+        imageAlt: "Beauty service detail in a salon",
       },
       {
         title: "Compliance awareness",
-        description:
-          "An introduction to relevant business responsibilities and the importance of checking current requirements.",
+        description: "Build awareness of common business responsibilities and why it is important to check current legal, regulatory and professional requirements before offering services.",
+        image: "/images/shared-salon.webp",
+        imageAlt: "A clean professional salon workspace",
       },
     ],
-    notice: {
-      title: "Accreditation status",
-      body: "Ngebe Holdings is pursuing QCTO accreditation; accreditation has not yet been obtained. A workshop or masterclass should not be assumed to be an accredited qualification. Before enrolling in any formal programme, ask for the named provider and verify that provider's current accreditation and the status of the specific programme.",
-    },
-    ctaLabel: "Enquire about training",
-    ctaText:
-      "Tell us which skills or business topics you want to develop. We will share details when a relevant learning opportunity is available.",
   },
   businessSupport: {
     navLabel: "Business support",
