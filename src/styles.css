@@ -2835,3 +2835,22 @@ footer.bg-hub-footer::before {
   .hub-health-safety-check { transition: none; }
   .hub-health-safety-item { opacity: 1; transform: none; }
 }
+
+
+/* Style the document scrollbar only while the Partnerships route is active. */
+html:has(.hub-partnerships-page) {
+  scrollbar-width: thin;
+  scrollbar-color: #bca9c7 #f1edf3;
+}
+html:has(.hub-partnerships-page)::-webkit-scrollbar { width: 9px; }
+html:has(.hub-partnerships-page)::-webkit-scrollbar-track {
+  background: #f1edf3;
+}
+html:has(.hub-partnerships-page)::-webkit-scrollbar-thumb {
+  background: #bca9c7;
+  border: 2px solid #f1edf3;
+  border-radius: 999px;
+}
+html:has(.hub-partnerships-page)::-webkit-scrollbar-thumb:hover {
+  background: #8f70a0;
+}
