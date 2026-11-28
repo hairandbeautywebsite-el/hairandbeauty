@@ -2129,3 +2129,61 @@ footer.bg-hub-footer::before {
   .hub-branding-progress span { animation: none !important; transition: none !important; }
   .hub-branding-slide.is-active .hub-branding-slide-image { transform: none; }
 }
+
+
+/* Mentorship: one-question-at-a-time enquiry funnel. */
+.hub-mentorship-page { min-height: calc(100svh - 4.75rem); background: #f1eff2; padding: clamp(2.5rem, 6vw, 5.5rem) 1.25rem; }
+.hub-mentorship-shell { display: grid; width: min(100%, 70rem); grid-template-columns: minmax(0, .8fr) minmax(22rem, 1fr); align-items: center; gap: clamp(2rem, 6vw, 6rem); margin-inline: auto; }
+.hub-mentorship-intro { max-width: 29rem; }
+.hub-mentorship-intro .eyebrow { color: #79518c; }
+.hub-mentorship-intro h1 { margin-top: .9rem; color: #302637; font-family: var(--font-display); font-size: clamp(2.4rem, 4.5vw, 4.35rem); font-weight: 650; letter-spacing: -.045em; line-height: 1.02; }
+.hub-mentorship-intro > p:last-child { max-width: 29rem; margin-top: 1.2rem; color: #716a75; font-size: 1rem; line-height: 1.8; }
+.hub-mentorship-card { width: 100%; min-height: 31rem; padding: clamp(1.5rem, 4vw, 3rem); background: #fff; box-shadow: 0 22px 65px rgb(43 31 51 / 9%); }
+.hub-mentorship-progress-copy { display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: #756d79; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.hub-mentorship-progress-track { height: 4px; margin-top: .85rem; overflow: hidden; background: #eee9f0; }
+.hub-mentorship-progress-track span { display: block; height: 100%; background: #75458b; transition: width 220ms ease; }
+.hub-mentorship-form { display: flex; min-height: 23rem; flex-direction: column; }
+.hub-mentorship-question { padding-top: clamp(2.3rem, 5vw, 4rem); }
+.hub-mentorship-step-eyebrow { color: #815b91; font-size: .76rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.hub-mentorship-question h2 { max-width: 17ch; margin-top: .8rem; color: #302637; font-family: var(--font-display); font-size: clamp(1.8rem, 3.2vw, 2.65rem); font-weight: 650; letter-spacing: -.035em; line-height: 1.12; }
+.hub-mentorship-hint { margin-top: .7rem; color: #77707b; font-size: .9rem; line-height: 1.65; }
+.hub-mentorship-input { display: block; width: 100%; min-height: 3.6rem; margin-top: 1.7rem; border: 0; border-bottom: 1px solid #cfc7d2; border-radius: 0; outline: none; background: #faf9fb; padding: .85rem 1rem; color: #302637; font: inherit; font-size: 1.05rem; transition: border-color 160ms ease, box-shadow 160ms ease; }
+.hub-mentorship-input:focus { border-color: #75458b; box-shadow: 0 2px 0 #75458b; }
+.hub-mentorship-input::placeholder { color: #a49ba8; }
+.hub-mentorship-textarea { min-height: 8rem; resize: vertical; }
+.hub-mentorship-consent { display: flex; align-items: flex-start; gap: .85rem; margin-top: 1.7rem; color: #665d6b; font-size: .9rem; line-height: 1.65; }
+.hub-mentorship-consent input { width: 1.1rem; height: 1.1rem; flex: 0 0 auto; margin-top: .2rem; accent-color: #75458b; }
+.hub-mentorship-error { margin-top: 1.2rem; color: #a52f42; font-size: .85rem; line-height: 1.5; }
+.hub-mentorship-actions { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: auto; padding-top: 2.5rem; }
+.hub-mentorship-next { display: inline-flex; min-width: 8.5rem; min-height: 3.1rem; align-items: center; justify-content: center; gap: .8rem; border: 0; background: #704184; padding: .75rem 1.25rem; color: #fff; font-size: .9rem; font-weight: 750; cursor: pointer; transition: background-color 160ms ease, transform 160ms ease; }
+.hub-mentorship-next:hover { background: #5d326f; transform: translateY(-1px); }
+.hub-mentorship-next:disabled { cursor: not-allowed; opacity: .55; transform: none; }
+.hub-mentorship-next svg { width: 1rem; height: 1rem; }
+.hub-mentorship-back { border: 0; background: transparent; padding: .7rem .2rem; color: #756b7a; font-size: .88rem; font-weight: 700; cursor: pointer; }
+.hub-mentorship-back:hover { color: #4e315d; }
+.hub-mentorship-privacy-note { margin-top: 1.4rem; color: #918995; font-size: .72rem; line-height: 1.55; }
+.hub-mentorship-success-backdrop { position: fixed; z-index: 150; inset: 0; display: grid; place-items: center; overflow-y: auto; background: rgb(39 29 44 / 48%); padding: 1rem; }
+.hub-mentorship-success { width: min(100%, 31rem); background: #fff; padding: clamp(2rem, 6vw, 3.5rem); text-align: center; box-shadow: 0 28px 90px rgb(25 17 31 / 25%); }
+.hub-mentorship-success-icon { display: grid; width: 3.6rem; height: 3.6rem; place-items: center; margin: 0 auto 1.5rem; background: #f0eaf3; color: #704184; }
+.hub-mentorship-success-icon svg { width: 1.7rem; height: 1.7rem; }
+.hub-mentorship-success h2 { margin-top: .7rem; color: #302637; font-family: var(--font-display); font-size: clamp(2rem, 5vw, 2.7rem); line-height: 1.08; }
+.hub-mentorship-success > p:not(.eyebrow) { margin-top: 1rem; color: #716a75; font-size: .95rem; line-height: 1.75; }
+.hub-mentorship-success .hub-mentorship-success-note { padding-top: 1rem; border-top: 1px solid #eee9f0; font-size: .78rem; }
+@media (max-width: 760px) {
+  .hub-mentorship-page { padding: 2.5rem 1rem; }
+  .hub-mentorship-shell { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
+  .hub-mentorship-intro { max-width: 38rem; }
+  .hub-mentorship-intro h1 { max-width: 16ch; font-size: clamp(2.3rem, 9vw, 3.4rem); }
+  .hub-mentorship-card { min-height: 29rem; padding: 1.4rem; }
+  .hub-mentorship-form { min-height: 22rem; }
+  .hub-mentorship-question { padding-top: 2.2rem; }
+}
+@media (max-width: 380px) {
+  .hub-mentorship-page { padding-inline: .75rem; }
+  .hub-mentorship-card { padding: 1.15rem; }
+  .hub-mentorship-actions { gap: .5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hub-mentorship-progress-track span, .hub-mentorship-input, .hub-mentorship-next { transition: none; }
+  .hub-mentorship-next:hover { transform: none; }
+}
