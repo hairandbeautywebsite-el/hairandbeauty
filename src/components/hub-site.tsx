@@ -351,7 +351,7 @@ function PartnershipsPageContent() {
           <p className="hub-partnerships-sidebar-label">ON THIS PAGE</p>
           <nav>
             {partnershipSections.map((section, index) => (
-              <a key={section.id} href={\`#\${section.id}\`} className={index === 0 ? "is-current" : ""}>
+              <a key={section.id} href={`#${section.id}`} className={index === 0 ? "is-current" : ""}>
                 <span>{String(index + 1).padStart(2, "0")}</span>{section.label}
               </a>
             ))}
