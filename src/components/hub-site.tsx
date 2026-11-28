@@ -288,7 +288,8 @@ export function HubPage({
   if (pageKey === "creativeStudio") return <BrandingCarouselPageContent />;
   if (pageKey === "mentorship") return <MentorshipFunnelPageContent />;
   if (pageKey === "partnerships") return <PartnershipsPageContent />;
-  if (["creativeStudio", "healthSafety", "faq"].includes(pageKey)) {
+  if (pageKey === "healthSafety") return <HealthSafetyPageContent />;
+  if (["creativeStudio", "faq"].includes(pageKey)) {
     return <main id="main-content" className="hub-empty-page" aria-label="Page content" />;
   }
 
@@ -331,6 +332,128 @@ export function HubPage({
 }
 
 
+
+const healthSafetyItems = [
+  {
+    id: "hazards",
+    title: "Workplace hazard assessments",
+    description: "Identify conditions that could cause injury or illness across workstations, wash areas, storage spaces, walkways and shared facilities. Assess risks such as wet floors, trailing electrical leads, sharp tools, hot equipment, poor ventilation and unsafe storage. Record findings, prioritise corrective actions and review the assessment when the workspace or its activities change.",
+  },
+  {
+    id: "hygiene",
+    title: "Hygiene and sanitation guidance",
+    description: "Establish clear routines for hand hygiene, cleaning and disinfecting work surfaces, reusable tools and shared equipment. Separate clean items from used items, follow product instructions and contact times, use appropriate protective measures, and maintain suitable facilities for handwashing and sanitation.",
+  },
+  {
+    id: "fire-equipment",
+    title: "Fire extinguishers and safety equipment",
+    description: "Review the provision, positioning, accessibility and visible condition of fire extinguishers and other relevant safety equipment. Ensure equipment is appropriate for the identified risks, clearly identified and not obstructed. Inspection, servicing and replacement should be handled by competent service providers in line with applicable requirements.",
+  },
+  {
+    id: "fire-exits",
+    title: "Fire safety and emergency exit signage",
+    description: "Make emergency routes and exits easy to identify and keep them clear of furniture, stock and equipment. Review the visibility and placement of fire and exit signage, communicate evacuation arrangements, and ensure staff know how to raise an alarm and where to assemble during an emergency.",
+  },
+  {
+    id: "ohs",
+    title: "Occupational Health and Safety (OHS) compliance guidance",
+    description: "Help the workplace understand relevant occupational health and safety responsibilities, identify areas requiring attention and organise practical follow-up actions. Guidance can support awareness and preparation, but it is not a substitute for legal advice, a formal inspection or a determination of compliance by the relevant authority.",
+  },
+  {
+    id: "documentation",
+    title: "Safety documentation and checklists",
+    description: "Organise practical records that help a workplace manage safety consistently. Depending on the site and its activities, these may include hazard and risk registers, cleaning schedules, equipment checks, incident records, emergency procedures, staff induction records and routine inspection checklists.",
+  },
+  {
+    id: "supply-installation",
+    title: "Supply and installation of safety equipment",
+    description: "Discuss the safety equipment appropriate to the workplace and arrange supply or installation where agreed. Equipment selection and installation should reflect the site assessment, manufacturer instructions and applicable standards. Any installation requiring specialist competence should be completed by a suitably qualified provider.",
+  },
+];
+
+function HealthSafetyPageContent() {
+  const [visibleItems, setVisibleItems] = useState<string[]>([]);
+  const [expandedItems, setExpandedItems] = useState<string[]>([]);
+
+  useEffect(() => {
+    const elements = document.querySelectorAll<HTMLElement>("[data-health-safety-item]");
+    if (!("IntersectionObserver" in window)) {
+      setVisibleItems(healthSafetyItems.map((item) => item.id));
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      const newlyVisible = entries
+        .filter((entry) => entry.isIntersecting)
+        .map((entry) => (entry.target as HTMLElement).dataset.healthSafetyItem)
+        .filter((id): id is string => Boolean(id));
+      if (newlyVisible.length) {
+        setVisibleItems((current) => Array.from(new Set([...current, ...newlyVisible])));
+      }
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    elements.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
+
+  function toggleItem(id: string) {
+    setExpandedItems((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
+  }
+
+  return (
+    <main id="main-content" className="hub-health-safety-page">
+      <div className="hub-health-safety-shell">
+        <header className="hub-health-safety-header">
+          <p className="hub-health-safety-eyebrow">A SAFER PLACE TO WORK</p>
+          <h1>Health &amp; Safety</h1>
+          <p>Explore the workplace safety and compliance support available through the Hub. Each area opens to explain what it covers and how it contributes to a safer, more professional salon environment.</p>
+          <div className="hub-health-safety-header-meta"><span>07 focus areas</span><span>Workplace guidance</span><span>Hair &amp; beauty environments</span></div>
+        </header>
+
+        <div className="hub-health-safety-list" aria-label="Health and safety compliance topics">
+          {healthSafetyItems.map((item, index) => {
+            const expanded = expandedItems.includes(item.id);
+            const visible = visibleItems.includes(item.id);
+            return (
+              <article
+                key={item.id}
+                data-health-safety-item={item.id}
+                className={\`hub-health-safety-item \${visible ? "is-visible" : ""} \${expanded ? "is-expanded" : ""}\`}
+                style={{ transitionDelay: visible ? \`\${Math.min(index, 5) * 70}ms\` : "0ms" }}
+              >
+                <span className="hub-health-safety-check" aria-hidden="true"><Check /></span>
+                <div className="hub-health-safety-item-content">
+                  <button
+                    type="button"
+                    className="hub-health-safety-trigger"
+                    aria-expanded={expanded}
+                    aria-controls={\`health-safety-detail-\${item.id}\`}
+                    onClick={() => toggleItem(item.id)}
+                  >
+                    <span>{item.title}</span>
+                    <span className="hub-health-safety-toggle" aria-hidden="true">{expanded ? "−" : "+"}</span>
+                  </button>
+                  <div id={\`health-safety-detail-\${item.id}\`} className="hub-health-safety-detail" hidden={!expanded}>
+                    <p>{item.description}</p>
+                  </div>
+                </div>
+                <span className="hub-health-safety-index">{String(index + 1).padStart(2, "0")}</span>
+              </article>
+            );
+          })}
+        </div>
+
+        <section className="hub-health-safety-note">
+          <ShieldCheck aria-hidden="true" />
+          <div><h2>Guidance that supports safer practice</h2><p>Support is tailored to the workplace and the services being carried out. Information on this page describes the areas covered; it does not certify a premises as compliant or replace assessments and approvals required from competent professionals or authorities.</p></div>
+        </section>
+
+        <div className="hub-health-safety-cta">
+          <div><p className="hub-health-safety-eyebrow">NEED SUPPORT?</p><h2>Let’s review your workplace needs.</h2><p>Tell us about your premises or the safety support you are looking for.</p></div>
+          <Link to="/contact" search={{ type: "health_safety" }}>Enquire about health &amp; safety <ArrowRight aria-hidden="true" /></Link>
+        </div>
+      </div>
+    </main>
+  );
+}
 
 const partnershipSections = [
   { id: "overview", label: "Partnership overview" },
