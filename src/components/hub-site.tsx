@@ -117,7 +117,7 @@ function SiteHeader({ menuOpen, onMenuToggle }: { menuOpen: boolean; onMenuToggl
     <header className="site-header sticky top-0 z-40 bg-white/95 backdrop-blur">
       <div className="site-container flex min-h-[4.75rem] items-center justify-between gap-4">
         <div className="site-header-brand">
-          <Link to="/" aria-label="Hair & Beauty Creative Hub home"><img src="/logo.jpg" alt="Hair & Beauty Creative Hub" /></Link>
+          <Link to="/" aria-label="Hair & Beauty Creative Hub home"><img src="/logo-for-background-no-header.png" alt="Hair & Beauty Creative Hub" /></Link>
           <a href={`mailto:${contact.email}`} aria-label={`Email ${contact.email}`} title="Email the Hub" className="site-header-contact-icon"><img src="/icons/gmail.png" alt="" aria-hidden="true" /></a>
           <a href={contact.whatsappHref} target="_blank" rel="noreferrer" aria-label={`WhatsApp ${contact.whatsapp}`} title="WhatsApp the Hub" className="site-header-contact-icon"><img src="/icons/whatsapp.png" alt="" aria-hidden="true" /></a>
         </div>
@@ -339,32 +339,32 @@ export function HubPage({
 const faqConversationItems = [
   {
     question: "Can I rent a workstation for one day?",
-    avatar: "/IMG-20261123-WA0575.jpg",
+    avatar: "/images/carousel/pexels-abraham-benjamin-2154693623-33351978.jpg",
     answer: "Yes. Daily, weekly and monthly arrangements are available, subject to space availability and the rental agreement. The current rates are R250 per day, R1,200 per week and R4,500 per month.",
   },
   {
     question: "Do I need to have a registered business?",
-    avatar: "/IMG-20261123-WA4698.jpg",
+    avatar: "/images/carousel/pexels-mirrorimages-10897179.jpg",
     answer: "You can enquire at any stage. We explain the requirements for working from our premises and can provide guidance on business formalisation as you prepare to operate independently.",
   },
   {
     question: "Can I use my own business name?",
-    avatar: "/IMG-20261123-WA6292.jpg",
+    avatar: "/images/carousel/pexels-mk_photoz-2149411980-33371306.jpg",
     answer: "Yes. Independent professionals operate under their own business identities while following the Hub's shared standards for cleanliness, customer care, safety and professional conduct.",
   },
   {
     question: "Are your courses accredited?",
-    avatar: "/IMG-20261123-WA8701.jpg",
+    avatar: "/images/carousel/pexels-oye-2152098681-33170458.jpg",
     answer: "Accreditation depends on the specific course and its provider. Ngebe Holdings is pursuing QCTO accreditation. We communicate the status of each programme before enrolment; not every workshop is an accredited qualification.",
   },
   {
     question: "Does the Hub provide business funding?",
-    avatar: "/pexels-abraham-benjamin-2154693623-33351978.jpg",
+    avatar: "/images/carousel/pexels-savage-photography-155346698-30448810.jpg",
     answer: "We assist with funding readiness and relevant applications, including preparation of supporting information. Funding and approval are not guaranteed.",
   },
   {
     question: "How do I book a service?",
-    avatar: "/pexels-mirrorimages-10897179.jpg",
+    avatar: "/images/carousel/pexels-abraham-benjamin-2154693623-33351978.jpg",
     answer: "Contact us with the service you need and your preferred date. We will assist with your enquiry and connect you with a suitable professional, subject to availability. Your enquiry does not automatically confirm a booking.",
   },
 ];

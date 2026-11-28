@@ -30,7 +30,7 @@ function HubSplashScreen() {
   if (!mounted) return null;
   return (
     <div className={`hub-splash-screen ${visible ? "is-visible" : "is-leaving"}`} aria-label="Hair & Beauty Creative Hub loading" role="status">
-      <img src="/flashscreen-logo.jpg" alt="Hair & Beauty Creative Hub" />
+      <img src="/logo-with-background-icon.jpg" alt="Hair & Beauty Creative Hub" />
     </div>
   );
 }
