@@ -289,7 +289,8 @@ export function HubPage({
   if (pageKey === "mentorship") return <MentorshipFunnelPageContent />;
   if (pageKey === "partnerships") return <PartnershipsPageContent />;
   if (pageKey === "healthSafety") return <HealthSafetyPageContent />;
-  if (["creativeStudio", "faq"].includes(pageKey)) {
+  if (pageKey === "faq") return <FaqConversationPageContent />;
+  if (pageKey === "creativeStudio") {
     return <main id="main-content" className="hub-empty-page" aria-label="Page content" />;
   }
 
@@ -332,6 +333,76 @@ export function HubPage({
 }
 
 
+
+const faqConversationItems = [
+  {
+    question: "Can I rent a workstation for one day?",
+    answer: "Yes. Daily, weekly and monthly arrangements are available, subject to space availability and the rental agreement. The current rates are R250 per day, R1,200 per week and R4,500 per month.",
+  },
+  {
+    question: "Do I need to have a registered business?",
+    answer: "You can enquire at any stage. We explain the requirements for working from our premises and can provide guidance on business formalisation as you prepare to operate independently.",
+  },
+  {
+    question: "Can I use my own business name?",
+    answer: "Yes. Independent professionals operate under their own business identities while following the Hub's shared standards for cleanliness, customer care, safety and professional conduct.",
+  },
+  {
+    question: "Are your courses accredited?",
+    answer: "Accreditation depends on the specific course and its provider. Ngebe Holdings is pursuing QCTO accreditation. We communicate the status of each programme before enrolment; not every workshop is an accredited qualification.",
+  },
+  {
+    question: "Does the Hub provide business funding?",
+    answer: "We assist with funding readiness and relevant applications, including preparation of supporting information. Funding and approval are not guaranteed.",
+  },
+  {
+    question: "How do I book a service?",
+    answer: "Contact us with the service you need and your preferred date. We will assist with your enquiry and connect you with a suitable professional, subject to availability. Your enquiry does not automatically confirm a booking.",
+  },
+];
+
+function FaqConversationPageContent() {
+  return (
+    <main id="main-content" className="hub-faq-conversation-page">
+      <div className="hub-faq-conversation-shell">
+        <header className="hub-faq-conversation-header">
+          <p className="hub-faq-conversation-eyebrow">THE HUB · ANSWERS</p>
+          <h1>Frequently asked questions</h1>
+          <p>Questions visitors ask us, answered by the Hair &amp; Beauty Hub team.</p>
+        </header>
+
+        <section className="hub-faq-conversation-thread" aria-label="Visitor questions and Hair and Beauty Hub answers">
+          {faqConversationItems.map((item, index) => (
+            <article className="hub-faq-conversation-pair" key={item.question}>
+              <div className="hub-faq-visitor-message">
+                <div className="hub-faq-message-label">
+                  <span className="hub-faq-visitor-avatar" aria-hidden="true">V</span>
+                  <span>Visitor</span>
+                  <span className="hub-faq-message-index">QUESTION {String(index + 1).padStart(2, "0")}</span>
+                </div>
+                <p>{item.question}</p>
+              </div>
+
+              <div className="hub-faq-hub-message">
+                <div className="hub-faq-message-label">
+                  <img src="/logo.jpg" alt="" aria-hidden="true" />
+                  <span>Hair &amp; Beauty Hub</span>
+                  <span className="hub-faq-official-label">OFFICIAL ANSWER</span>
+                </div>
+                <p>{item.answer}</p>
+              </div>
+            </article>
+          ))}
+        </section>
+
+        <footer className="hub-faq-conversation-footer">
+          <p>Need an answer to something else?</p>
+          <Link to="/contact">Ask the Hub <ArrowRight aria-hidden="true" /></Link>
+        </footer>
+      </div>
+    </main>
+  );
+}
 
 const healthSafetyItems = [
   {
