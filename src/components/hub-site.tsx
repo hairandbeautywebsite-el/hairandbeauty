@@ -284,6 +284,7 @@ export function HubPage({
   if (pageKey === "services") return <ServicesPageContent page={page} />;
   if (pageKey === "training") return <TrainingPageContent page={page} />;
   if (pageKey === "businessSupport") return <BusinessSupportPageContent />;
+  if (pageKey === "creativeStudio") return <BrandingCarouselPageContent />;
   if (["creativeStudio", "mentorship", "partnerships", "healthSafety", "faq"].includes(pageKey)) {
     return <main id="main-content" className="hub-empty-page" aria-label="Page content" />;
   }
@@ -370,29 +371,151 @@ const businessSupportCourses = [
   },
 ];
 
+const brandingSlides = [
+  {
+    image: "/images/carousel/pexels-abraham-benjamin-2154693623-33351978.jpg",
+    alt: "Beauty professional creating a polished client look",
+    category: "Brand foundations",
+    title: "Build a brand people recognise.",
+    description: "A memorable beauty brand starts with a clear point of view. Define what your business stands for, who it serves and the experience clients should expect every time.",
+  },
+  {
+    image: "/images/carousel/pexels-mirrorimages-10897179.jpg",
+    alt: "Beauty and hair styling detail",
+    category: "Visual identity",
+    title: "Make every detail feel consistent.",
+    description: "Bring your colours, typography, imagery and tone together so your business looks and feels recognisable across your salon, promotions and digital channels.",
+  },
+  {
+    image: "/images/carousel/pexels-mk_photoz-2149411980-33371306.jpg",
+    alt: "Beauty practitioner working on a client's style",
+    category: "Brand positioning",
+    title: "Show what makes your work distinct.",
+    description: "Communicate the services you specialise in, the clients you work best with and the qualities that set your approach apart in a competitive beauty market.",
+  },
+  {
+    image: "/images/carousel/pexels-oye-2152098681-33170458.jpg",
+    alt: "Hair and beauty creative work in progress",
+    category: "Brand photography",
+    title: "Let your work tell the story.",
+    description: "Use thoughtful, well-lit photographs to show your services, process and results. A considered image library gives your website and social pages a stronger visual foundation.",
+  },
+  {
+    image: "/images/carousel/pexels-savage-photography-155346698-30448810.jpg",
+    alt: "Beauty service presented as a finished look",
+    category: "Content direction",
+    title: "Create content with a clear purpose.",
+    description: "Plan content around the questions clients ask, the services you want to grow and the proof that builds trust. Consistency matters more than posting without a plan.",
+  },
+  {
+    image: "/IMG-20261123-WA4698.jpg",
+    alt: "Hair and beauty branding and creative presentation",
+    category: "Business profile",
+    title: "Introduce your business professionally.",
+    description: "A concise business profile explains who you are, what you offer and how to enquire. Keep your key information accurate and make it easy for customers and partners to take the next step.",
+  },
+  {
+    image: "/IMG-20261123-WA0575.jpg",
+    alt: "Beauty business environment and professional presentation",
+    category: "Customer experience",
+    title: "Make the experience part of the brand.",
+    description: "Your brand is also shaped by the way customers are welcomed, consulted and cared for. Clear service information and reliable communication help turn first visits into lasting relationships.",
+  },
+  {
+    image: "/IMG-20261123-WA6292.jpg",
+    alt: "Salon workspace with professional beauty equipment",
+    category: "Brand environment",
+    title: "Carry your identity into the salon.",
+    description: "A clean, considered workspace reinforces the standard behind your services. Keep the environment, service presentation and customer touchpoints aligned with the promise your brand makes.",
+  },
+  {
+    image: "/IMG-20261123-WA8701.jpg",
+    alt: "Hair and beauty creative detail",
+    category: "Digital presence",
+    title: "Make it easy to find and contact you.",
+    description: "Keep your business name, service list, location and contact details consistent across platforms. A complete profile reduces uncertainty and helps interested customers reach you.",
+  },
+  {
+    image: "/Hair%20%26%20Beauty%20Purple%20Gold%20Collection-1.png",
+    alt: "Hair and Beauty Creative Hub visual identity artwork",
+    category: "Brand growth",
+    title: "Grow a brand that can grow with you.",
+    description: "As your services and ambitions develop, review your message and visuals without losing the qualities clients already trust. Strong branding gives your business a coherent base for future opportunities.",
+  },
+];
+
+function BrandingCarouselPageContent() {
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motionPreference.matches) return;
+
+    const timer = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % brandingSlides.length);
+    }, 3800);
+
+    return () => window.clearInterval(timer);
+  }, []);
+
+  return (
+    <main id="main-content" className="hub-branding-page">
+      <section
+        className="hub-branding-carousel"
+        aria-label="Branding ideas and creative support"
+        aria-roledescription="carousel"
+      >
+        {brandingSlides.map((slide, index) => (
+          <article
+            key={slide.image}
+            className={`hub-branding-slide ${index === activeSlide ? "is-active" : ""}`}
+            aria-hidden={index !== activeSlide}
+          >
+            <img
+              className="hub-branding-slide-image"
+              src={slide.image}
+              alt={slide.alt}
+              fetchPriority={index === 0 ? "high" : undefined}
+              loading={index === 0 ? "eager" : "lazy"}
+            />
+          </article>
+        ))}
+
+        <div className="hub-branding-shade" aria-hidden="true" />
+        <div className="hub-branding-card" key={activeSlide}>
+          <p className="hub-branding-card-kicker">
+            <span>{brandingSlides[activeSlide].category}</span>
+            <span className="hub-branding-card-count">{String(activeSlide + 1).padStart(2, "0")} / {String(brandingSlides.length).padStart(2, "0")}</span>
+          </p>
+          <h1>{brandingSlides[activeSlide].title}</h1>
+          <p className="hub-branding-card-description">{brandingSlides[activeSlide].description}</p>
+          <Link to="/contact" search={{ type: "branding_content" }} className="hub-branding-card-link">
+            Discuss your brand <ArrowUpRight aria-hidden="true" />
+          </Link>
+        </div>
+
+        <div className="hub-branding-progress" aria-hidden="true">
+          {brandingSlides.map((slide, index) => (
+            <span key={slide.image} className={index === activeSlide ? "is-active" : ""} />
+          ))}
+        </div>
+      </section>
+    </main>
+  );
+}
+
 function BusinessSupportPageContent() {
   return (
     <main id="main-content" className="hub-business-support-page">
-      <section className="bg-[var(--color-lavender-soft)]">
-        <div className="site-container py-14 md:py-20">
-          <p className="eyebrow">Business support · Practical learning</p>
-          <h1 className="display-title gradient-text mt-4 max-w-4xl">Build the foundations of a stronger beauty business.</h1>
-          <p className="mt-6 max-w-2xl text-base leading-7 text-muted-foreground md:text-lg">
-            Short, practical classes for independent hair and beauty professionals. Explore the topics below and open a course card to see what each class covers.
-          </p>
-        </div>
-      </section>
-
-      <section className="site-container section-space" aria-labelledby="business-support-courses-title">
+      <section className="site-container py-10 sm:py-12 md:py-16" aria-labelledby="business-support-courses-title">
         <div className="mb-8 max-w-2xl">
-          <p className="eyebrow">Explore the classes</p>
-          <h2 id="business-support-courses-title" className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">Practical business skills, one step at a time.</h2>
+          <h1 id="business-support-courses-title" className="text-3xl font-semibold tracking-tight md:text-4xl">Practical business skills, one step at a time.</h1>
           <p className="mt-3 leading-7 text-muted-foreground">Each course focuses on a useful part of running a small salon or beauty business. Select a card to expand the lesson overview.</p>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {businessSupportCourses.map((course, index) => (
-            <details key={course.title} className="group rounded-2xl border border-border bg-white p-5 shadow-sm transition-shadow open:shadow-md md:p-6">
+            <details key={course.title} className="group min-w-0 rounded-2xl border border-border bg-white p-4 shadow-sm transition-shadow open:shadow-md sm:p-5 md:p-6">
               <summary className="flex cursor-pointer list-none items-start justify-between gap-4 [&::-webkit-details-marker]:hidden">
                 <span className="flex min-w-0 gap-4">
                   <span className="mt-0.5 text-sm font-semibold tabular-nums text-primary">0{index + 1}</span>
