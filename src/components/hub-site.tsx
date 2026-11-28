@@ -416,8 +416,8 @@ function HealthSafetyPageContent() {
               <article
                 key={item.id}
                 data-health-safety-item={item.id}
-                className={\`hub-health-safety-item \${visible ? "is-visible" : ""} \${expanded ? "is-expanded" : ""}\`}
-                style={{ transitionDelay: visible ? \`\${Math.min(index, 5) * 70}ms\` : "0ms" }}
+                className={`hub-health-safety-item ${visible ? "is-visible" : ""} ${expanded ? "is-expanded" : ""}`}
+                style={{ transitionDelay: visible ? `${Math.min(index, 5) * 70}ms` : "0ms" }}
               >
                 <span className="hub-health-safety-check" aria-hidden="true"><Check /></span>
                 <div className="hub-health-safety-item-content">
@@ -425,13 +425,13 @@ function HealthSafetyPageContent() {
                     type="button"
                     className="hub-health-safety-trigger"
                     aria-expanded={expanded}
-                    aria-controls={\`health-safety-detail-\${item.id}\`}
+                    aria-controls={`health-safety-detail-${item.id}`}
                     onClick={() => toggleItem(item.id)}
                   >
                     <span>{item.title}</span>
                     <span className="hub-health-safety-toggle" aria-hidden="true">{expanded ? "−" : "+"}</span>
                   </button>
-                  <div id={\`health-safety-detail-\${item.id}\`} className="hub-health-safety-detail" hidden={!expanded}>
+                  <div id={`health-safety-detail-${item.id}`} className="hub-health-safety-detail" hidden={!expanded}>
                     <p>{item.description}</p>
                   </div>
                 </div>
