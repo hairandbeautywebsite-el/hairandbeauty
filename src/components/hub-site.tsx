@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -25,13 +25,14 @@ import { Button } from "@/components/ui/button";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { HomeExperience } from "@/components/home-experience";
 import { aboutBlogPosts, mockTestimonials } from "@/lib/about-content";
-import type { EnquiryType } from "@/lib/enquiry-schema";
+import { enquirySubmissionSchema, type EnquiryType } from "@/lib/enquiry-schema";
 import {
   hubPages,
   workstationPrices as defaultWorkstationPrices,
   type HubItem,
   type PageKey,
 } from "@/lib/hub-content";
+import { submitPublicEnquiryFn } from "@/lib/hub-backend.functions";
 import { contactLinks } from "@/lib/hub-settings";
 import { useHubSettings } from "@/lib/hub-settings-context";
 
@@ -283,13 +284,20 @@ export function HubPage({
   if (pageKey === "about") return <AboutPageContent page={page} />;
   if (pageKey === "services") return <ServicesPageContent page={page} />;
   if (pageKey === "training") return <TrainingPageContent page={page} />;
-  if (["businessSupport", "creativeStudio", "mentorship", "partnerships", "healthSafety", "faq"].includes(pageKey)) {
+  if (pageKey === "businessSupport") return <BusinessSupportPageContent />;
+  if (pageKey === "creativeStudio") return <BrandingCarouselPageContent />;
+  if (pageKey === "mentorship") return <MentorshipFunnelPageContent />;
+  if (pageKey === "partnerships") return <PartnershipsPageContent />;
+  if (pageKey === "healthSafety") return <HealthSafetyPageContent />;
+  if (pageKey === "faq") return <FaqConversationPageContent />;
+  if (pageKey === "creativeStudio") {
     return <main id="main-content" className="hub-empty-page" aria-label="Page content" />;
   }
 
   return (
     <main id="main-content">
-      <section className={`hub-page-hero hub-shared-page-hero ${pageKey === "workstations" ? "hub-workstation-page-hero" : ""}`}>
+      {page.layout !== "contact" ? (
+        <section className={`hub-page-hero hub-shared-page-hero ${pageKey === "workstations" ? "hub-workstation-page-hero" : ""}`}>
         <div className="site-container grid items-center gap-8 py-10 md:grid-cols-[0.92fr_1.08fr] md:py-14 lg:gap-16 lg:py-16">
           <div className="relative z-10 max-w-2xl">
             {pageKey !== "workstations" ? <h1 className="display-title gradient-text max-w-2xl">A place to work, learn and grow your beauty business</h1> : null}
@@ -303,7 +311,8 @@ export function HubPage({
             />
           </figure>
         </div>
-      </section>
+        </section>
+      ) : null}
 
       {page.layout === "pricing" ? <WorkstationContent page={page} /> : null}
       {page.layout === "faq" ? <FaqContent page={page} /> : null}
@@ -321,6 +330,636 @@ export function HubPage({
       {pageKey !== "workstations" && page.ctaLabel && page.ctaText ? (
         <PageCallToAction pageKey={pageKey} label={page.ctaLabel} text={page.ctaText} />
       ) : null}
+    </main>
+  );
+}
+
+
+
+const faqConversationItems = [
+  {
+    question: "Can I rent a workstation for one day?",
+    avatar: "/IMG-20261123-WA0575.jpg",
+    answer: "Yes. Daily, weekly and monthly arrangements are available, subject to space availability and the rental agreement. The current rates are R250 per day, R1,200 per week and R4,500 per month.",
+  },
+  {
+    question: "Do I need to have a registered business?",
+    avatar: "/IMG-20261123-WA4698.jpg",
+    answer: "You can enquire at any stage. We explain the requirements for working from our premises and can provide guidance on business formalisation as you prepare to operate independently.",
+  },
+  {
+    question: "Can I use my own business name?",
+    avatar: "/IMG-20261123-WA6292.jpg",
+    answer: "Yes. Independent professionals operate under their own business identities while following the Hub's shared standards for cleanliness, customer care, safety and professional conduct.",
+  },
+  {
+    question: "Are your courses accredited?",
+    avatar: "/IMG-20261123-WA8701.jpg",
+    answer: "Accreditation depends on the specific course and its provider. Ngebe Holdings is pursuing QCTO accreditation. We communicate the status of each programme before enrolment; not every workshop is an accredited qualification.",
+  },
+  {
+    question: "Does the Hub provide business funding?",
+    avatar: "/pexels-abraham-benjamin-2154693623-33351978.jpg",
+    answer: "We assist with funding readiness and relevant applications, including preparation of supporting information. Funding and approval are not guaranteed.",
+  },
+  {
+    question: "How do I book a service?",
+    avatar: "/pexels-mirrorimages-10897179.jpg",
+    answer: "Contact us with the service you need and your preferred date. We will assist with your enquiry and connect you with a suitable professional, subject to availability. Your enquiry does not automatically confirm a booking.",
+  },
+];
+
+function FaqConversationPageContent() {
+  return (
+    <main id="main-content" className="hub-faq-conversation-page">
+      <div className="hub-faq-conversation-shell">
+        <header className="hub-faq-conversation-header">
+          <p className="hub-faq-conversation-eyebrow">THE HUB · ANSWERS</p>
+          <h1>Frequently asked questions</h1>
+          <p>Questions visitors ask us, answered by the Hair &amp; Beauty Hub team.</p>
+        </header>
+
+        <section className="hub-faq-conversation-thread" aria-label="Visitor questions and Hair and Beauty Hub answers">
+          {faqConversationItems.map((item, index) => (
+            <article className="hub-faq-conversation-pair" key={item.question}>
+              <div className="hub-faq-visitor-message">
+                <div className="hub-faq-message-label">
+                  <img className="hub-faq-visitor-avatar" src={item.avatar} alt="" aria-hidden="true" />
+                  <span>Visitor {String(index + 1).padStart(2, "0")}</span>
+                  <span className="hub-faq-message-index">QUESTION {String(index + 1).padStart(2, "0")}</span>
+                </div>
+                <p>{item.question}</p>
+              </div>
+
+              <div className="hub-faq-hub-message">
+                <div className="hub-faq-message-label">
+                  <img src="/logo.jpg" alt="" aria-hidden="true" />
+                  <span>Hair &amp; Beauty Hub</span>
+                  <span className="hub-faq-official-label">OFFICIAL ANSWER</span>
+                </div>
+                <p>{item.answer}</p>
+              </div>
+            </article>
+          ))}
+        </section>
+
+        <footer className="hub-faq-conversation-footer">
+          <p>Need an answer to something else?</p>
+          <Link to="/contact">Ask the Hub <ArrowRight aria-hidden="true" /></Link>
+        </footer>
+      </div>
+    </main>
+  );
+}
+
+const healthSafetyItems = [
+  {
+    id: "hazards",
+    title: "Workplace hazard assessments",
+    description: "Identify conditions that could cause injury or illness across workstations, wash areas, storage spaces, walkways and shared facilities. Assess risks such as wet floors, trailing electrical leads, sharp tools, hot equipment, poor ventilation and unsafe storage. Record findings, prioritise corrective actions and review the assessment when the workspace or its activities change.",
+  },
+  {
+    id: "hygiene",
+    title: "Hygiene and sanitation guidance",
+    description: "Establish clear routines for hand hygiene, cleaning and disinfecting work surfaces, reusable tools and shared equipment. Separate clean items from used items, follow product instructions and contact times, use appropriate protective measures, and maintain suitable facilities for handwashing and sanitation.",
+  },
+  {
+    id: "fire-equipment",
+    title: "Fire extinguishers and safety equipment",
+    description: "Review the provision, positioning, accessibility and visible condition of fire extinguishers and other relevant safety equipment. Ensure equipment is appropriate for the identified risks, clearly identified and not obstructed. Inspection, servicing and replacement should be handled by competent service providers in line with applicable requirements.",
+  },
+  {
+    id: "fire-exits",
+    title: "Fire safety and emergency exit signage",
+    description: "Make emergency routes and exits easy to identify and keep them clear of furniture, stock and equipment. Review the visibility and placement of fire and exit signage, communicate evacuation arrangements, and ensure staff know how to raise an alarm and where to assemble during an emergency.",
+  },
+  {
+    id: "ohs",
+    title: "Occupational Health and Safety (OHS) compliance guidance",
+    description: "Help the workplace understand relevant occupational health and safety responsibilities, identify areas requiring attention and organise practical follow-up actions. Guidance can support awareness and preparation, but it is not a substitute for legal advice, a formal inspection or a determination of compliance by the relevant authority.",
+  },
+  {
+    id: "documentation",
+    title: "Safety documentation and checklists",
+    description: "Organise practical records that help a workplace manage safety consistently. Depending on the site and its activities, these may include hazard and risk registers, cleaning schedules, equipment checks, incident records, emergency procedures, staff induction records and routine inspection checklists.",
+  },
+  {
+    id: "supply-installation",
+    title: "Supply and installation of safety equipment",
+    description: "Discuss the safety equipment appropriate to the workplace and arrange supply or installation where agreed. Equipment selection and installation should reflect the site assessment, manufacturer instructions and applicable standards. Any installation requiring specialist competence should be completed by a suitably qualified provider.",
+  },
+];
+
+function HealthSafetyPageContent() {
+  const [visibleItems, setVisibleItems] = useState<string[]>([]);
+  const [expandedItems, setExpandedItems] = useState<string[]>([]);
+
+  useEffect(() => {
+    const elements = document.querySelectorAll<HTMLElement>("[data-health-safety-item]");
+    if (!("IntersectionObserver" in window)) {
+      setVisibleItems(healthSafetyItems.map((item) => item.id));
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      const newlyVisible = entries
+        .filter((entry) => entry.isIntersecting)
+        .map((entry) => (entry.target as HTMLElement).dataset.healthSafetyItem)
+        .filter((id): id is string => Boolean(id));
+      if (newlyVisible.length) {
+        setVisibleItems((current) => Array.from(new Set([...current, ...newlyVisible])));
+      }
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    elements.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
+
+  function toggleItem(id: string) {
+    setExpandedItems((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
+  }
+
+  return (
+    <main id="main-content" className="hub-health-safety-page">
+      <div className="hub-health-safety-shell">
+        <header className="hub-health-safety-header">
+          <p className="hub-health-safety-eyebrow">A SAFER PLACE TO WORK</p>
+          <h1>Health &amp; Safety</h1>
+          <p>Explore the workplace safety and compliance support available through the Hub. Each area opens to explain what it covers and how it contributes to a safer, more professional salon environment.</p>
+          <div className="hub-health-safety-header-meta"><span>07 focus areas</span><span>Workplace guidance</span><span>Hair &amp; beauty environments</span></div>
+        </header>
+
+        <div className="hub-health-safety-list" aria-label="Health and safety compliance topics">
+          {healthSafetyItems.map((item, index) => {
+            const expanded = expandedItems.includes(item.id);
+            const visible = visibleItems.includes(item.id);
+            return (
+              <article
+                key={item.id}
+                data-health-safety-item={item.id}
+                className={`hub-health-safety-item ${visible ? "is-visible" : ""} ${expanded ? "is-expanded" : ""}`}
+                style={{ transitionDelay: visible ? `${Math.min(index, 5) * 70}ms` : "0ms" }}
+              >
+                <span className="hub-health-safety-check" aria-hidden="true"><Check /></span>
+                <div className="hub-health-safety-item-content">
+                  <button
+                    type="button"
+                    className="hub-health-safety-trigger"
+                    aria-expanded={expanded}
+                    aria-controls={`health-safety-detail-${item.id}`}
+                    onClick={() => toggleItem(item.id)}
+                  >
+                    <span>{item.title}</span>
+                    <span className="hub-health-safety-toggle" aria-hidden="true">{expanded ? "−" : "+"}</span>
+                  </button>
+                  <div id={`health-safety-detail-${item.id}`} className="hub-health-safety-detail" hidden={!expanded}>
+                    <p>{item.description}</p>
+                  </div>
+                </div>
+                <span className="hub-health-safety-index">{String(index + 1).padStart(2, "0")}</span>
+              </article>
+            );
+          })}
+        </div>
+
+        <section className="hub-health-safety-note">
+          <ShieldCheck aria-hidden="true" />
+          <div><h2>Guidance that supports safer practice</h2><p>Support is tailored to the workplace and the services being carried out. Information on this page describes the areas covered; it does not certify a premises as compliant or replace assessments and approvals required from competent professionals or authorities.</p></div>
+        </section>
+
+        <div className="hub-health-safety-cta">
+          <div><p className="hub-health-safety-eyebrow">NEED SUPPORT?</p><h2>Let’s review your workplace needs.</h2><p>Tell us about your premises or the safety support you are looking for.</p></div>
+          <Link to="/contact" search={{ type: "health_safety" }}>Enquire about health &amp; safety <ArrowRight aria-hidden="true" /></Link>
+        </div>
+      </div>
+    </main>
+  );
+}
+
+const partnershipSections = [
+  { id: "overview", label: "Partnership overview" },
+  { id: "why-partner", label: "Why partner with the Hub" },
+  { id: "who-can-partner", label: "Who can partner" },
+  { id: "collaboration", label: "Ways to collaborate" },
+  { id: "working-together", label: "Working together" },
+  { id: "outcomes", label: "Outcomes and measurement" },
+  { id: "next-steps", label: "Start a conversation" },
+];
+
+function PartnershipsPageContent() {
+  return (
+    <main id="main-content" className="hub-partnerships-page">
+      <div className="hub-partnerships-shell">
+        <aside className="hub-partnerships-sidebar" aria-label="Partnership guide navigation">
+          <Link to="/partnerships" className="hub-partnerships-sidebar-brand">Partnership guide</Link>
+          <p className="hub-partnerships-sidebar-label">ON THIS PAGE</p>
+          <nav>
+            {partnershipSections.map((section, index) => (
+              <a key={section.id} href={`#${section.id}`} className={index === 0 ? "is-current" : ""}>
+                <span>{String(index + 1).padStart(2, "0")}</span>{section.label}
+              </a>
+            ))}
+          </nav>
+          <div className="hub-partnerships-sidebar-note">
+            <span>Hair & Beauty Creative Hub</span>
+            <p>Skills, enterprise and opportunity — built through collaboration.</p>
+            <Link to="/contact" search={{ type: "partnership" }}>Contact the Hub <ArrowUpRight aria-hidden="true" /></Link>
+          </div>
+        </aside>
+
+        <article className="hub-partnerships-article">
+          <div className="hub-partnerships-breadcrumb"><Link to="/">Home</Link><span>/</span><span>Partnerships</span></div>
+          <header className="hub-partnerships-header" id="overview">
+            <p className="hub-partnerships-eyebrow">PARTNER WITH US · COLLABORATION GUIDE</p>
+            <h1>Build opportunity together.</h1>
+            <p className="hub-partnerships-lead">A practical guide for organisations and individuals who want to contribute to skills development, professional growth and enterprise in the hair and beauty industry.</p>
+            <div className="hub-partnerships-meta"><span>Hair & Beauty Creative Hub</span><span>Partnership information</span><span>East London, Eastern Cape</span></div>
+          </header>
+
+          <section className="hub-partnerships-section" id="why-partner">
+            <h2>Why partner with the Hub</h2>
+            <p>Hair & Beauty Creative Hub is a shared salon and business development facility operated by Ngebe Holdings (Pty) Ltd in Belgravia, East London. It brings independent hair and beauty professionals into a professional working environment where they can serve clients, strengthen their practice and access practical business support.</p>
+            <p>Partnerships help connect this working environment to wider industry knowledge, products, training, equipment and market opportunities. The aim is to create useful links between practitioners and the organisations that can help them develop sustainable businesses and stronger careers.</p>
+            <div className="hub-partnerships-callout"><strong>Our shared focus</strong><p>Practical skills. Professional standards. Enterprise development. Meaningful access to the wider industry.</p></div>
+          </section>
+
+          <section className="hub-partnerships-section" id="who-can-partner">
+            <h2>Who can partner</h2>
+            <p>We welcome conversations with organisations and individuals whose experience, resources or networks can contribute to the Hub’s objectives.</p>
+            <div className="hub-partnerships-topic-grid">
+              <div><span>01</span><h3>Training institutions</h3><p>Learning providers interested in practical training, workshops, skills development, workplace exposure or pathways into further learning.</p></div>
+              <div><span>02</span><h3>Beauty and product brands</h3><p>Haircare, skincare, cosmetics, tools and equipment brands interested in product education, demonstrations, responsible product use and professional engagement.</p></div>
+              <div><span>03</span><h3>Businesses</h3><p>Companies and service providers able to contribute expertise, equipment, business services, mentorship, events or access to commercial networks.</p></div>
+              <div><span>04</span><h3>Development agencies</h3><p>Public, private and non-profit development organisations focused on enterprise support, skills development, employment pathways and local economic participation.</p></div>
+            </div>
+          </section>
+
+          <section className="hub-partnerships-section" id="collaboration">
+            <h2>Ways to collaborate</h2>
+            <p>Collaboration can take different forms depending on the partner’s objectives, the needs of practitioners and the resources available. The examples below are starting points for discussion rather than a fixed programme or a promise of availability.</p>
+            <div className="hub-partnerships-subsection"><h3>Practical learning and workplace exposure</h3><p>Support demonstrations, workshops, masterclasses and supervised opportunities for practitioners to observe techniques, practise relevant skills and understand professional expectations in a working environment.</p></div>
+            <div className="hub-partnerships-subsection"><h3>Product demonstrations and industry knowledge</h3><p>Introduce products, tools, equipment and techniques through educational sessions. Demonstrations can help professionals understand product application, care, suitability and safe working practices.</p></div>
+            <div className="hub-partnerships-subsection"><h3>Mentorship and enterprise support</h3><p>Share specialist knowledge in areas such as business planning, service pricing, financial management, customer relationships, brand development and business operations.</p></div>
+            <div className="hub-partnerships-subsection"><h3>Equipment and resource support</h3><p>Explore contributions or access arrangements for relevant equipment, tools, learning materials and other resources that strengthen the practical learning and working environment.</p></div>
+            <div className="hub-partnerships-subsection"><h3>Events and market access</h3><p>Explore exhibitions, pop-up markets, industry discussions, networking events, referrals and other suitable opportunities that help practitioners present their work and reach new audiences.</p></div>
+            <div className="hub-partnerships-subsection"><h3>Cross-industry collaboration</h3><p>Connect hair and beauty professionals with adjacent creative sectors such as fashion, photography, theatre and entertainment, including suitable event styling and creative projects.</p></div>
+          </section>
+
+          <section className="hub-partnerships-section" id="working-together">
+            <h2>Working together</h2>
+            <p>Strong partnerships begin with a shared purpose and a clear understanding of what each party can contribute. Before an activity begins, the Hub and prospective partner should discuss and agree on:</p>
+            <ul className="hub-partnerships-checklist">
+              <li><strong>Purpose:</strong> the need or opportunity the collaboration is intended to address.</li>
+              <li><strong>Contributions:</strong> the people, expertise, products, equipment, funding or other resources each party may provide.</li>
+              <li><strong>Responsibilities:</strong> who will coordinate, deliver, supervise and communicate each part of the activity.</li>
+              <li><strong>Practical arrangements:</strong> timing, venue, participant requirements, materials, safety considerations and any costs.</li>
+              <li><strong>Communication:</strong> how updates, decisions, changes and feedback will be shared.</li>
+              <li><strong>Evidence and review:</strong> what information will be collected to understand whether the activity achieved its purpose.</li>
+            </ul>
+            <p>Specific terms should be documented and confirmed by the relevant parties before a partnership activity, placement, donation or other commitment proceeds.</p>
+          </section>
+
+          <section className="hub-partnerships-section" id="outcomes">
+            <h2>Outcomes and measurement</h2>
+            <p>Partnership activity should create value that can be described and reviewed. Depending on the collaboration, useful measures may include:</p>
+            <ul>
+              <li>Number of practitioners or learners who participate.</li>
+              <li>Training sessions, demonstrations or mentorship activities delivered.</li>
+              <li>Skills or knowledge gained, captured through feedback or practical reflection.</li>
+              <li>Workplace exposure, referrals or market opportunities facilitated.</li>
+              <li>Resources, equipment or business support made accessible.</li>
+              <li>Follow-up actions agreed and completed by each party.</li>
+            </ul>
+            <p>Measures should be appropriate to the activity and agreed in advance. The Hub does not represent prospective placements, referrals, funding, commercial results or other opportunities as guaranteed outcomes.</p>
+          </section>
+
+          <section className="hub-partnerships-section" id="next-steps">
+            <h2>Start a partnership conversation</h2>
+            <p>If you have an idea, programme, product, service or network that could contribute to skills development or enterprise growth, we invite you to outline it to the Hub.</p>
+            <div className="hub-partnerships-next-card">
+              <div><p className="hub-partnerships-eyebrow">LET’S EXPLORE THE FIT</p><h3>Tell us what you have in mind.</h3><p>Share a short outline of your organisation, the collaboration you are proposing, what you could contribute and the outcomes you hope to support.</p></div>
+              <Link to="/contact" search={{ type: "partnership" }}>Discuss a partnership <ArrowRight aria-hidden="true" /></Link>
+            </div>
+            <div className="hub-partnerships-contact-links"><a href="mailto:info@cseh.co.za">info@cseh.co.za</a><a href="tel:+27825476265">082 547 6265</a><span>66 Belgravia Crescent, Belgravia, East London, Eastern Cape</span></div>
+          </section>
+
+          <footer className="hub-partnerships-article-footer">
+            <p>Related information</p>
+            <div><Link to="/training">Training & skills development <ArrowUpRight aria-hidden="true" /></Link><Link to="/business-support">Business support <ArrowUpRight aria-hidden="true" /></Link><Link to="/mentorship">Mentorship and market access <ArrowUpRight aria-hidden="true" /></Link><Link to="/branding">Branding and content creation <ArrowUpRight aria-hidden="true" /></Link></div>
+          </footer>
+        </article>
+      </div>
+    </main>
+  );
+}
+
+function MentorshipFunnelPageContent() {
+  const [step, setStep] = useState(0);
+  const [firstName, setFirstName] = useState("");
+  const [surname, setSurname] = useState("");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [businessName, setBusinessName] = useState("");
+  const [mentorshipGoal, setMentorshipGoal] = useState("");
+  const [privacyAcknowledged, setPrivacyAcknowledged] = useState(false);
+  const [startedAt] = useState(() => Date.now());
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState(false);
+  const totalSteps = 7;
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError("");
+    if (step < totalSteps - 1) {
+      const field = document.getElementById("mentorship-current-field") as HTMLInputElement | HTMLTextAreaElement | null;
+      if (field && !field.checkValidity()) { field.reportValidity(); return; }
+      setStep((current) => Math.min(totalSteps - 1, current + 1));
+      return;
+    }
+    if (!privacyAcknowledged) { setError("Please confirm that we may use your details to respond."); return; }
+    try {
+      if (typeof crypto === "undefined" || typeof crypto.randomUUID !== "function") {
+        throw new Error("This browser cannot securely submit the form. Please contact the Hub directly.");
+      }
+      const submission = {
+        enquiry_type: "mentorship_market_access" as const,
+        full_name: firstName.trim() + " " + surname.trim(),
+        phone: phone.trim(),
+        email: email.trim(),
+        business_name: businessName.trim(),
+        service_category: "",
+        preferred_date: "",
+        rental_period: "",
+        experience: "",
+        organisation_name: "",
+        message: mentorshipGoal.trim(),
+        metadata: { first_name: firstName.trim(), surname: surname.trim(), mentorship_interest: mentorshipGoal.trim() },
+        privacy_acknowledged: true as const,
+        website: "",
+        submitted_at: startedAt,
+        idempotency_key: crypto.randomUUID(),
+      };
+      const parsed = enquirySubmissionSchema.safeParse(submission);
+      if (!parsed.success) { setError(parsed.error.issues[0]?.message ?? "Please check your details and try again."); return; }
+      setSubmitting(true);
+      const result = await submitPublicEnquiryFn({ data: parsed.data });
+      if (!result.success) throw new Error("Your enquiry could not be saved. Please try again.");
+      setSuccess(true);
+    } catch (submitError) {
+      setError(submitError instanceof Error ? submitError.message : "Your enquiry could not be sent. Please try again or contact the Hub directly.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  const stepCopy = [
+    { title: "What is your first name?" },
+    { title: "What is your surname?" },
+    { title: "What is your phone number?" },
+    { title: "What is your email address?" },
+    { title: "What is your business called?" },
+    { title: "What would you like mentorship with?" },
+    { title: "May we use your details to respond to your enquiry?" },
+  ];
+
+  return (
+    <main id="main-content" className="hub-mentorship-page">
+      <section className="hub-mentorship-card" aria-label="Mentorship enquiry">
+        <form className="hub-mentorship-form" onSubmit={handleSubmit}>
+          <div className="hub-mentorship-question" aria-live="polite">
+            <h1>{stepCopy[step].title}</h1>
+            {step === 0 ? <input id="mentorship-current-field" autoFocus required minLength={2} maxLength={80} autoComplete="given-name" aria-label="First name" value={firstName} onChange={(event) => setFirstName(event.target.value)} placeholder="First name" className="hub-mentorship-input" /> : null}
+            {step === 1 ? <input id="mentorship-current-field" autoFocus required minLength={2} maxLength={80} autoComplete="family-name" aria-label="Surname" value={surname} onChange={(event) => setSurname(event.target.value)} placeholder="Surname" className="hub-mentorship-input" /> : null}
+            {step === 2 ? <input id="mentorship-current-field" autoFocus required type="tel" inputMode="tel" minLength={7} maxLength={40} autoComplete="tel" aria-label="Phone number" value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="Phone number" className="hub-mentorship-input" /> : null}
+            {step === 3 ? <input id="mentorship-current-field" autoFocus required type="email" maxLength={254} autoComplete="email" aria-label="Email address" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="Email address" className="hub-mentorship-input" /> : null}
+            {step === 4 ? <input id="mentorship-current-field" autoFocus maxLength={160} autoComplete="organization" aria-label="Business name (optional)" value={businessName} onChange={(event) => setBusinessName(event.target.value)} placeholder="Business name (optional)" className="hub-mentorship-input" /> : null}
+            {step === 5 ? <textarea id="mentorship-current-field" autoFocus required minLength={10} maxLength={3000} rows={4} aria-label="Mentorship goals" value={mentorshipGoal} onChange={(event) => setMentorshipGoal(event.target.value)} placeholder="Your mentorship goals" className="hub-mentorship-input hub-mentorship-textarea" /> : null}
+            {step === 6 ? <input type="checkbox" checked={privacyAcknowledged} onChange={(event) => setPrivacyAcknowledged(event.target.checked)} aria-label="I agree that my details may be used to respond to my enquiry" className="hub-mentorship-checkbox" /> : null}
+          </div>
+          {error ? <p className="hub-mentorship-error" role="alert">{error}</p> : null}
+          <div className="hub-mentorship-actions">
+            <button type="submit" className="hub-mentorship-next" disabled={submitting || (step === 6 && !privacyAcknowledged)}>
+              {submitting ? "Sending..." : step === 6 ? "Submit" : "Next"}<ArrowRight aria-hidden="true" />
+            </button>
+          </div>
+        </form>
+      </section>
+      {success ? <div className="hub-mentorship-success-backdrop"><section className="hub-mentorship-success" role="dialog" aria-modal="true" aria-labelledby="mentorship-success-title">
+        <h2 id="mentorship-success-title">Thank you, {firstName.trim()}.</h2>
+        <p>Your enquiry has been received. We will get back to you.</p>
+      </section></div> : null}
+    </main>
+  );
+}
+
+const businessSupportCourses = [
+  {
+    title: "Business Registration Guidance",
+    duration: "1 week",
+    description: "Understand the steps involved in formalising a small beauty business. Explore business structures, registration information, the details to prepare before applying and where to find the relevant official guidance. The Hub provides practical guidance; registration decisions and approvals remain with the relevant authorities.",
+  },
+  {
+    title: "Salon Health & Safety",
+    duration: "2 weeks",
+    description: "Build safer everyday salon routines through hygiene, sanitation, hazard awareness and responsible use of equipment and products. Learn how to identify common workplace risks, maintain a clean workstation and understand the role of safety checklists and emergency procedures.",
+  },
+  {
+    title: "Basic Financial Management",
+    duration: "2 weeks",
+    description: "Learn the fundamentals of managing money in a small service business. Work through income and expense tracking, simple cash-flow awareness, separating business and personal transactions, keeping useful records and reviewing whether the business is operating sustainably.",
+  },
+  {
+    title: "Service Pricing",
+    duration: "1 week",
+    description: "Develop a more informed approach to pricing hair and beauty services. Identify direct product costs, time, overheads and the value of your skill, then use these factors to build clear prices and review whether each service contributes appropriately to the business.",
+  },
+  {
+    title: "Creating a Business Profile",
+    duration: "1 week",
+    description: "Prepare a clear, professional profile that explains who you are, what services you offer and how customers can contact you. Organise your business information, describe your strengths and present your work in a way that can be shared with clients, suppliers and potential partners.",
+  },
+  {
+    title: "Developing a Business Plan",
+    duration: "2 weeks",
+    description: "Turn your business idea or current operation into a practical plan. Define your services and customers, review your market, set realistic goals, outline day-to-day operations and identify the resources and financial information needed to move forward.",
+  },
+  {
+    title: "Marketing Your Beauty Business",
+    duration: "2 weeks",
+    description: "Explore practical ways to attract and retain customers. Clarify your target audience and business message, choose suitable promotional channels, plan simple marketing activity and understand how consistent communication and customer relationships support business growth.",
+  },
+  {
+    title: "Funding-Readiness Documentation",
+    duration: "2 weeks",
+    description: "Understand the records and supporting documents commonly requested when preparing for a funding application. Organise business information, financial records, a business plan and supporting evidence, and learn how to check that information is clear and consistent. This course does not guarantee funding or approval.",
+  },
+];
+
+const brandingSlides = [
+  {
+    image: "/images/carousel/pexels-abraham-benjamin-2154693623-33351978.jpg",
+    alt: "Beauty professional creating a polished client look",
+    category: "Brand foundations",
+    title: "Build a brand people recognise.",
+    description: "A memorable beauty brand starts with a clear point of view. Define what your business stands for, who it serves and the experience clients should expect every time.",
+  },
+  {
+    image: "/images/carousel/pexels-mirrorimages-10897179.jpg",
+    alt: "Beauty and hair styling detail",
+    category: "Visual identity",
+    title: "Make every detail feel consistent.",
+    description: "Bring your colours, typography, imagery and tone together so your business looks and feels recognisable across your salon, promotions and digital channels.",
+  },
+  {
+    image: "/images/carousel/pexels-mk_photoz-2149411980-33371306.jpg",
+    alt: "Beauty practitioner working on a client's style",
+    category: "Brand positioning",
+    title: "Show what makes your work distinct.",
+    description: "Communicate the services you specialise in, the clients you work best with and the qualities that set your approach apart in a competitive beauty market.",
+  },
+  {
+    image: "/images/carousel/pexels-oye-2152098681-33170458.jpg",
+    alt: "Hair and beauty creative work in progress",
+    category: "Brand photography",
+    title: "Let your work tell the story.",
+    description: "Use thoughtful, well-lit photographs to show your services, process and results. A considered image library gives your website and social pages a stronger visual foundation.",
+  },
+  {
+    image: "/images/carousel/pexels-savage-photography-155346698-30448810.jpg",
+    alt: "Beauty service presented as a finished look",
+    category: "Content direction",
+    title: "Create content with a clear purpose.",
+    description: "Plan content around the questions clients ask, the services you want to grow and the proof that builds trust. Consistency matters more than posting without a plan.",
+  },
+  {
+    image: "/IMG-20261123-WA4698.jpg",
+    alt: "Hair and beauty branding and creative presentation",
+    category: "Business profile",
+    title: "Introduce your business professionally.",
+    description: "A concise business profile explains who you are, what you offer and how to enquire. Keep your key information accurate and make it easy for customers and partners to take the next step.",
+  },
+  {
+    image: "/IMG-20261123-WA0575.jpg",
+    alt: "Beauty business environment and professional presentation",
+    category: "Customer experience",
+    title: "Make the experience part of the brand.",
+    description: "Your brand is also shaped by the way customers are welcomed, consulted and cared for. Clear service information and reliable communication help turn first visits into lasting relationships.",
+  },
+  {
+    image: "/IMG-20261123-WA6292.jpg",
+    alt: "Salon workspace with professional beauty equipment",
+    category: "Brand environment",
+    title: "Carry your identity into the salon.",
+    description: "A clean, considered workspace reinforces the standard behind your services. Keep the environment, service presentation and customer touchpoints aligned with the promise your brand makes.",
+  },
+  {
+    image: "/IMG-20261123-WA8701.jpg",
+    alt: "Hair and beauty creative detail",
+    category: "Digital presence",
+    title: "Make it easy to find and contact you.",
+    description: "Keep your business name, service list, location and contact details consistent across platforms. A complete profile reduces uncertainty and helps interested customers reach you.",
+  },
+  {
+    image: "/Hair%20%26%20Beauty%20Purple%20Gold%20Collection-1.png",
+    alt: "Hair and Beauty Creative Hub visual identity artwork",
+    category: "Brand growth",
+    title: "Grow a brand that can grow with you.",
+    description: "As your services and ambitions develop, review your message and visuals without losing the qualities clients already trust. Strong branding gives your business a coherent base for future opportunities.",
+  },
+];
+
+function BrandingCarouselPageContent() {
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motionPreference.matches) return;
+
+    const timer = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % brandingSlides.length);
+    }, 3800);
+
+    return () => window.clearInterval(timer);
+  }, []);
+
+  return (
+    <main id="main-content" className="hub-branding-page">
+      <section
+        className="hub-branding-carousel"
+        aria-label="Branding ideas and creative support"
+        aria-roledescription="carousel"
+      >
+        {brandingSlides.map((slide, index) => (
+          <article
+            key={slide.image}
+            className={`hub-branding-slide ${index === activeSlide ? "is-active" : ""}`}
+            aria-hidden={index !== activeSlide}
+          >
+            <img
+              className="hub-branding-slide-image"
+              src={slide.image}
+              alt={slide.alt}
+              fetchPriority={index === 0 ? "high" : undefined}
+              loading={index === 0 ? "eager" : "lazy"}
+            />
+          </article>
+        ))}
+
+        <div className="hub-branding-shade" aria-hidden="true" />
+        <div className="hub-branding-card" key={activeSlide}>
+          <p className="hub-branding-card-kicker">
+            <span>{brandingSlides[activeSlide].category}</span>
+            <span className="hub-branding-card-count">{String(activeSlide + 1).padStart(2, "0")} / {String(brandingSlides.length).padStart(2, "0")}</span>
+          </p>
+          <h1>{brandingSlides[activeSlide].title}</h1>
+          <p className="hub-branding-card-description">{brandingSlides[activeSlide].description}</p>
+          <Link to="/contact" search={{ type: "branding_content" }} className="hub-branding-card-link">
+            Discuss your brand <ArrowUpRight aria-hidden="true" />
+          </Link>
+        </div>
+
+        <div className="hub-branding-progress" aria-hidden="true">
+          {brandingSlides.map((slide, index) => (
+            <span key={slide.image} className={index === activeSlide ? "is-active" : ""} />
+          ))}
+        </div>
+      </section>
+    </main>
+  );
+}
+
+function BusinessSupportPageContent() {
+  return (
+    <main id="main-content" className="hub-business-support-page">
+      <section className="site-container py-10 sm:py-12 md:py-16" aria-labelledby="business-support-courses-title">
+        <div className="mb-8 max-w-2xl">
+          <h1 id="business-support-courses-title" className="text-3xl font-semibold tracking-tight md:text-4xl">Practical business skills, one step at a time.</h1>
+          <p className="mt-3 leading-7 text-muted-foreground">Each course focuses on a useful part of running a small salon or beauty business. Select a card to expand the lesson overview.</p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {businessSupportCourses.map((course, index) => (
+            <details key={course.title} className="group min-w-0 rounded-2xl border border-border bg-white p-4 shadow-sm transition-shadow open:shadow-md sm:p-5 md:p-6">
+              <summary className="flex cursor-pointer list-none items-start justify-between gap-4 [&::-webkit-details-marker]:hidden">
+                <span className="flex min-w-0 gap-4">
+                  <span className="mt-0.5 text-sm font-semibold tabular-nums text-primary">0{index + 1}</span>
+                  <span className="min-w-0">
+                    <span className="block text-lg font-semibold leading-snug">{course.title}</span>
+                    <span className="mt-2 block text-sm text-muted-foreground">Course duration: {course.duration}</span>
+                  </span>
+                </span>
+                <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-secondary text-primary transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <div className="ml-8 mt-5 border-t border-border pt-4">
+                <p className="text-sm leading-7 text-muted-foreground">{course.description}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+
+        <p className="mt-8 text-sm leading-6 text-muted-foreground">
+          Durations are indicative course estimates. Actual delivery, session schedules and support depend on demand and facilitator availability. Contact the Hub to enquire about upcoming classes.
+        </p>
+      </section>
     </main>
   );
 }
