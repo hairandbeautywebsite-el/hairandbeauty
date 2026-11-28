@@ -2582,3 +2582,256 @@ footer.bg-hub-footer::before {
 @media (prefers-reduced-motion: reduce) {
   .hub-partnerships-sidebar nav a { transition: none; }
 }
+
+
+/* Custom scrollbars for the Partnerships documentation surface. */
+.hub-partnerships-page,
+.hub-partnerships-sidebar,
+.hub-partnerships-article {
+  scrollbar-width: thin;
+  scrollbar-color: #bca9c7 #f1edf3;
+}
+.hub-partnerships-page::-webkit-scrollbar,
+.hub-partnerships-sidebar::-webkit-scrollbar,
+.hub-partnerships-article::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+.hub-partnerships-page::-webkit-scrollbar-track,
+.hub-partnerships-sidebar::-webkit-scrollbar-track,
+.hub-partnerships-article::-webkit-scrollbar-track {
+  background: #f1edf3;
+  border-radius: 999px;
+}
+.hub-partnerships-page::-webkit-scrollbar-thumb,
+.hub-partnerships-sidebar::-webkit-scrollbar-thumb,
+.hub-partnerships-article::-webkit-scrollbar-thumb {
+  background: #bca9c7;
+  border: 2px solid #f1edf3;
+  border-radius: 999px;
+}
+.hub-partnerships-page::-webkit-scrollbar-thumb:hover,
+.hub-partnerships-sidebar::-webkit-scrollbar-thumb:hover,
+.hub-partnerships-article::-webkit-scrollbar-thumb:hover {
+  background: #8f70a0;
+}
+
+/* Scroll-revealed, expandable Health & Safety checklist. */
+.hub-health-safety-page {
+  min-height: calc(100svh - 4.75rem);
+  background: #faf9fb;
+  color: #302637;
+}
+.hub-health-safety-shell {
+  width: min(100% - 3rem, 75rem);
+  margin-inline: auto;
+  padding-block: clamp(3rem, 7vw, 6.5rem);
+}
+.hub-health-safety-header {
+  max-width: 54rem;
+  padding-bottom: 2.6rem;
+  border-bottom: 1px solid #e9e4ec;
+}
+.hub-health-safety-eyebrow {
+  color: #815393;
+  font-size: .68rem;
+  font-weight: 850;
+  letter-spacing: .16em;
+}
+.hub-health-safety-header h1 {
+  margin-top: .9rem;
+  color: #302637;
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 7vw, 5.7rem);
+  font-weight: 700;
+  letter-spacing: -.06em;
+  line-height: .98;
+}
+.hub-health-safety-header > p:not(.hub-health-safety-eyebrow) {
+  max-width: 46rem;
+  margin-top: 1.25rem;
+  color: #756b7b;
+  font-size: clamp(1rem, 1.7vw, 1.15rem);
+  line-height: 1.85;
+}
+.hub-health-safety-header-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem 1.4rem;
+  margin-top: 1.5rem;
+  color: #988e9d;
+  font-size: .73rem;
+}
+.hub-health-safety-header-meta span + span::before {
+  content: "•";
+  margin-right: 1.4rem;
+  color: #b8a9bf;
+}
+.hub-health-safety-list {
+  display: grid;
+  max-width: 64rem;
+  margin-top: 1.4rem;
+}
+.hub-health-safety-item {
+  display: grid;
+  grid-template-columns: 2.7rem minmax(0, 1fr) 2rem;
+  align-items: start;
+  gap: 1rem;
+  border-bottom: 1px solid #e9e4ec;
+  padding: 1.55rem .4rem 1.55rem 0;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 560ms ease, transform 560ms cubic-bezier(.2,.7,.2,1), background-color 180ms ease;
+}
+.hub-health-safety-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.hub-health-safety-check {
+  display: grid;
+  width: 2.35rem;
+  height: 2.35rem;
+  place-items: center;
+  border: 1px solid #bfe3ca;
+  border-radius: 50%;
+  background: #eaf7ee;
+  color: #218348;
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+.hub-health-safety-check svg { width: 1.15rem; height: 1.15rem; stroke-width: 2.8; }
+.hub-health-safety-item.is-expanded .hub-health-safety-check {
+  transform: scale(1.06);
+  background: #d9f0e1;
+}
+.hub-health-safety-item-content { min-width: 0; }
+.hub-health-safety-trigger {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: .25rem 0;
+  color: #3b3042;
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2vw, 1.28rem);
+  font-weight: 650;
+  line-height: 1.45;
+}
+.hub-health-safety-trigger:focus { outline: none; }
+.hub-health-safety-trigger:focus-visible {
+  outline: 2px solid #9b7cad;
+  outline-offset: 5px;
+  border-radius: 2px;
+}
+.hub-health-safety-toggle {
+  display: grid;
+  width: 1.8rem;
+  height: 1.8rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #e5dce9;
+  border-radius: 50%;
+  color: #79528d;
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1;
+}
+.hub-health-safety-detail { overflow: hidden; }
+.hub-health-safety-detail p {
+  max-width: 54rem;
+  padding: .7rem 2.8rem .25rem 0;
+  color: #766c7c;
+  font-size: .93rem;
+  line-height: 1.9;
+}
+.hub-health-safety-index {
+  padding-top: .65rem;
+  color: #b1a6b7;
+  font-size: .7rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.hub-health-safety-note {
+  display: flex;
+  max-width: 64rem;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  border: 1px solid #dcebe0;
+  background: #f1f8f3;
+  padding: 1.3rem 1.45rem;
+}
+.hub-health-safety-note > svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: 0 0 auto;
+  color: #328354;
+}
+.hub-health-safety-note h2 {
+  color: #355d43;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.hub-health-safety-note p {
+  margin-top: .35rem;
+  color: #617768;
+  font-size: .83rem;
+  line-height: 1.75;
+}
+.hub-health-safety-cta {
+  display: flex;
+  max-width: 64rem;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: 1.5rem;
+  background: #352640;
+  padding: clamp(1.4rem, 3vw, 2.1rem);
+  color: white;
+}
+.hub-health-safety-cta > div { max-width: 34rem; }
+.hub-health-safety-cta h2 {
+  margin-top: .55rem;
+  color: white;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 650;
+  line-height: 1.2;
+}
+.hub-health-safety-cta > div > p:last-child {
+  margin-top: .55rem;
+  color: #d4cbd9;
+  font-size: .87rem;
+  line-height: 1.7;
+}
+.hub-health-safety-cta .hub-health-safety-eyebrow { color: #d7bce5; }
+.hub-health-safety-cta > a {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: .55rem;
+  border-bottom: 1px solid #c6a8d8;
+  padding-bottom: .45rem;
+  color: white;
+  font-size: .82rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+.hub-health-safety-cta > a svg { width: 1rem; height: 1rem; }
+@media (max-width: 640px) {
+  .hub-health-safety-shell { width: min(100% - 1.5rem, 42rem); padding-block: 3rem; }
+  .hub-health-safety-item { grid-template-columns: 2.25rem minmax(0, 1fr); gap: .75rem; padding-block: 1.25rem; }
+  .hub-health-safety-check { width: 2rem; height: 2rem; }
+  .hub-health-safety-index { display: none; }
+  .hub-health-safety-detail p { padding-right: .2rem; }
+  .hub-health-safety-cta { align-items: flex-start; flex-direction: column; gap: 1.35rem; }
+  .hub-health-safety-header-meta { gap: .5rem .9rem; }
+  .hub-health-safety-header-meta span + span::before { margin-right: .9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hub-health-safety-item,
+  .hub-health-safety-check { transition: none; }
+  .hub-health-safety-item { opacity: 1; transform: none; }
+}
