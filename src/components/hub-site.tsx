@@ -287,7 +287,8 @@ export function HubPage({
   if (pageKey === "businessSupport") return <BusinessSupportPageContent />;
   if (pageKey === "creativeStudio") return <BrandingCarouselPageContent />;
   if (pageKey === "mentorship") return <MentorshipFunnelPageContent />;
-  if (["creativeStudio", "partnerships", "healthSafety", "faq"].includes(pageKey)) {
+  if (pageKey === "partnerships") return <PartnershipsPageContent />;
+  if (["creativeStudio", "healthSafety", "faq"].includes(pageKey)) {
     return <main id="main-content" className="hub-empty-page" aria-label="Page content" />;
   }
 
@@ -330,6 +331,123 @@ export function HubPage({
 }
 
 
+
+const partnershipSections = [
+  { id: "overview", label: "Partnership overview" },
+  { id: "why-partner", label: "Why partner with the Hub" },
+  { id: "who-can-partner", label: "Who can partner" },
+  { id: "collaboration", label: "Ways to collaborate" },
+  { id: "working-together", label: "Working together" },
+  { id: "outcomes", label: "Outcomes and measurement" },
+  { id: "next-steps", label: "Start a conversation" },
+];
+
+function PartnershipsPageContent() {
+  return (
+    <main id="main-content" className="hub-partnerships-page">
+      <div className="hub-partnerships-shell">
+        <aside className="hub-partnerships-sidebar" aria-label="Partnership guide navigation">
+          <Link to="/partnerships" className="hub-partnerships-sidebar-brand">Partnership guide</Link>
+          <p className="hub-partnerships-sidebar-label">ON THIS PAGE</p>
+          <nav>
+            {partnershipSections.map((section, index) => (
+              <a key={section.id} href={\`#\${section.id}\`} className={index === 0 ? "is-current" : ""}>
+                <span>{String(index + 1).padStart(2, "0")}</span>{section.label}
+              </a>
+            ))}
+          </nav>
+          <div className="hub-partnerships-sidebar-note">
+            <span>Hair & Beauty Creative Hub</span>
+            <p>Skills, enterprise and opportunity — built through collaboration.</p>
+            <Link to="/contact" search={{ type: "partnership" }}>Contact the Hub <ArrowUpRight aria-hidden="true" /></Link>
+          </div>
+        </aside>
+
+        <article className="hub-partnerships-article">
+          <div className="hub-partnerships-breadcrumb"><Link to="/">Home</Link><span>/</span><span>Partnerships</span></div>
+          <header className="hub-partnerships-header" id="overview">
+            <p className="hub-partnerships-eyebrow">PARTNER WITH US · COLLABORATION GUIDE</p>
+            <h1>Build opportunity together.</h1>
+            <p className="hub-partnerships-lead">A practical guide for organisations and individuals who want to contribute to skills development, professional growth and enterprise in the hair and beauty industry.</p>
+            <div className="hub-partnerships-meta"><span>Hair & Beauty Creative Hub</span><span>Partnership information</span><span>East London, Eastern Cape</span></div>
+          </header>
+
+          <section className="hub-partnerships-section" id="why-partner">
+            <h2>Why partner with the Hub</h2>
+            <p>Hair & Beauty Creative Hub is a shared salon and business development facility operated by Ngebe Holdings (Pty) Ltd in Belgravia, East London. It brings independent hair and beauty professionals into a professional working environment where they can serve clients, strengthen their practice and access practical business support.</p>
+            <p>Partnerships help connect this working environment to wider industry knowledge, products, training, equipment and market opportunities. The aim is to create useful links between practitioners and the organisations that can help them develop sustainable businesses and stronger careers.</p>
+            <div className="hub-partnerships-callout"><strong>Our shared focus</strong><p>Practical skills. Professional standards. Enterprise development. Meaningful access to the wider industry.</p></div>
+          </section>
+
+          <section className="hub-partnerships-section" id="who-can-partner">
+            <h2>Who can partner</h2>
+            <p>We welcome conversations with organisations and individuals whose experience, resources or networks can contribute to the Hub’s objectives.</p>
+            <div className="hub-partnerships-topic-grid">
+              <div><span>01</span><h3>Training institutions</h3><p>Learning providers interested in practical training, workshops, skills development, workplace exposure or pathways into further learning.</p></div>
+              <div><span>02</span><h3>Beauty and product brands</h3><p>Haircare, skincare, cosmetics, tools and equipment brands interested in product education, demonstrations, responsible product use and professional engagement.</p></div>
+              <div><span>03</span><h3>Businesses</h3><p>Companies and service providers able to contribute expertise, equipment, business services, mentorship, events or access to commercial networks.</p></div>
+              <div><span>04</span><h3>Development agencies</h3><p>Public, private and non-profit development organisations focused on enterprise support, skills development, employment pathways and local economic participation.</p></div>
+            </div>
+          </section>
+
+          <section className="hub-partnerships-section" id="collaboration">
+            <h2>Ways to collaborate</h2>
+            <p>Collaboration can take different forms depending on the partner’s objectives, the needs of practitioners and the resources available. The examples below are starting points for discussion rather than a fixed programme or a promise of availability.</p>
+            <div className="hub-partnerships-subsection"><h3>Practical learning and workplace exposure</h3><p>Support demonstrations, workshops, masterclasses and supervised opportunities for practitioners to observe techniques, practise relevant skills and understand professional expectations in a working environment.</p></div>
+            <div className="hub-partnerships-subsection"><h3>Product demonstrations and industry knowledge</h3><p>Introduce products, tools, equipment and techniques through educational sessions. Demonstrations can help professionals understand product application, care, suitability and safe working practices.</p></div>
+            <div className="hub-partnerships-subsection"><h3>Mentorship and enterprise support</h3><p>Share specialist knowledge in areas such as business planning, service pricing, financial management, customer relationships, brand development and business operations.</p></div>
+            <div className="hub-partnerships-subsection"><h3>Equipment and resource support</h3><p>Explore contributions or access arrangements for relevant equipment, tools, learning materials and other resources that strengthen the practical learning and working environment.</p></div>
+            <div className="hub-partnerships-subsection"><h3>Events and market access</h3><p>Explore exhibitions, pop-up markets, industry discussions, networking events, referrals and other suitable opportunities that help practitioners present their work and reach new audiences.</p></div>
+            <div className="hub-partnerships-subsection"><h3>Cross-industry collaboration</h3><p>Connect hair and beauty professionals with adjacent creative sectors such as fashion, photography, theatre and entertainment, including suitable event styling and creative projects.</p></div>
+          </section>
+
+          <section className="hub-partnerships-section" id="working-together">
+            <h2>Working together</h2>
+            <p>Strong partnerships begin with a shared purpose and a clear understanding of what each party can contribute. Before an activity begins, the Hub and prospective partner should discuss and agree on:</p>
+            <ul className="hub-partnerships-checklist">
+              <li><strong>Purpose:</strong> the need or opportunity the collaboration is intended to address.</li>
+              <li><strong>Contributions:</strong> the people, expertise, products, equipment, funding or other resources each party may provide.</li>
+              <li><strong>Responsibilities:</strong> who will coordinate, deliver, supervise and communicate each part of the activity.</li>
+              <li><strong>Practical arrangements:</strong> timing, venue, participant requirements, materials, safety considerations and any costs.</li>
+              <li><strong>Communication:</strong> how updates, decisions, changes and feedback will be shared.</li>
+              <li><strong>Evidence and review:</strong> what information will be collected to understand whether the activity achieved its purpose.</li>
+            </ul>
+            <p>Specific terms should be documented and confirmed by the relevant parties before a partnership activity, placement, donation or other commitment proceeds.</p>
+          </section>
+
+          <section className="hub-partnerships-section" id="outcomes">
+            <h2>Outcomes and measurement</h2>
+            <p>Partnership activity should create value that can be described and reviewed. Depending on the collaboration, useful measures may include:</p>
+            <ul>
+              <li>Number of practitioners or learners who participate.</li>
+              <li>Training sessions, demonstrations or mentorship activities delivered.</li>
+              <li>Skills or knowledge gained, captured through feedback or practical reflection.</li>
+              <li>Workplace exposure, referrals or market opportunities facilitated.</li>
+              <li>Resources, equipment or business support made accessible.</li>
+              <li>Follow-up actions agreed and completed by each party.</li>
+            </ul>
+            <p>Measures should be appropriate to the activity and agreed in advance. The Hub does not represent prospective placements, referrals, funding, commercial results or other opportunities as guaranteed outcomes.</p>
+          </section>
+
+          <section className="hub-partnerships-section" id="next-steps">
+            <h2>Start a partnership conversation</h2>
+            <p>If you have an idea, programme, product, service or network that could contribute to skills development or enterprise growth, we invite you to outline it to the Hub.</p>
+            <div className="hub-partnerships-next-card">
+              <div><p className="hub-partnerships-eyebrow">LET’S EXPLORE THE FIT</p><h3>Tell us what you have in mind.</h3><p>Share a short outline of your organisation, the collaboration you are proposing, what you could contribute and the outcomes you hope to support.</p></div>
+              <Link to="/contact" search={{ type: "partnership" }}>Discuss a partnership <ArrowRight aria-hidden="true" /></Link>
+            </div>
+            <div className="hub-partnerships-contact-links"><a href="mailto:info@cseh.co.za">info@cseh.co.za</a><a href="tel:+27825476265">082 547 6265</a><span>66 Belgravia Crescent, Belgravia, East London, Eastern Cape</span></div>
+          </section>
+
+          <footer className="hub-partnerships-article-footer">
+            <p>Related information</p>
+            <div><Link to="/training">Training & skills development <ArrowUpRight aria-hidden="true" /></Link><Link to="/business-support">Business support <ArrowUpRight aria-hidden="true" /></Link><Link to="/mentorship">Mentorship and market access <ArrowUpRight aria-hidden="true" /></Link><Link to="/branding">Branding and content creation <ArrowUpRight aria-hidden="true" /></Link></div>
+          </footer>
+        </article>
+      </div>
+    </main>
+  );
+}
 
 function MentorshipFunnelPageContent() {
   const [step, setStep] = useState(0);
