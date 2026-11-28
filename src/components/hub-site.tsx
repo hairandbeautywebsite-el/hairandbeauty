@@ -296,7 +296,8 @@ export function HubPage({
 
   return (
     <main id="main-content">
-      <section className={`hub-page-hero hub-shared-page-hero ${pageKey === "workstations" ? "hub-workstation-page-hero" : ""}`}>
+      {page.layout !== "contact" ? (
+        <section className={`hub-page-hero hub-shared-page-hero ${pageKey === "workstations" ? "hub-workstation-page-hero" : ""}`}>
         <div className="site-container grid items-center gap-8 py-10 md:grid-cols-[0.92fr_1.08fr] md:py-14 lg:gap-16 lg:py-16">
           <div className="relative z-10 max-w-2xl">
             {pageKey !== "workstations" ? <h1 className="display-title gradient-text max-w-2xl">A place to work, learn and grow your beauty business</h1> : null}
@@ -310,7 +311,8 @@ export function HubPage({
             />
           </figure>
         </div>
-      </section>
+        </section>
+      ) : null}
 
       {page.layout === "pricing" ? <WorkstationContent page={page} /> : null}
       {page.layout === "faq" ? <FaqContent page={page} /> : null}
@@ -337,26 +339,32 @@ export function HubPage({
 const faqConversationItems = [
   {
     question: "Can I rent a workstation for one day?",
+    avatar: "/IMG-20261123-WA0575.jpg",
     answer: "Yes. Daily, weekly and monthly arrangements are available, subject to space availability and the rental agreement. The current rates are R250 per day, R1,200 per week and R4,500 per month.",
   },
   {
     question: "Do I need to have a registered business?",
+    avatar: "/IMG-20261123-WA4698.jpg",
     answer: "You can enquire at any stage. We explain the requirements for working from our premises and can provide guidance on business formalisation as you prepare to operate independently.",
   },
   {
     question: "Can I use my own business name?",
+    avatar: "/IMG-20261123-WA6292.jpg",
     answer: "Yes. Independent professionals operate under their own business identities while following the Hub's shared standards for cleanliness, customer care, safety and professional conduct.",
   },
   {
     question: "Are your courses accredited?",
+    avatar: "/IMG-20261123-WA8701.jpg",
     answer: "Accreditation depends on the specific course and its provider. Ngebe Holdings is pursuing QCTO accreditation. We communicate the status of each programme before enrolment; not every workshop is an accredited qualification.",
   },
   {
     question: "Does the Hub provide business funding?",
+    avatar: "/pexels-abraham-benjamin-2154693623-33351978.jpg",
     answer: "We assist with funding readiness and relevant applications, including preparation of supporting information. Funding and approval are not guaranteed.",
   },
   {
     question: "How do I book a service?",
+    avatar: "/pexels-mirrorimages-10897179.jpg",
     answer: "Contact us with the service you need and your preferred date. We will assist with your enquiry and connect you with a suitable professional, subject to availability. Your enquiry does not automatically confirm a booking.",
   },
 ];
@@ -376,8 +384,8 @@ function FaqConversationPageContent() {
             <article className="hub-faq-conversation-pair" key={item.question}>
               <div className="hub-faq-visitor-message">
                 <div className="hub-faq-message-label">
-                  <span className="hub-faq-visitor-avatar" aria-hidden="true">V</span>
-                  <span>Visitor</span>
+                  <img className="hub-faq-visitor-avatar" src={item.avatar} alt="" aria-hidden="true" />
+                  <span>Visitor {String(index + 1).padStart(2, "0")}</span>
                   <span className="hub-faq-message-index">QUESTION {String(index + 1).padStart(2, "0")}</span>
                 </div>
                 <p>{item.question}</p>
