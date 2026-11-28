@@ -2255,3 +2255,12 @@ footer.bg-hub-footer::before {
   .hub-mentorship-input, .hub-mentorship-next { transition: none; }
   .hub-mentorship-next:hover { transform: none; }
 }
+
+
+/* Mentorship fields: keep focus visible through the underline only, without an outline or halo. */
+.hub-mentorship-input:focus,
+.hub-mentorship-input:focus-visible {
+  outline: 0 !important;
+  box-shadow: none !important;
+  border-bottom-color: #75458b;
+}
