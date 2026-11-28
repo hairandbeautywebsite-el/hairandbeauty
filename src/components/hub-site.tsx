@@ -355,7 +355,7 @@ function MentorshipFunnelPageContent() {
       setStep((current) => Math.min(totalSteps - 1, current + 1));
       return;
     }
-    if (!privacyAcknowledged) { setError("Please acknowledge how your information will be used."); return; }
+    if (!privacyAcknowledged) { setError("Please confirm that we may use your details to respond."); return; }
     try {
       if (typeof crypto === "undefined" || typeof crypto.randomUUID !== "function") {
         throw new Error("This browser cannot securely submit the form. Please contact the Hub directly.");
@@ -392,56 +392,40 @@ function MentorshipFunnelPageContent() {
   }
 
   const stepCopy = [
-    { eyebrow: "First, let's get to know you", title: "What is your first name?", hint: "The name you would like us to use when we contact you." },
-    { eyebrow: "A little more about you", title: "And your surname?", hint: "Enter your family name." },
-    { eyebrow: "Your contact details", title: "What is your phone number?", hint: "Include your country code if you are outside South Africa." },
-    { eyebrow: "Your contact details", title: "What is your email address?", hint: "We will use this to follow up on your mentorship enquiry." },
-    { eyebrow: "Your professional background", title: "What is your business called?", hint: "If you are not operating under a business name yet, you can leave this blank." },
-    { eyebrow: "Your next step", title: "What would you like mentorship with?", hint: "Tell us about your goals, the support you need or the opportunities you hope to explore." },
-    { eyebrow: "One last thing", title: "Ready to send your enquiry?", hint: "Please review the privacy acknowledgement before submitting." },
+    { title: "What is your first name?" },
+    { title: "What is your surname?" },
+    { title: "What is your phone number?" },
+    { title: "What is your email address?" },
+    { title: "What is your business called?" },
+    { title: "What would you like mentorship with?" },
+    { title: "May we use your details to respond to your enquiry?" },
   ];
 
   return (
     <main id="main-content" className="hub-mentorship-page">
-      <section className="hub-mentorship-shell" aria-labelledby="mentorship-title">
-        <div className="hub-mentorship-intro">
-          <p className="eyebrow">Mentorship &amp; market access</p>
-          <h1 id="mentorship-title">Your next opportunity starts with a conversation.</h1>
-          <p>Tell us a little about yourself and the kind of guidance or industry connections you are looking for. We will review your enquiry and get back to you.</p>
-        </div>
-        <div className="hub-mentorship-card">
-          <div className="hub-mentorship-progress-copy"><span>Mentorship enquiry</span><span>{step + 1} of {totalSteps}</span></div>
-          <div className="hub-mentorship-progress-track" aria-hidden="true"><span style={{ width: ((step + 1) / totalSteps * 100) + "%" }} /></div>
-          <form className="hub-mentorship-form" onSubmit={handleSubmit}>
-            <div className="hub-mentorship-question" aria-live="polite">
-              <p className="hub-mentorship-step-eyebrow">{stepCopy[step].eyebrow}</p>
-              <h2>{stepCopy[step].title}</h2>
-              <p className="hub-mentorship-hint">{stepCopy[step].hint}</p>
-              {step === 0 ? <input id="mentorship-current-field" autoFocus required minLength={2} maxLength={80} autoComplete="given-name" value={firstName} onChange={(event) => setFirstName(event.target.value)} placeholder="Your first name" className="hub-mentorship-input" /> : null}
-              {step === 1 ? <input id="mentorship-current-field" autoFocus required minLength={2} maxLength={80} autoComplete="family-name" value={surname} onChange={(event) => setSurname(event.target.value)} placeholder="Your surname" className="hub-mentorship-input" /> : null}
-              {step === 2 ? <input id="mentorship-current-field" autoFocus required type="tel" inputMode="tel" minLength={7} maxLength={40} autoComplete="tel" value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="+27 ..." className="hub-mentorship-input" /> : null}
-              {step === 3 ? <input id="mentorship-current-field" autoFocus required type="email" maxLength={254} autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" className="hub-mentorship-input" /> : null}
-              {step === 4 ? <input id="mentorship-current-field" autoFocus maxLength={160} autoComplete="organization" value={businessName} onChange={(event) => setBusinessName(event.target.value)} placeholder="Business name (optional)" className="hub-mentorship-input" /> : null}
-              {step === 5 ? <textarea id="mentorship-current-field" autoFocus required minLength={10} maxLength={3000} rows={4} value={mentorshipGoal} onChange={(event) => setMentorshipGoal(event.target.value)} placeholder="I would like support with..." className="hub-mentorship-input hub-mentorship-textarea" /> : null}
-              {step === 6 ? <label className="hub-mentorship-consent"><input type="checkbox" checked={privacyAcknowledged} onChange={(event) => setPrivacyAcknowledged(event.target.checked)} /><span>I acknowledge that the Hub will use the information I provide to review and respond to my mentorship enquiry.</span></label> : null}
-            </div>
-            {error ? <p className="hub-mentorship-error" role="alert">{error}</p> : null}
-            <div className="hub-mentorship-actions">
-              {step > 0 ? <button type="button" className="hub-mentorship-back" onClick={() => { setError(""); setStep((current) => Math.max(0, current - 1)); }}>Back</button> : <span />}
-              <button type="submit" className="hub-mentorship-next" disabled={submitting || (step === 6 && !privacyAcknowledged)}>
-                {submitting ? "Sending..." : step === 6 ? "Submit enquiry" : "Next"}{step < 6 ? <ArrowRight aria-hidden="true" /> : <Check aria-hidden="true" />}
-              </button>
-            </div>
-            <p className="hub-mentorship-privacy-note">Your details are used to respond to this enquiry. An enquiry does not guarantee a mentorship placement, job or market opportunity.</p>
-          </form>
-        </div>
+      <section className="hub-mentorship-card" aria-label="Mentorship enquiry">
+        <form className="hub-mentorship-form" onSubmit={handleSubmit}>
+          <div className="hub-mentorship-question" aria-live="polite">
+            <h1>{stepCopy[step].title}</h1>
+            {step === 0 ? <input id="mentorship-current-field" autoFocus required minLength={2} maxLength={80} autoComplete="given-name" aria-label="First name" value={firstName} onChange={(event) => setFirstName(event.target.value)} placeholder="First name" className="hub-mentorship-input" /> : null}
+            {step === 1 ? <input id="mentorship-current-field" autoFocus required minLength={2} maxLength={80} autoComplete="family-name" aria-label="Surname" value={surname} onChange={(event) => setSurname(event.target.value)} placeholder="Surname" className="hub-mentorship-input" /> : null}
+            {step === 2 ? <input id="mentorship-current-field" autoFocus required type="tel" inputMode="tel" minLength={7} maxLength={40} autoComplete="tel" aria-label="Phone number" value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="Phone number" className="hub-mentorship-input" /> : null}
+            {step === 3 ? <input id="mentorship-current-field" autoFocus required type="email" maxLength={254} autoComplete="email" aria-label="Email address" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="Email address" className="hub-mentorship-input" /> : null}
+            {step === 4 ? <input id="mentorship-current-field" autoFocus maxLength={160} autoComplete="organization" aria-label="Business name (optional)" value={businessName} onChange={(event) => setBusinessName(event.target.value)} placeholder="Business name (optional)" className="hub-mentorship-input" /> : null}
+            {step === 5 ? <textarea id="mentorship-current-field" autoFocus required minLength={10} maxLength={3000} rows={4} aria-label="Mentorship goals" value={mentorshipGoal} onChange={(event) => setMentorshipGoal(event.target.value)} placeholder="Your mentorship goals" className="hub-mentorship-input hub-mentorship-textarea" /> : null}
+            {step === 6 ? <input type="checkbox" checked={privacyAcknowledged} onChange={(event) => setPrivacyAcknowledged(event.target.checked)} aria-label="I agree that my details may be used to respond to my enquiry" className="hub-mentorship-checkbox" /> : null}
+          </div>
+          {error ? <p className="hub-mentorship-error" role="alert">{error}</p> : null}
+          <div className="hub-mentorship-actions">
+            <button type="submit" className="hub-mentorship-next" disabled={submitting || (step === 6 && !privacyAcknowledged)}>
+              {submitting ? "Sending..." : step === 6 ? "Submit" : "Next"}<ArrowRight aria-hidden="true" />
+            </button>
+          </div>
+        </form>
       </section>
       {success ? <div className="hub-mentorship-success-backdrop"><section className="hub-mentorship-success" role="dialog" aria-modal="true" aria-labelledby="mentorship-success-title">
-        <span className="hub-mentorship-success-icon"><Check aria-hidden="true" /></span>
-        <p className="eyebrow">Enquiry received</p>
         <h2 id="mentorship-success-title">Thank you, {firstName.trim()}.</h2>
-        <p>Your mentorship enquiry has been received. The Hub team will review the details and get back to you using the contact information you provided.</p>
-        <p className="hub-mentorship-success-note">Mentorship and market-access opportunities are subject to partner arrangements, selection criteria and availability.</p>
+        <p>Your enquiry has been received. We will get back to you.</p>
       </section></div> : null}
     </main>
   );
