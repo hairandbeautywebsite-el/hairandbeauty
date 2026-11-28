@@ -283,7 +283,8 @@ export function HubPage({
   if (pageKey === "about") return <AboutPageContent page={page} />;
   if (pageKey === "services") return <ServicesPageContent page={page} />;
   if (pageKey === "training") return <TrainingPageContent page={page} />;
-  if (["businessSupport", "creativeStudio", "mentorship", "partnerships", "healthSafety", "faq"].includes(pageKey)) {
+  if (pageKey === "businessSupport") return <BusinessSupportPageContent />;
+  if (["creativeStudio", "mentorship", "partnerships", "healthSafety", "faq"].includes(pageKey)) {
     return <main id="main-content" className="hub-empty-page" aria-label="Page content" />;
   }
 
@@ -321,6 +322,98 @@ export function HubPage({
       {pageKey !== "workstations" && page.ctaLabel && page.ctaText ? (
         <PageCallToAction pageKey={pageKey} label={page.ctaLabel} text={page.ctaText} />
       ) : null}
+    </main>
+  );
+}
+
+
+const businessSupportCourses = [
+  {
+    title: "Business Registration Guidance",
+    duration: "1 week",
+    description: "Understand the steps involved in formalising a small beauty business. Explore business structures, registration information, the details to prepare before applying and where to find the relevant official guidance. The Hub provides practical guidance; registration decisions and approvals remain with the relevant authorities.",
+  },
+  {
+    title: "Salon Health & Safety",
+    duration: "2 weeks",
+    description: "Build safer everyday salon routines through hygiene, sanitation, hazard awareness and responsible use of equipment and products. Learn how to identify common workplace risks, maintain a clean workstation and understand the role of safety checklists and emergency procedures.",
+  },
+  {
+    title: "Basic Financial Management",
+    duration: "2 weeks",
+    description: "Learn the fundamentals of managing money in a small service business. Work through income and expense tracking, simple cash-flow awareness, separating business and personal transactions, keeping useful records and reviewing whether the business is operating sustainably.",
+  },
+  {
+    title: "Service Pricing",
+    duration: "1 week",
+    description: "Develop a more informed approach to pricing hair and beauty services. Identify direct product costs, time, overheads and the value of your skill, then use these factors to build clear prices and review whether each service contributes appropriately to the business.",
+  },
+  {
+    title: "Creating a Business Profile",
+    duration: "1 week",
+    description: "Prepare a clear, professional profile that explains who you are, what services you offer and how customers can contact you. Organise your business information, describe your strengths and present your work in a way that can be shared with clients, suppliers and potential partners.",
+  },
+  {
+    title: "Developing a Business Plan",
+    duration: "2 weeks",
+    description: "Turn your business idea or current operation into a practical plan. Define your services and customers, review your market, set realistic goals, outline day-to-day operations and identify the resources and financial information needed to move forward.",
+  },
+  {
+    title: "Marketing Your Beauty Business",
+    duration: "2 weeks",
+    description: "Explore practical ways to attract and retain customers. Clarify your target audience and business message, choose suitable promotional channels, plan simple marketing activity and understand how consistent communication and customer relationships support business growth.",
+  },
+  {
+    title: "Funding-Readiness Documentation",
+    duration: "2 weeks",
+    description: "Understand the records and supporting documents commonly requested when preparing for a funding application. Organise business information, financial records, a business plan and supporting evidence, and learn how to check that information is clear and consistent. This course does not guarantee funding or approval.",
+  },
+];
+
+function BusinessSupportPageContent() {
+  return (
+    <main id="main-content" className="hub-business-support-page">
+      <section className="bg-[var(--color-lavender-soft)]">
+        <div className="site-container py-14 md:py-20">
+          <p className="eyebrow">Business support · Practical learning</p>
+          <h1 className="display-title gradient-text mt-4 max-w-4xl">Build the foundations of a stronger beauty business.</h1>
+          <p className="mt-6 max-w-2xl text-base leading-7 text-muted-foreground md:text-lg">
+            Short, practical classes for independent hair and beauty professionals. Explore the topics below and open a course card to see what each class covers.
+          </p>
+        </div>
+      </section>
+
+      <section className="site-container section-space" aria-labelledby="business-support-courses-title">
+        <div className="mb-8 max-w-2xl">
+          <p className="eyebrow">Explore the classes</p>
+          <h2 id="business-support-courses-title" className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">Practical business skills, one step at a time.</h2>
+          <p className="mt-3 leading-7 text-muted-foreground">Each course focuses on a useful part of running a small salon or beauty business. Select a card to expand the lesson overview.</p>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-2">
+          {businessSupportCourses.map((course, index) => (
+            <details key={course.title} className="group rounded-2xl border border-border bg-white p-5 shadow-sm transition-shadow open:shadow-md md:p-6">
+              <summary className="flex cursor-pointer list-none items-start justify-between gap-4 [&::-webkit-details-marker]:hidden">
+                <span className="flex min-w-0 gap-4">
+                  <span className="mt-0.5 text-sm font-semibold tabular-nums text-primary">0{index + 1}</span>
+                  <span className="min-w-0">
+                    <span className="block text-lg font-semibold leading-snug">{course.title}</span>
+                    <span className="mt-2 block text-sm text-muted-foreground">Course duration: {course.duration}</span>
+                  </span>
+                </span>
+                <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-secondary text-primary transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <div className="ml-8 mt-5 border-t border-border pt-4">
+                <p className="text-sm leading-7 text-muted-foreground">{course.description}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+
+        <p className="mt-8 text-sm leading-6 text-muted-foreground">
+          Durations are indicative course estimates. Actual delivery, session schedules and support depend on demand and facilitator availability. Contact the Hub to enquire about upcoming classes.
+        </p>
+      </section>
     </main>
   );
 }
