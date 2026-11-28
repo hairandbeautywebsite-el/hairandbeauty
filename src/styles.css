@@ -2906,20 +2906,44 @@ html:has(.hub-partnerships-page)::-webkit-scrollbar-thumb:hover {
 }
 .hub-faq-visitor-message,
 .hub-faq-hub-message {
+  position: relative;
   width: min(82%, 43rem);
   min-width: 0;
   padding: clamp(1rem, 2.4vw, 1.45rem);
-  box-shadow: 0 12px 34px rgb(43 31 51 / 5%);
+  border-radius: 1.15rem;
+  box-shadow: 0 12px 34px rgb(43 31 51 / 7%);
 }
 .hub-faq-visitor-message {
   align-self: flex-start;
   border: 1px solid #e9e2ed;
+  border-top-left-radius: .3rem;
   background: #fff;
+}
+.hub-faq-visitor-message::before {
+  position: absolute;
+  top: 1.05rem;
+  left: -.48rem;
+  width: .55rem;
+  height: .7rem;
+  background: #fff;
+  clip-path: polygon(100% 0, 100% 100%, 0 0);
+  content: "";
 }
 .hub-faq-hub-message {
   align-self: flex-end;
   border: 1px solid #e4d9e9;
+  border-top-right-radius: .3rem;
   background: #f3eef6;
+}
+.hub-faq-hub-message::after {
+  position: absolute;
+  top: 1.05rem;
+  right: -.48rem;
+  width: .55rem;
+  height: .7rem;
+  background: #f3eef6;
+  clip-path: polygon(0 0, 0 100%, 100% 0);
+  content: "";
 }
 .hub-faq-message-label {
   display: flex;
@@ -2931,16 +2955,15 @@ html:has(.hub-partnerships-page)::-webkit-scrollbar-thumb:hover {
   font-weight: 750;
 }
 .hub-faq-visitor-avatar {
-  display: grid;
-  width: 1.8rem;
-  height: 1.8rem;
+  display: block;
+  width: 2rem;
+  height: 2rem;
   flex: 0 0 auto;
-  place-items: center;
+  border: 2px solid #fff;
   border-radius: 50%;
   background: #eee9f1;
-  color: #70557c;
-  font-size: .7rem;
-  font-weight: 800;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px #e4dbe8;
 }
 .hub-faq-hub-message .hub-faq-message-label img {
   width: 2rem;
