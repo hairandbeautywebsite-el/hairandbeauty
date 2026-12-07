@@ -304,7 +304,7 @@ export function HubPage({
           </div>
           <figure className="hub-hero-visual relative" aria-label={page.imageAlt ?? page.title}>
             <img
-              src={pageKey === "workstations" ? "/IMG-20261123-WA3158.jpg" : page.image ?? "/Elegant%20Pink%20and%20Gold%20Makeup%20Set-2.png"}
+              src={page.image ?? "/images/IMG-20261207-WA0007.jpg"}
               alt={pageKey === "workstations" ? "Hair and beauty workstation rental space" : page.imageAlt ?? page.title}
               className="hub-hero-image"
               fetchPriority="high"
@@ -339,32 +339,32 @@ export function HubPage({
 const faqConversationItems = [
   {
     question: "Can I rent a workstation for one day?",
-    avatar: "/images/carousel/pexels-abraham-benjamin-2154693623-33351978.jpg",
+    avatar: "/images/IMG-20261207-WA0003.jpg",
     answer: "Yes. Daily, weekly and monthly arrangements are available, subject to space availability and the rental agreement. The current rates are R250 per day, R1,200 per week and R4,500 per month.",
   },
   {
     question: "Do I need to have a registered business?",
-    avatar: "/images/carousel/pexels-mirrorimages-10897179.jpg",
+    avatar: "/images/IMG-20261207-WA0041.jpg",
     answer: "You can enquire at any stage. We explain the requirements for working from our premises and can provide guidance on business formalisation as you prepare to operate independently.",
   },
   {
     question: "Can I use my own business name?",
-    avatar: "/images/carousel/pexels-mk_photoz-2149411980-33371306.jpg",
+    avatar: "/images/IMG-20261207-WA0044.jpg",
     answer: "Yes. Independent professionals operate under their own business identities while following the Hub's shared standards for cleanliness, customer care, safety and professional conduct.",
   },
   {
     question: "Are your courses accredited?",
-    avatar: "/images/carousel/pexels-oye-2152098681-33170458.jpg",
+    avatar: "/images/IMG-20261207-WA0010.jpg",
     answer: "Accreditation depends on the specific course and its provider. Ngebe Holdings is pursuing QCTO accreditation. We communicate the status of each programme before enrolment; not every workshop is an accredited qualification.",
   },
   {
     question: "Does the Hub provide business funding?",
-    avatar: "/images/carousel/pexels-savage-photography-155346698-30448810.jpg",
+    avatar: "/images/IMG-20261207-WA0057.jpg",
     answer: "We assist with funding readiness and relevant applications, including preparation of supporting information. Funding and approval are not guaranteed.",
   },
   {
     question: "How do I book a service?",
-    avatar: "/images/carousel/pexels-abraham-benjamin-2154693623-33351978.jpg",
+    avatar: "/images/IMG-20261207-WA0048.jpg",
     answer: "Contact us with the service you need and your preferred date. We will assist with your enquiry and connect you with a suitable professional, subject to availability. Your enquiry does not automatically confirm a booking.",
   },
 ];
@@ -796,71 +796,71 @@ const businessSupportCourses = [
 
 const brandingSlides = [
   {
-    image: "/images/carousel/pexels-abraham-benjamin-2154693623-33351978.jpg",
-    alt: "Beauty professional creating a polished client look",
+    image: "/images/IMG-20261207-WA0052.jpg",
+    alt: "Finished hairstyle shown against a beauty brand backdrop",
     category: "Brand foundations",
     title: "Build a brand people recognise.",
     description: "A memorable beauty brand starts with a clear point of view. Define what your business stands for, who it serves and the experience clients should expect every time.",
   },
   {
-    image: "/images/carousel/pexels-mirrorimages-10897179.jpg",
-    alt: "Beauty and hair styling detail",
+    image: "/images/IMG-20261207-WA0044.jpg",
+    alt: "Coordinated pink manicure",
     category: "Visual identity",
     title: "Make every detail feel consistent.",
     description: "Bring your colours, typography, imagery and tone together so your business looks and feels recognisable across your salon, promotions and digital channels.",
   },
   {
-    image: "/images/carousel/pexels-mk_photoz-2149411980-33371306.jpg",
-    alt: "Beauty practitioner working on a client's style",
+    image: "/images/IMG-20261207-WA0095.jpg",
+    alt: "Two long braided hairstyles with different finishes",
     category: "Brand positioning",
     title: "Show what makes your work distinct.",
     description: "Communicate the services you specialise in, the clients you work best with and the qualities that set your approach apart in a competitive beauty market.",
   },
   {
-    image: "/images/carousel/pexels-oye-2152098681-33170458.jpg",
-    alt: "Hair and beauty creative work in progress",
+    image: "/images/IMG-20261207-WA0094.jpg",
+    alt: "Outdoor portrait highlighting a braided hairstyle",
     category: "Brand photography",
     title: "Let your work tell the story.",
     description: "Use thoughtful, well-lit photographs to show your services, process and results. A considered image library gives your website and social pages a stronger visual foundation.",
   },
   {
-    image: "/images/carousel/pexels-savage-photography-155346698-30448810.jpg",
-    alt: "Beauty service presented as a finished look",
+    image: "/images/IMG-20261207-WA0064.jpg",
+    alt: "Detailed manicure with a polished finish",
     category: "Content direction",
     title: "Create content with a clear purpose.",
     description: "Plan content around the questions clients ask, the services you want to grow and the proof that builds trust. Consistency matters more than posting without a plan.",
   },
   {
-    image: "/IMG-20261123-WA4698.jpg",
-    alt: "Hair and beauty branding and creative presentation",
+    image: "/images/IMG-20261207-WA0041.jpg",
+    alt: "Beauty products and printed service materials",
     category: "Business profile",
     title: "Introduce your business professionally.",
     description: "A concise business profile explains who you are, what you offer and how to enquire. Keep your key information accurate and make it easy for customers and partners to take the next step.",
   },
   {
-    image: "/IMG-20261123-WA0575.jpg",
-    alt: "Beauty business environment and professional presentation",
+    image: "/images/IMG-20261207-WA0029.jpg",
+    alt: "Beauty practitioner attending to a client",
     category: "Customer experience",
     title: "Make the experience part of the brand.",
     description: "Your brand is also shaped by the way customers are welcomed, consulted and cared for. Clear service information and reliable communication help turn first visits into lasting relationships.",
   },
   {
-    image: "/IMG-20261123-WA6292.jpg",
-    alt: "Salon workspace with professional beauty equipment",
+    image: "/images/IMG-20261207-WA0007.jpg",
+    alt: "Salon styling stations and mirrors",
     category: "Brand environment",
     title: "Carry your identity into the salon.",
     description: "A clean, considered workspace reinforces the standard behind your services. Keep the environment, service presentation and customer touchpoints aligned with the promise your brand makes.",
   },
   {
-    image: "/IMG-20261123-WA8701.jpg",
-    alt: "Hair and beauty creative detail",
+    image: "/images/IMG-20261207-WA0068.jpg",
+    alt: "Finished makeup portrait",
     category: "Digital presence",
     title: "Make it easy to find and contact you.",
     description: "Keep your business name, service list, location and contact details consistent across platforms. A complete profile reduces uncertainty and helps interested customers reach you.",
   },
   {
-    image: "/Hair%20%26%20Beauty%20Purple%20Gold%20Collection-1.png",
-    alt: "Hair and Beauty Creative Hub visual identity artwork",
+    image: "/images/IMG-20261207-WA0102.jpg",
+    alt: "Two people showing finished braided hairstyles",
     category: "Brand growth",
     title: "Grow a brand that can grow with you.",
     description: "As your services and ambitions develop, review your message and visuals without losing the qualities clients already trust. Strong branding gives your business a coherent base for future opportunities.",
@@ -1141,8 +1141,8 @@ function AboutPageContent({ page }: { page: (typeof hubPages)[PageKey] }) {
       <section className="hub-about-hero" aria-label="Hair & Beauty Creative Hub">
         <div className="site-container">
           <img
-            src={page.image ?? "/Hair%20%26%20Beauty%20Purple%20Gold%20Collection-1.png"}
-            alt={page.imageAlt ?? "Hair & Beauty Creative Hub collection"}
+            src={page.image ?? "/images/IMG-20261207-WA0007.jpg"}
+            alt={page.imageAlt ?? "Shared salon styling stations"}
             fetchPriority="high"
           />
         </div>
@@ -1323,7 +1323,7 @@ function WorkstationContent({ page }: { page: (typeof hubPages)[PageKey] }) {
             <p className="mt-5 max-w-3xl text-sm leading-7 text-muted-foreground">
               Workstation rental is subject to availability, approval and a written rental agreement. Renters operate their own independent businesses, manage their own clients and are responsible for their tools, products, licences and applicable business or professional requirements. Shared areas and equipment must be used responsibly; each renter is expected to maintain cleanliness, follow health and safety procedures, respect other practitioners and clients, and comply with the Hub’s operating rules. Rental fees must be paid in accordance with the agreed schedule. Deposits, cancellations, access hours, included facilities, damage, notice periods and any additional charges will be confirmed in the individual agreement before a booking is accepted. An enquiry alone does not reserve a workstation.
             </p>
-            <img className="hub-workstation-editorial-image hub-workstation-mid-image" src="/IMG-20261123-WA6292.jpg" alt="Workstation facilities at the Hub" loading="lazy" />
+            <img className="hub-workstation-editorial-image hub-workstation-mid-image" src="/images/IMG-20261207-WA0010.jpg" alt="Workstation facilities at the Hub" loading="lazy" />
           </div>
           <div className="hub-capacity-card">
             <span className="font-display text-5xl text-primary">
@@ -1367,7 +1367,7 @@ function WorkstationContent({ page }: { page: (typeof hubPages)[PageKey] }) {
               </article>
             ))}
           </div>
-          <img className="hub-workstation-editorial-image hub-workstation-final-image" src="/IMG-20261123-WA8662.jpg" alt="Additional view of the workstation environment" loading="lazy" />
+          <img className="hub-workstation-editorial-image hub-workstation-final-image" src="/images/IMG-20261207-WA0008.jpg" alt="Additional view of the workstation environment" loading="lazy" />
         </div>
       </section>
 

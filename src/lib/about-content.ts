@@ -19,8 +19,8 @@ export const aboutBlogPosts: AboutBlogPost[] = [
     author: "Hair & Beauty Creative Hub Editorial Team",
     description:
       "Discover the thinking behind a shared salon and business-development space designed to help independent beauty professionals strengthen their craft and build sustainable businesses.",
-    image: "/images/carousel/pexels-abraham-benjamin-2154693623-33351978.jpg",
-    imageAlt: "Beauty professional at work in a salon setting",
+    image: "/images/IMG-20261207-WA0007.jpg",
+    imageAlt: "Shared salon with styling stations and mirrors",
     paragraphs: [
       {
         heading: "More than a place to work",
@@ -47,8 +47,8 @@ export const aboutBlogPosts: AboutBlogPost[] = [
     author: "Hair & Beauty Creative Hub Editorial Team",
     description:
       "A practical guide to understanding your hair and scalp, choosing a manageable routine and looking after hair between salon visits.",
-    image: "/images/carousel/pexels-mirrorimages-10897179.jpg",
-    imageAlt: "Close-up editorial photograph of a hair styling session",
+    image: "/images/IMG-20261207-WA0097.jpg",
+    imageAlt: "Close view of a braided hairstyle",
     paragraphs: [
       {
         heading: "Start with your scalp and hair needs",
@@ -75,8 +75,8 @@ export const aboutBlogPosts: AboutBlogPost[] = [
     author: "Hair & Beauty Creative Hub Editorial Team",
     description:
       "Explore how thoughtful consultations, consistent hygiene and clear communication help beauty professionals create a confident client experience.",
-    image: "/images/carousel/pexels-mk_photoz-2149411980-33371306.jpg",
-    imageAlt: "Beauty editorial image showing professional makeup artistry",
+    image: "/images/IMG-20261207-WA0020.jpg",
+    imageAlt: "Beauty practitioner applying a facial treatment",
     paragraphs: [
       {
         heading: "Listen before recommending",
@@ -101,37 +101,37 @@ export const mockTestimonials = [
   {
     name: "Amara Ndlovu",
     comment: "A welcoming space with room to focus on my craft and keep learning.",
-    image: "/images/carousel/pexels-abraham-benjamin-2154693623-33351978.jpg",
-    imageAlt: "Portrait used as a sample testimonial avatar",
+    image: "/images/IMG-20261207-WA0044.jpg",
+    imageAlt: "Decorative manicure photograph for a sample testimonial",
   },
   {
     name: "Lerato Mokoena",
     comment: "The shared facilities make it easier to give clients a professional experience.",
-    image: "/images/carousel/pexels-mirrorimages-10897179.jpg",
-    imageAlt: "Portrait used as a sample testimonial avatar",
+    image: "/images/IMG-20261207-WA0057.jpg",
+    imageAlt: "Decorative manicure photograph for a sample testimonial",
   },
   {
     name: "Zanele Dlamini",
     comment: "I like the focus on both beauty skills and the business behind them.",
-    image: "/images/carousel/pexels-mk_photoz-2149411980-33371306.jpg",
-    imageAlt: "Portrait used as a sample testimonial avatar",
+    image: "/images/IMG-20261207-WA0041.jpg",
+    imageAlt: "Decorative beauty products photograph for a sample testimonial",
   },
   {
     name: "Thandiwe Khumalo",
     comment: "A useful environment for connecting with other independent professionals.",
-    image: "/images/carousel/pexels-oye-2152098681-33170458.jpg",
-    imageAlt: "Portrait used as a sample testimonial avatar",
+    image: "/images/IMG-20261207-WA0003.jpg",
+    imageAlt: "Decorative salon photograph for a sample testimonial",
   },
   {
     name: "Naledi Maseko",
     comment: "The emphasis on learning and good salon practice really stands out.",
-    image: "/images/carousel/pexels-savage-photography-155346698-30448810.jpg",
-    imageAlt: "Portrait used as a sample testimonial avatar",
+    image: "/images/IMG-20261207-WA0048.jpg",
+    imageAlt: "Decorative manicure photograph for a sample testimonial",
   },
   {
     name: "Ayanda Cele",
     comment: "It feels like a place where a small beauty business can take its next step.",
-    image: "/images/carousel/pexels-abraham-benjamin-2154693623-33351978.jpg",
-    imageAlt: "Portrait used as a sample testimonial avatar",
+    image: "/images/IMG-20261207-WA0010.jpg",
+    imageAlt: "Decorative salon wash station photograph for a sample testimonial",
   },
 ] as const;
