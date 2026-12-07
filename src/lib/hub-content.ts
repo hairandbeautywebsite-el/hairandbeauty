@@ -187,8 +187,8 @@ export const hubPages: Record<PageKey, HubPageContent> = {
     sectionTitle: "A professional base for your independent business.",
     sectionText:
       "The Hub has capacity for 15 workstations. Rent a place to serve your clients in a managed shared-salon environment while continuing to operate under your own business name. Rental is subject to availability and a workstation agreement; submitting an enquiry does not reserve or allocate a station.",
-    image: "/Elegant%20Pink%20and%20Gold%20Makeup%20Set-2.png",
-    imageAlt: "Elegant pink and gold makeup set",
+    image: "/images/IMG-20261207-WA0007.jpg",
+    imageAlt: "Salon workstations and mirrors",
     model: "/lipstick.glb",
     modelAlt: "A rotating 3D lipstick product model",
     layout: "pricing",

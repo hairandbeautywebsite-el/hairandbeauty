@@ -305,7 +305,7 @@ export function HubPage({
           </div>
           <figure className="hub-hero-visual relative" aria-label={page.imageAlt ?? page.title}>
             <img
-              src={pageKey === "workstations" ? "/IMG-20261123-WA3158.jpg" : page.image ?? "/Elegant%20Pink%20and%20Gold%20Makeup%20Set-2.png"}
+              src={page.image ?? "/Elegant%20Pink%20and%20Gold%20Makeup%20Set-2.png"}
               alt={pageKey === "workstations" ? "Hair and beauty workstation rental space" : page.imageAlt ?? page.title}
               className="hub-hero-image"
               fetchPriority="high"
@@ -1325,7 +1325,7 @@ function WorkstationContent({ page }: { page: (typeof hubPages)[PageKey] }) {
             <p className="mt-5 max-w-3xl text-sm leading-7 text-muted-foreground">
               Workstation rental is subject to availability, approval and a written rental agreement. Renters operate their own independent businesses, manage their own clients and are responsible for their tools, products, licences and applicable business or professional requirements. Shared areas and equipment must be used responsibly; each renter is expected to maintain cleanliness, follow health and safety procedures, respect other practitioners and clients, and comply with the Hub’s operating rules. Rental fees must be paid in accordance with the agreed schedule. Deposits, cancellations, access hours, included facilities, damage, notice periods and any additional charges will be confirmed in the individual agreement before a booking is accepted. An enquiry alone does not reserve a workstation.
             </p>
-            <img className="hub-workstation-editorial-image hub-workstation-mid-image" src="/IMG-20261123-WA6292.jpg" alt="Workstation facilities at the Hub" loading="lazy" />
+            <img className="hub-workstation-editorial-image hub-workstation-mid-image" src="/images/IMG-20261207-WA0003.jpg" alt="Salon workstations with mirrors and styling chairs" loading="lazy" />
           </div>
           <div className="hub-capacity-card">
             <span className="font-display text-5xl text-primary">
@@ -1369,7 +1369,7 @@ function WorkstationContent({ page }: { page: (typeof hubPages)[PageKey] }) {
               </article>
             ))}
           </div>
-          <img className="hub-workstation-editorial-image hub-workstation-final-image" src="/IMG-20261123-WA8662.jpg" alt="Additional view of the workstation environment" loading="lazy" />
+          <img className="hub-workstation-editorial-image hub-workstation-final-image" src="/images/IMG-20261207-WA0008.jpg" alt="Additional view of the salon workstation environment" loading="lazy" />
         </div>
       </section>
 
@@ -1395,7 +1395,42 @@ function WorkstationContent({ page }: { page: (typeof hubPages)[PageKey] }) {
           </div>
         </section>
       ) : null}
+      <WorkstationPhotoCarousel />
     </>
+  );
+}
+
+
+const originalWorkstationPhotos = [
+  { src: "/IMG-20261123-WA3158.jpg", alt: "Original workstation page photograph" },
+  { src: "/IMG-20261123-WA6292.jpg", alt: "Original workstation facilities photograph" },
+  { src: "/IMG-20261123-WA8662.jpg", alt: "Original additional workstation photograph" },
+];
+
+function WorkstationPhotoCarousel() {
+  const [active, setActive] = useState(0);
+  const photo = originalWorkstationPhotos[active];
+  const count = originalWorkstationPhotos.length;
+  const move = (amount: number) => setActive((current) => (current + amount + count) % count);
+
+  return (
+    <section className="site-container section-space hub-workstation-photo-carousel" aria-labelledby="workstation-photo-carousel-title" aria-roledescription="carousel">
+      <h2 id="workstation-photo-carousel-title" className="text-center text-3xl text-foreground md:text-4xl">Explore the workspace</h2>
+      <div className="mx-auto mt-6 max-w-4xl" aria-live="polite">
+        <figure className="hub-workstation-carousel-frame">
+          <img src={photo.src} alt={photo.alt} loading="lazy" />
+        </figure>
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-4">
+          <Button type="button" variant="outline" onClick={() => move(-1)} aria-label="Previous workstation photo">
+            <ArrowRight className="rotate-180" aria-hidden="true" /> Previous
+          </Button>
+          <span className="text-sm font-semibold tabular-nums text-muted-foreground">{active + 1} / {count}</span>
+          <Button type="button" variant="outline" onClick={() => move(1)} aria-label="Next workstation photo">
+            Next <ArrowRight aria-hidden="true" />
+          </Button>
+        </div>
+      </div>
+    </section>
   );
 }
 
