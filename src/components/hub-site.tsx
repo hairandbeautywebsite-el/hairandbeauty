@@ -64,6 +64,7 @@ const moreNav = [
   { label: "Mentorship", to: "/mentorship" },
   { label: "Partnerships", to: "/partnerships" },
   { label: "Health & safety", to: "/health-safety" },
+  { label: "Gallery", to: "/gallery" },
   { label: "FAQs", to: "/faq" },
 ] as const;
 
@@ -167,6 +168,7 @@ function SiteFooter() {
           { label: "Hair & beauty services", to: "/services" },
           { label: "Workstation rental", to: "/workstations" },
           { label: "Training", to: "/training" },
+          { label: "Gallery", to: "/gallery" },
         ]} />
         <FooterLinks title="Grow & Connect" links={[
           { label: "Business support", to: "/business-support" },
