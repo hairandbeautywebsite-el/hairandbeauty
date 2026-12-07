@@ -24,6 +24,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { HomeExperience } from "@/components/home-experience";
+import { CommunityReviews } from "@/components/community-reviews";
 import { aboutBlogPosts, mockTestimonials } from "@/lib/about-content";
 import { enquirySubmissionSchema, type EnquiryType } from "@/lib/enquiry-schema";
 import {
@@ -1198,6 +1199,7 @@ function AboutPageContent({ page }: { page: (typeof hubPages)[PageKey] }) {
               </article>
             ))}
           </div>
+          <CommunityReviews />
         </div>
       </section>
     </main>
