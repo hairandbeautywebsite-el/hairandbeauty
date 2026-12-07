@@ -7,11 +7,11 @@ import { useHubSettings } from "@/lib/hub-settings-context";
 import { contactLinks } from "@/lib/hub-settings";
 
 const routeCards = [
-  { title: "About the Hub", description: "A shared space for independent beauty professionals.", to: "/about", image: "/images/carousel/pexels-mirrorimages-10897179.jpg" },
-  { title: "Hair & Beauty Services", description: "Explore professional hair and beauty services.", to: "/services", image: "/images/carousel/pexels-mk_photoz-2149411980-33371306.jpg" },
-  { title: "Workstations", description: "Build your beauty business in a professional shared salon.", to: "/workstations", image: "/images/carousel/pexels-oye-2152098681-33170458.jpg" },
-  { title: "Make-up artistry", description: "Discover creative make-up and beauty inspiration.", to: "/services", image: "/images/carousel/pexels-abraham-benjamin-2154693623-33351978.jpg" },
-  { title: "Beauty creativity", description: "Explore the people and ideas shaping the beauty industry.", to: "/branding", image: "/images/carousel/pexels-savage-photography-155346698-30448810.jpg" },
+  { title: "About the Hub", description: "A shared space for independent beauty professionals.", to: "/about", image: "/images/IMG-20261207-WA0069.jpg" },
+  { title: "Hair & Beauty Services", description: "Explore professional hair and beauty services.", to: "/services", image: "/images/IMG-20261207-WA0059.jpg" },
+  { title: "Workstations", description: "Build your beauty business in a professional shared salon.", to: "/workstations", image: "/images/IMG-20261207-WA0088.jpg" },
+  { title: "Make-up artistry", description: "Discover creative make-up and beauty inspiration.", to: "/services", image: "/images/IMG-20261207-WA0075.jpg" },
+  { title: "Beauty creativity", description: "Explore the people and ideas shaping the beauty industry.", to: "/branding", image: "/images/IMG-20261207-WA0068.jpg" },
 ];
 
 function HubSplashScreen() {
